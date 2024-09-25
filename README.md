@@ -5,10 +5,10 @@ An online U-Fund system built in Java 17=> and ___ _replace with other platform 
   
 ## Team
 
-- Travis Brown
-- Colin Cannell
-- Nicholas DeAngelis
-- Alexander Ruffini
+- Member 1
+- Member 2
+- Member 3
+- Member 4
 
 
 ## Prerequisites
