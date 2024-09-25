@@ -5,7 +5,7 @@ An online U-Fund system built in Java 17=> and ___ _replace with other platform 
   
 ## Team
 
-- Member 1
+- Alexander Ruffini
 - Member 2
 - Member 3
 - Member 4
