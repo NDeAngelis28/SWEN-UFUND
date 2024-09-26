@@ -8,7 +8,7 @@ An online U-Fund system built in Java 17=> and **\_ _replace with other platform
 
 - Alexander Ruffini
 - Travis Brown
-- Member 3
+- Colin Cannell
 - Member 4
 
 ## Prerequisites
