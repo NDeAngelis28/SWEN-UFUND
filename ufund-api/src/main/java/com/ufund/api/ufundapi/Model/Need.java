@@ -1,4 +1,4 @@
-package com.ufund.api.ufundapi.Model;
+package com.ufund.api.ufundapi.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

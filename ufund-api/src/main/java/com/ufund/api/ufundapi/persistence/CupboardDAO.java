@@ -1,7 +1,8 @@
 package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
-import com.ufund.api.ufundapi.Model.Need;
+
+import com.ufund.api.ufundapi.model.Need;
 
 /**
  * Interface for Need object persistence

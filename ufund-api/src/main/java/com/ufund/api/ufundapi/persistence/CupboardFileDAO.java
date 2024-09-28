@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.Need;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import com.ufund.api.ufundapi.Model.Need;
 
 /**
  * Implements functionality for JSON file-based persistance for Needs
@@ -139,7 +139,7 @@ public class CupboardFileDAO implements CupboardDAO {
     public Need createNeed(Need need) throws IOException {
         synchronized (needs) {
             needs.put(need.getName(), need);
-            save(); // May through IOException
+            save(); // May throw IOException
             return need;
         }
     }
