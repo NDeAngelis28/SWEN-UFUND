@@ -62,8 +62,7 @@ public class CupboardFileDAO implements CupboardDAO {
      * @return The array of {@link Need needs}. May be empty
      */
     private Need[] getNeedsArray() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNeedsArray'");
+        return getNeedsArray(null);
     }
 
     /**
@@ -75,8 +74,17 @@ public class CupboardFileDAO implements CupboardDAO {
      * @return The array of {@link Need needs}. May be empty
      */
     private Need[] getNeedsArray(String containsText) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNeedsArray'");
+        ArrayList<Need> needArrayList = new ArrayList<>();
+
+        for (Need need : needs.values()) {
+            if (containsText == null || need.getName().contains(containsText)) {
+                needArrayList.add(need);
+            }
+        }
+
+        Need[] needArray = new Need[needArrayList.size()];
+        needArrayList.toArray(needArray);
+        return needArray;
     }
 
     /**
@@ -87,8 +95,13 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or written to
      */
     private boolean save() throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'save'");
+        Need[] needArray = getNeedsArray();
+
+        // Serializes the Need objects to JSON objects
+        // readValue will throw an IOException if there is an issue reading or finding
+        // the file
+        objectMapper.writeValue(new File(filename), needArray);
+        return true;
     }
 
     /**
