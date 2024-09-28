@@ -1,7 +1,5 @@
 package com.ufund.api.ufundapi.Model;
 
-import java.util.logging.Logger;
-
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
@@ -10,8 +8,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @author Travis Brown (tmb5932)
  */
 public class Need {
-    private static final Logger LOG = Logger.getLogger(Need.class.getName());
-
     // Package private for tests
     static final String STRING_FORMAT = "Need [id=%d, name=%s, cost=%d, quantity=%f, type=%s]";
 
