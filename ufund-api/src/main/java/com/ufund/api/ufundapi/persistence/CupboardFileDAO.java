@@ -52,17 +52,8 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or read from
      */
     private boolean load() throws IOException {
-        needs = new HashMap<>();
-
-        // Deserializes the JSON objects from the file to an array of needs
-        // readValue will throw an IOException if there is an issue reading or finding
-        // the file
-        Need[] needArray = objectMapper.readValue(new File(filename), Need[].class);
-
-        for (Need need : needArray) {
-            needs.put(need.getName(), need);
-        }
-        return true;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'load'");
     }
 
     /**
@@ -71,7 +62,8 @@ public class CupboardFileDAO implements CupboardDAO {
      * @return The array of {@link Need needs}. May be empty
      */
     private Need[] getNeedsArray() {
-        return getNeedsArray(null);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNeedsArray'");
     }
 
     /**
@@ -83,17 +75,8 @@ public class CupboardFileDAO implements CupboardDAO {
      * @return The array of {@link Need needs}. May be empty
      */
     private Need[] getNeedsArray(String containsText) {
-        ArrayList<Need> needArrayList = new ArrayList<>();
-
-        for (Need need : needs.values()) {
-            if (containsText == null || need.getName().contains(containsText)) {
-                needArrayList.add(need);
-            }
-        }
-
-        Need[] needArray = new Need[needArrayList.size()];
-        needArrayList.toArray(needArray);
-        return needArray;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNeedsArray'");
     }
 
     /**
@@ -118,9 +101,9 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] getNeeds() {
-        synchronized (needs) {
-            return getNeedsArray();
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNeeds'");
+
     }
 
     /**
@@ -128,9 +111,8 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] findNeeds(String containsText) {
-        synchronized (needs) {
-            return getNeedsArray(containsText);
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findNeeds'");
     }
 
     /**
@@ -138,13 +120,8 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need getNeed(String name) {
-        synchronized (needs) {
-            if (needs.containsKey(name)) {
-                return needs.get(name);
-            } else {
-                return null;
-            }
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNeed'");
     }
 
     /**
@@ -164,14 +141,8 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need updateNeed(Need need) throws IOException {
-        synchronized (needs) {
-            if (!needs.containsKey(need.getName())) {
-                return null; // Need does not exist
-            }
-            needs.replace(need.getName(), need);
-            save(); // May throw IOException
-            return need;
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateNeed'");
     }
 
     /**
@@ -179,13 +150,7 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public boolean deleteNeed(String name) throws IOException {
-        synchronized (needs) {
-            if (needs.containsKey(name)) {
-                needs.remove(name);
-                return save();
-            } else {
-                return false;
-            }
-        }
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deleteNeed'");
     }
 }
