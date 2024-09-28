@@ -34,7 +34,7 @@ public class Need {
      *                 object, the Java field gets the default Java value, i.e. 0
      *                 for int
      */
-    public Need(@JsonProperty("name") String name, @JsonProperty("cost") int cost,
+    public Need(@JsonProperty("name") String name, @JsonProperty("cost") double cost,
             @JsonProperty("quantity") int quantity, @JsonProperty("type") String type) {
         this.name = name;
         this.cost = cost;
