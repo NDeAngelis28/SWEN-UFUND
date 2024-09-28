@@ -9,10 +9,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class Need {
     // Package private for tests
-    static final String STRING_FORMAT = "Need [id=%d, name=%s, cost=%d, quantity=%f, type=%s]";
+    static final String STRING_FORMAT = "Need [name=%s, cost=%d, quantity=%f, type=%s]";
 
-    @JsonProperty("id")
-    private int id;
     @JsonProperty("name")
     private String name;
     @JsonProperty("cost")
@@ -25,7 +23,6 @@ public class Need {
     /**
      * Create a need with the given name, cost, quantity, and type
      * 
-     * @param id       The id of the need
      * @param name     The name of the need
      * @param cost     The cost of the need
      * @param quantity The quantity of the need
@@ -37,22 +34,12 @@ public class Need {
      *                 object, the Java field gets the default Java value, i.e. 0
      *                 for int
      */
-    public Need(@JsonProperty("id") int id, @JsonProperty("name") String name, @JsonProperty("cost") int cost,
+    public Need(@JsonProperty("name") String name, @JsonProperty("cost") int cost,
             @JsonProperty("quantity") int quantity, @JsonProperty("type") String type) {
-        this.id = id;
         this.name = name;
         this.cost = cost;
         this.quantity = quantity;
         this.type = type;
-    }
-
-    /**
-     * Retrieves the id of the need
-     * 
-     * @return The id of the need
-     */
-    public int getId() {
-        return id;
     }
 
     /**
@@ -132,6 +119,6 @@ public class Need {
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, id, name, cost, quantity);
+        return String.format(STRING_FORMAT, name, cost, quantity);
     }
 }
