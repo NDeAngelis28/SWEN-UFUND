@@ -87,13 +87,8 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or written to
      */
     private boolean save() throws IOException {
-        Need[] needArray = getNeedsArray();
-
-        // Serializes the Need objects to JSON objects
-        // readValue will throw an IOException if there is an issue reading or finding
-        // the file
-        objectMapper.writeValue(new File(filename), needArray);
-        return true;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'save'");
     }
 
     /**
