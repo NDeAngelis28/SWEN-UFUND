@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.logging.Logger;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
+    private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
     // Local cache of Need objects, to avoid reading from file each time
     HashMap<String, Need> needs;
 
