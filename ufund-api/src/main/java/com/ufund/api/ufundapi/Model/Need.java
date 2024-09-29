@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class Need {
     // Package private for tests
-    static final String STRING_FORMAT = "Need [name=%s, cost=%d, quantity=%f, type=%s]";
+    static final String STRING_FORMAT = "Need [name=%s, cost=%f, quantity=%d, type=%s]";
 
     @JsonProperty("name")
     private String name;
@@ -119,6 +119,6 @@ public class Need {
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, name, cost, quantity);
+        return String.format(STRING_FORMAT, name, cost, quantity, type);
     }
 }

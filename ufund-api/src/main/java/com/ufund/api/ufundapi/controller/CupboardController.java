@@ -56,10 +56,11 @@ public class CupboardController {
         LOG.info("POST /cupboard " + need);
         try {
             Need newNeed = cupboardDAO.createNeed(need);
-            if (newNeed != null)
+            if (newNeed != null) {
                 return new ResponseEntity<>(newNeed, HttpStatus.OK);
-            else
+            } else {
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
+            }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
