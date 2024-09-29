@@ -149,6 +149,9 @@ public class CupboardFileDAO implements CupboardDAO {
     @Override
     public Need createNeed(Need need) throws IOException {
         synchronized (needs) {
+            if (needs.containsKey(need.getName())) {
+                return null;
+            }
             needs.put(need.getName(), need);
             save(); // May throw IOException
             return need;
