@@ -39,7 +39,7 @@ public class CupboardFileDAO implements CupboardDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    public CupboardFileDAO(@Value("${needs.file}") String filename, ObjectMapper objMapper) throws IOException {
+    public CupboardFileDAO(@Value("${cupboard.file}") String filename, ObjectMapper objMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objMapper;
         load(); // loads needs from file
@@ -52,8 +52,17 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or read from
      */
     private boolean load() throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'load'");
+        needs = new HashMap<>();
+
+        // Deserializes the JSON objects from the file to an array of needs
+        // readValue will throw an IOException if there is an issue reading or finding
+        // the file
+        Need[] needArray = objectMapper.readValue(new File(filename), Need[].class);
+
+        for (Need need : needArray) {
+            needs.put(need.getName(), need);
+        }
+        return true;
     }
 
     /**
