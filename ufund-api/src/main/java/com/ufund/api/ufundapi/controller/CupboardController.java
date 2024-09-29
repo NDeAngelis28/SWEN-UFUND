@@ -51,9 +51,9 @@ public class CupboardController {
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
      *         otherwise
      */
-    @PostMapping("")
+    @PostMapping("need")
     public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-        LOG.info("POST /cupboard " + need);
+        LOG.info("POST /cupboard/need " + need);
         try {
             Need newNeed = cupboardDAO.createNeed(need);
             if (newNeed != null) {
