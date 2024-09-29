@@ -23,7 +23,7 @@ import com.ufund.api.ufundapi.persistence.CupboardDAO;
  * @author Travis Brown (tmb5932)
  */
 @RestController
-@RequestMapping("needs")
+@RequestMapping("cupboard")
 public class CupboardController {
     private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
     private CupboardDAO cupboardDAO;
