@@ -172,7 +172,13 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public boolean deleteNeed(String name) throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteNeed'");
+        synchronized (needs) {
+            if (needs.containsKey(name)) {
+                needs.remove(name);
+                return save();
+            } else {
+                return false;
+            }
+        }
     }
 }
