@@ -139,8 +139,9 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need getNeed(String name) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNeed'");
+        synchronized (needs) {
+            return needs.get(name);
+        }
     }
 
     /**
