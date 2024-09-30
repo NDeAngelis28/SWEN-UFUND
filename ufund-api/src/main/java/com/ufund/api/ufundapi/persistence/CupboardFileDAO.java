@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
  * this class and injects the instance into other classes as needed
  * 
  * @author Travis Brown (tmb5932)
+ * @author Nick DeAngelis ndd7026@rit.edu
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
@@ -163,8 +164,15 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need updateNeed(Need need) throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateNeed'");
+        synchronized (needs) {
+            if (needs.containsKey(need.getName())) {
+                needs.put(need.getName(), need);
+                save();
+                return need;
+            } else {
+                return null;
+            }
+        }
     }
 
     /**
