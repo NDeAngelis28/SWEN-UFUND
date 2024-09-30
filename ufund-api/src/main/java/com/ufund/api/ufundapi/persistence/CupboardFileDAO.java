@@ -131,8 +131,9 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] findNeeds(String containsText) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findNeeds'");
+        synchronized (needs) {
+            return getNeedsArray(containsText);
+        }
     }
 
     /**
