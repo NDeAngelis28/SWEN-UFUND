@@ -7,11 +7,13 @@ import java.util.logging.Logger;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.model.Need;
@@ -35,8 +37,8 @@ public class CupboardController {
     /**
      * Creates a REST API controller to reponds to requests
      * 
-     * @param cupboardDAO The {@link HeroDAO Hero Data Access Object} to perform
-     *                    CRUD operations <br>
+     * @param cupboardDAO The {@link CupboardDAO Cupboard Data Access Object} to
+     *                    perform CRUD operations <br>
      *                    This dependency is injected by the Spring Framework
      */
     public CupboardController(CupboardDAO cupboardDAO) {
@@ -71,6 +73,16 @@ public class CupboardController {
         }
     }
 
+    /**
+     * Deletes a {@linkplain Need need} with the provided need name
+     * 
+     * @param name - The name of the {@link Need need} to delete
+     * 
+     * @return ResponseEntity HTTP status of 200 (OK) if deleted<br>
+     *         ResponseEntity with HTTP status of 404 (NOT_FOUND) if not found<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     */
     @DeleteMapping("need/{name}")
     public ResponseEntity<Need> deleteNeed(@PathVariable String name) {
         LOG.info("DELETE /cupboard/need/" + name);
@@ -103,7 +115,7 @@ public class CupboardController {
      * @author Nick DeAngelis ndd7026@rit.edu
      */
     @PutMapping("need")
-    public ResponseEntity<Need> updateNeed(@RequestBody Need need){
+    public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
         LOG.info("PUT /cupboard/need/" + need.getName());
         try {
             Need updatedNeed = cupboardDAO.updateNeed(need);
@@ -112,6 +124,30 @@ public class CupboardController {
             } else {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Responds to the GET request for all {@linkplain Need needs} whose name
+     * contains the text in name
+     * 
+     * @param name The name parameter which contains the text used to find the
+     *             {@link Need needs}
+     * 
+     * @return ResponseEntity with array of {@link Need need} objects (may be empty)
+     *         and HTTP status of OK<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     */
+    @GetMapping("/")
+    public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
+        LOG.info("GET /cupboard/?name=" + name);
+        try {
+            Need[] needArray = cupboardDAO.findNeeds(name);
+            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
