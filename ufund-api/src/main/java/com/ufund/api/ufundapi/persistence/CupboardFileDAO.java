@@ -163,8 +163,15 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need updateNeed(Need need) throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateNeed'");
+        synchronized (needs) {
+            if (needs.containsKey(need.getName())) {
+                needs.put(need.getName(), need);
+                save();
+                return need;
+            } else {
+                return null;
+            }
+        }
     }
 
     /**
