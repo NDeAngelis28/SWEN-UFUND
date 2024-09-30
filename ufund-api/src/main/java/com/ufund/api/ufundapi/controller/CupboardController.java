@@ -20,11 +20,11 @@ import com.ufund.api.ufundapi.persistence.CupboardDAO;
 /**
  * Handles the REST API requests for the Cupboard resource
  * <p>
- * test
  * {@literal @}RestController Spring annotation identifies this class as a REST
  * API method handler to the Spring framework
  * 
  * @author Travis Brown (tmb5932)
+ * @author Nick DeAngelis ndd7026@rit.edu
  */
 @RestController
 @RequestMapping("cupboard")
@@ -99,6 +99,8 @@ public class CupboardController {
      *         need} object doesn't exist<br>
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
      *         otherwise
+     * 
+     * @author Nick DeAngelis ndd7026@rit.edu
      */
     @PutMapping("need")
     public ResponseEntity<Need> updateNeed(@RequestBody Need need){

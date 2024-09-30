@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
  * this class and injects the instance into other classes as needed
  * 
  * @author Travis Brown (tmb5932)
+ * @author Nick DeAngelis ndd7026@rit.edu
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
