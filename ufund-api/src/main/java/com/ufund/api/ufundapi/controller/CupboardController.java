@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.model.Need;
-import com.ufund.api.ufundapi.persistence.CupboardDAO;
+import com.ufund.api.ufundapi.service.CupboardService;
 
 /**
  * Handles the REST API requests for the Cupboard resource
@@ -32,17 +32,17 @@ import com.ufund.api.ufundapi.persistence.CupboardDAO;
 @RequestMapping("cupboard")
 public class CupboardController {
     private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
-    private CupboardDAO cupboardDAO;
+    private CupboardService cupboardService;
 
     /**
      * Creates a REST API controller to reponds to requests
      * 
-     * @param cupboardDAO The {@link CupboardDAO Cupboard Data Access Object} to
-     *                    perform CRUD operations <br>
-     *                    This dependency is injected by the Spring Framework
+     * @param cupboardService The {@link CupboardService cupboard service class} to
+     *                        link the DAO to perform CRUD operations <br>
+     *                        This dependency is injected by the Spring Framework
      */
-    public CupboardController(CupboardDAO cupboardDAO) {
-        this.cupboardDAO = cupboardDAO;
+    public CupboardController(CupboardService cupboardService) {
+        this.cupboardService = cupboardService;
     }
 
     /**
@@ -61,7 +61,7 @@ public class CupboardController {
     public ResponseEntity<Need> createNeed(@RequestBody Need need) {
         LOG.info("POST /cupboard/need " + need);
         try {
-            Need newNeed = cupboardDAO.createNeed(need);
+            Need newNeed = cupboardService.createNeed(need);
             if (newNeed != null) {
                 return new ResponseEntity<>(newNeed, HttpStatus.OK);
             } else {
@@ -88,7 +88,7 @@ public class CupboardController {
         LOG.info("DELETE /cupboard/need/" + name);
 
         try {
-            boolean success = cupboardDAO.deleteNeed(name);
+            boolean success = cupboardService.deleteNeed(name);
             if (success) {
                 return new ResponseEntity<>(HttpStatus.OK);
             } else {
@@ -118,7 +118,7 @@ public class CupboardController {
     public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
         LOG.info("PUT /cupboard/need/" + need.getName());
         try {
-            Need updatedNeed = cupboardDAO.updateNeed(need);
+            Need updatedNeed = cupboardService.updateNeed(need);
             if (updatedNeed != null) {
                 return new ResponseEntity<>(updatedNeed, HttpStatus.OK);
             } else {
@@ -146,7 +146,7 @@ public class CupboardController {
     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
         LOG.info("GET /cupboard/?name=" + name);
         try {
-            Need[] needArray = cupboardDAO.findNeeds(name);
+            Need[] needArray = cupboardService.findNeeds(name);
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
