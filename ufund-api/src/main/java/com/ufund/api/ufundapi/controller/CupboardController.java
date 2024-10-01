@@ -4,8 +4,6 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.annotation.Generated;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -102,6 +100,19 @@ public class CupboardController {
         }
     }
 
+    /**
+     * Responds to the GET request for the {@linkplain Need need} whose name
+     * is given
+     * 
+     * @param name The name parameter which contains the text used to find the
+     *             {@link Need need}
+     * 
+     * @return ResponseEntity with a {@link Need need} object and HTTP status of
+     *         200 (OK)<br>
+     *         If no {@link Need need} is found, returns 404 (NOT FOUND)<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     */
     @GetMapping("need/{name}")
     public ResponseEntity<Need> getNeed(@PathVariable String name) {
         LOG.info("GET /cupboard/need/" + name);
