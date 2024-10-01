@@ -89,6 +89,16 @@ public class CupboardController {
         }
     }
 
+/**
+ * Handles the REST API requests for the get a single need resource
+ * @param need - The {@link Need need} to get
+ * 
+ * @return ResponseEntity with the {@link Need need} object and HTTP status of 200 (OK) <br>
+ *        ResponseEntity with HTTP status of 404 (NOT_FOUND) if {@link Need need} object does not exist<br>
+ *       ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
+ * 
+ * @author Colin Cannell (cjc1985)
+ */
     @GetMapping("need/{name}")
     public ResponseEntity<Need> getNeed(@PathVariable String name) {
         LOG.info("GET /cupboard/need/" + name);
