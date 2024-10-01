@@ -27,6 +27,7 @@ import com.ufund.api.ufundapi.service.CupboardService;
  * 
  * @author Travis Brown (tmb5932)
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Colin Cannell (cjc1985)
  */
 @RestController
 @RequestMapping("cupboard")
@@ -56,6 +57,8 @@ public class CupboardController {
      *         need} object already exists<br>
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
      *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
      */
     @PostMapping("need")
     public ResponseEntity<Need> createNeed(@RequestBody Need need) {
@@ -82,6 +85,8 @@ public class CupboardController {
      *         ResponseEntity with HTTP status of 404 (NOT_FOUND) if not found<br>
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
      *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
      */
     @DeleteMapping("need/{name}")
     public ResponseEntity<Need> deleteNeed(@PathVariable String name) {
@@ -101,18 +106,20 @@ public class CupboardController {
     }
 
     /**
-     * Responds to the GET request for the {@linkplain Need need} whose name
-     * is given
+     * Handles the REST API requests for the get a single need resource
      * 
-     * @param name The name parameter which contains the text used to find the
-     *             {@link Need need}
+     * @param need - The {@link Need need} to get
      * 
-     * @return ResponseEntity with a {@link Need need} object and HTTP status of
-     *         200 (OK)<br>
-     *         If no {@link Need need} is found, returns 404 (NOT FOUND)<br>
-     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
-     *         <p>
+     * @return ResponseEntity with the {@link Need need} object and HTTP status of
+     *         200 (OK) <br>
+     *         ResponseEntity with HTTP status of 404 (NOT_FOUND) if {@link Need
+     *         need} object does not exist<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Colin Cannell (cjc1985)
      */
+
     @GetMapping("need/{name}")
     public ResponseEntity<Need> getNeed(@PathVariable String name) {
         LOG.info("GET /cupboard/need/" + name);
@@ -171,6 +178,8 @@ public class CupboardController {
      *         and HTTP status of OK<br>
      *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      *         <p>
+     * 
+     * @author Travis Brown (tmb5932)
      */
     @GetMapping("/")
     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
