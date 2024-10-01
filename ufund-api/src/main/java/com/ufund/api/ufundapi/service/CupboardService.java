@@ -95,8 +95,8 @@ public class CupboardService {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Need getNeed(String name) throws IOException {
-        throw new UnsupportedOperationException("Unimplemented method 'getNeed'");
+    public Need getNeed(String name) throws IOException {
+        return cupboardDAO.getNeed(name);
     }
 
     /**
@@ -106,8 +106,8 @@ public class CupboardService {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Need[] getNeeds() throws IOException {
-        throw new UnsupportedOperationException("Unimplemented method 'getNeeds");
+    public Need[] getNeeds() throws IOException {
+        return cupboardDAO.getNeeds();
     }
 
 }
