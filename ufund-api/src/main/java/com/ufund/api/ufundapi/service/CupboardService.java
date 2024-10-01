@@ -2,6 +2,8 @@ package com.ufund.api.ufundapi.service;
 
 import java.io.IOException;
 
+import org.springframework.stereotype.Component;
+
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.persistence.CupboardDAO;
 
@@ -10,6 +12,7 @@ import com.ufund.api.ufundapi.persistence.CupboardDAO;
  * 
  * @author Travis Brown (tmb5932)
  */
+@Component
 public class CupboardService {
     private CupboardDAO cupboardDAO;
 
