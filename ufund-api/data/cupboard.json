@@ -1,1 +1,1 @@
-[{"name":"Ketchup Packet","cost":9.99,"quantity":10,"type":"Food"},{"name":"Cat","cost":0.25,"quantity":3,"type":"Food"},{"name":"Dog","cost":0.99,"quantity":1,"type":"Animal"},{"name":"Sahara","cost":25000.0,"quantity":1,"type":"Dessert"}]
+[{"name":"Canned Soup","cost":10.0,"quantity":2,"type":"Food"},{"name":"Ketchup Packet","cost":9.99,"quantity":10,"type":"Food"},{"name":"Cat","cost":0.25,"quantity":3,"type":"Food"},{"name":"Dog","cost":0.99,"quantity":1,"type":"Animal"},{"name":"Sahara","cost":25000.0,"quantity":1,"type":"Dessert"}]

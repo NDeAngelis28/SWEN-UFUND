@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
  * 
  * @author Travis Brown (tmb5932)
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Alexander Ruffini (aar4896)
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
@@ -121,9 +122,10 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] getNeeds() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNeeds'");
+        synchronized(needs){
+            return getNeedsArray();
 
+        }
     }
 
     /**

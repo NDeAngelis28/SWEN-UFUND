@@ -192,4 +192,27 @@ public class CupboardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    /**
+     * Responds to the getNeed request from CupboardDAO with an array of 
+     * {@link Need needs}
+     * @return ResponsiteEntity with an array of every {@link Need need} objects
+     *         that the cupboard is holding (These needs may be empty) it also returns 
+     *         HTTP status of OK<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     * 
+     * @author Alexander Ruffini (aar4896)
+     */
+    @GetMapping("needs/")
+    public ResponseEntity<Need[]> getNeeds(){
+        LOG.info("GET /cupboard/needs/");
+        try {
+            Need[] needArray = cupboardService.getNeeds();
+            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+    }
 }
