@@ -28,6 +28,7 @@ import com.ufund.api.ufundapi.service.CupboardService;
  * @author Travis Brown (tmb5932)
  * @author Nick DeAngelis ndd7026@rit.edu
  * @author Colin Cannell (cjc1985)
+ * @author Alexander Ruffini
  */
 @RestController
 @RequestMapping("cupboard")
@@ -203,9 +204,9 @@ public class CupboardController {
      * 
      * @author Alexander Ruffini (aar4896)
      */
-    @GetMapping("needs/")
+    @GetMapping("needs")
     public ResponseEntity<Need[]> getNeeds(){
-        LOG.info("GET /cupboard/needs/");
+        LOG.info("GET /cupboardneeds");
         try {
             Need[] needArray = cupboardService.getNeeds();
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
