@@ -1,15 +1,17 @@
-# PROJECT Home
+# U-FUND Homeless Shelter Home
 
-Welcome to the PROJECT Project!
+Welcome to the U-FUND Homeless Shelter Project!
 
 ## Team
 
-* MEMBER1
-* MEMBER2
+- Travis Brown
+- Nick DeAngelis
+- Alex Ruffini
+- Colin Cannell
 
 ## [Design Documentation](DesignDoc)
 
-Click above for details of the PROJECT design documentation.
+Click above for details of the U-FUND Homeless Shelter design documentation.
 
 ## [Setup Guide](SetupGuide)
 
