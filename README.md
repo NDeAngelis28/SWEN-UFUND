@@ -1,8 +1,8 @@
-# U-Fund: **\_** _replace with your particular fundraising type_ **\_**
+# U-Fund: **\_** Homeless Shelter **\_**
 
 # Modify this document to expand any and all sections that are applicable for a better understanding from your users/testers/collaborators (remove this comment and other instructions areas for your FINAL release)
 
-An online U-Fund system built in Java 17=> and **\_ _replace with other platform requirements_ \_**
+An online U-Fund system built in Java 17=> and **\_ Angular 17 \_**
 
 ## Team
 
@@ -15,7 +15,7 @@ An online U-Fund system built in Java 17=> and **\_ _replace with other platform
 
 - Java 11=>17 (Make sure to have correct JAVA_HOME setup in your environment)
 - Maven
-- _add any other tech stack requirements_
+- Angular 17
 
 ## How to run it
 
@@ -26,10 +26,7 @@ An online U-Fund system built in Java 17=> and **\_ _replace with other platform
 
 ## Known bugs and disclaimers
 
-(It may be the case that your implementation is not perfect.)
-
-Document any known bug or nuisance.
-If any shortcomings, make clear what these are and where they are located.
+Disclaimer: There is no UI functionality currently. All functions need to be specified by a command-line instruction
 
 ## How to test it
 
@@ -65,7 +62,7 @@ To run tests on all the tiers in isolation do this:
 
 1. Tester, first obtain the Acceptance Test plan
 2. IP address of target machine running the app
-3. Execute **\_\_\_\_**
+3. Execute **curl.exe GET http://localhost:8080/cupboard/need/"name"**
 4. ...
 5. ...
 
