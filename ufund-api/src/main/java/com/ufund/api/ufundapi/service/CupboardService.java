@@ -110,4 +110,18 @@ public class CupboardService {
         return cupboardDAO.getNeeds();
     }
 
+    /**
+     * Calls the cupboardDAO to find all needs with type containing a certain text
+     * 
+     * @param containsText The text to match type against
+     * 
+     * @return An array of {@link Need needs} whose names contains the given text,
+     *         may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public Need[] findNeedsType(String containsText) throws IOException {
+        return cupboardDAO.findNeedsType(containsText);
+    }
+
 }

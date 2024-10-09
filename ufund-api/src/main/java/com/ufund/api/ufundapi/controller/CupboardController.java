@@ -216,4 +216,31 @@ public class CupboardController {
         }
 
     }
+
+
+    /**
+     * Responds to the GET request for all {@linkplain Need needs} whose name
+     * contains the text in name
+     * 
+     * @param name The name parameter which contains the text used to find the
+     *             {@link Need needs}
+     * 
+     * @return ResponseEntity with array of {@link Need need} objects (may be empty)
+     *         and HTTP status of OK<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     * 
+     * @author Nick DeAngelis ndd7026@rit.edu
+     */
+    @GetMapping("/needs/")
+    public ResponseEntity<Need[]> searchByType(@RequestParam String type) {
+        LOG.info("GET /cupboard/needs/?type=" + type);
+        try {
+            Need[] needArray = cupboardService.findNeedsType(type);
+            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
