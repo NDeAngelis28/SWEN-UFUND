@@ -1,10 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-need-search',
   templateUrl: './need-search.component.html',
-  styleUrl: './need-search.component.css'
+  styleUrls: [ './need-search.component.css' ]
 })
-export class NeedSearchComponent {
+export class NeedSearchComponent implements OnInit {
 
+  constructor() {}
+
+
+  ngOnInit(): void {
+  }
 }
