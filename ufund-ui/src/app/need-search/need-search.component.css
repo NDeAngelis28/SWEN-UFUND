@@ -1,5 +1,9 @@
 /* needSearch private styles */
 
+h2 {
+  text-align: center;
+}
+
 label {
   display: block;
   font-weight: bold;
