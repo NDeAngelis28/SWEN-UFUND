@@ -1,1 +1,11 @@
-[{"name":"Baby Oil","cost":19.99,"quantity":1000,"type":"Important"}]
+[ {
+  "name" : "Soup",
+  "cost" : 9.99,
+  "quantity" : 10,
+  "type" : "Dessert"
+}, {
+  "name" : "Baby Oil",
+  "cost" : 19.99,
+  "quantity" : 1000,
+  "type" : "Important"
+}]
