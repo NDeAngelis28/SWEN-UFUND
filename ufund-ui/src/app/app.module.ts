@@ -10,6 +10,8 @@ import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { NeedSearchComponent } from './need-search/need-search.component';
 import { LoginComponent } from './login/login.component';
+import { CheckoutComponent } from './checkout/checkout.component';
+import { FundingBasketComponent } from './funding-basket/funding-basket.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { LoginComponent } from './login/login.component';
     NeedDetailComponent,
     DashboardComponent,
     NeedSearchComponent,
-    LoginComponent
+    LoginComponent,
+    CheckoutComponent,
+    FundingBasketComponent
   ],
   imports: [
     BrowserModule,
