@@ -115,7 +115,7 @@ public class CupboardService {
      * 
      * @param containsText The text to match type against
      * 
-     * @return An array of {@link Need needs} whose names contains the given text,
+     * @return An array of {@link Need needs} whose type contains the given text,
      *         may be empty
      * 
      * @throws IOException if an issue with underlying storage

@@ -219,10 +219,10 @@ public class CupboardController {
 
 
     /**
-     * Responds to the GET request for all {@linkplain Need needs} whose name
-     * contains the text in name
+     * Responds to the GET request for all {@linkplain Need needs} whose type
+     * contains the text in its type
      * 
-     * @param name The name parameter which contains the text used to find the
+     * @param type The type parameter which contains the text used to find the
      *             {@link Need needs}
      * 
      * @return ResponseEntity with array of {@link Need need} objects (may be empty)
@@ -232,9 +232,9 @@ public class CupboardController {
      * 
      * @author Nick DeAngelis ndd7026@rit.edu
      */
-    @GetMapping("/needs/")
+    @GetMapping("/")
     public ResponseEntity<Need[]> searchByType(@RequestParam String type) {
-        LOG.info("GET /cupboard/needs/?type=" + type);
+        LOG.info("GET /cupboard/?type=" + type);
         try {
             Need[] needArray = cupboardService.findNeedsType(type);
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);

@@ -80,7 +80,7 @@ public class CupboardFileDAO implements CupboardDAO {
 
     /**
      * Creates array of {@linkplain Need needs} from the hashmap for any
-     * {@linkplain Need needs} that contain passed in string
+     * {@linkplain Need needs} names that contain passed in string
      * 
      * @param containsText the text to check each name with. If null, return all
      *                     {@linkplain Need needs} in the hashmap
@@ -102,7 +102,7 @@ public class CupboardFileDAO implements CupboardDAO {
 
     /**
      * Creates array of {@linkplain Need needs} from the hashmap for any
-     * {@linkplain Need needs} that contain passed in string
+     * {@linkplain Need needs} types that contain passed in string
      * 
      * @param containsText the text to check each name with. If null, return all
      *                     {@linkplain Need needs} in the hashmap
