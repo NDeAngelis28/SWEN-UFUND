@@ -1,3 +1,13 @@
-[{"name":"Soup","cost":9.99,"quantity":10,"type":"Dessert","description":null},
-{"name":"Baby Oil","cost":19.99,"quantity":1000,"type":"Important","description":null},
-{"name":"Colliflower","cost":2.99,"quantity":2,"type":"Vegetable","description":"Tasty (white broccoli)"}]
+[ {
+  "name" : "Soup",
+  "cost" : 9.99,
+  "quantity" : 10,
+  "type" : "Dessert",
+  "description" : "Boiling hot!"
+}, {
+  "name" : "Baby Oil",
+  "cost" : 19.99,
+  "quantity" : 1000,
+  "type" : "Important",
+  "description" : null
+}]
