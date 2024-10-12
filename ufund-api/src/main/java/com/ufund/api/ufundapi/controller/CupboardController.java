@@ -204,9 +204,11 @@ public class CupboardController {
      * 
      * @author Alexander Ruffini (aar4896)
      */
-    @GetMapping("needs")
+
+    
+    @GetMapping("") //changed to ("")
     public ResponseEntity<Need[]> getNeeds(){
-        LOG.info("GET /cupboardneeds");
+        LOG.info("GET /cupboard"); //changed to ("Get /cupboard'") for clarity
         try {
             Need[] needArray = cupboardService.getNeeds();
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
