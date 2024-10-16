@@ -120,7 +120,6 @@ public class CupboardController {
      * 
      * @author Colin Cannell (cjc1985)
      */
-
     @GetMapping("need/{name}")
     public ResponseEntity<Need> getNeed(@PathVariable String name) {
         LOG.info("GET /cupboard/need/" + name);
@@ -193,20 +192,23 @@ public class CupboardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
     /**
-     * Responds to the getNeed request from CupboardDAO with an array of 
+     * Responds to the getNeed request from CupboardDAO with an array of
      * {@link Need needs}
+     * 
      * @return ResponsiteEntity with an array of every {@link Need need} objects
-     *         that the cupboard is holding (These needs may be empty) it also returns 
+     *         that the cupboard is holding (These needs may be empty) it also
+     *         returns
      *         HTTP status of OK<br>
      *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      *         <p>
      * 
      * @author Alexander Ruffini (aar4896)
-     */    
-    @GetMapping("") 
-    public ResponseEntity<Need[]> getNeeds(){
-        LOG.info("GET /cupboard"); 
+     */
+    @GetMapping("")
+    public ResponseEntity<Need[]> getNeeds() {
+        LOG.info("GET /cupboard");
         try {
             Need[] needArray = cupboardService.getNeeds();
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
@@ -215,7 +217,6 @@ public class CupboardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
 
     /**
      * Responds to the GET request for all {@linkplain Need needs} whose type
