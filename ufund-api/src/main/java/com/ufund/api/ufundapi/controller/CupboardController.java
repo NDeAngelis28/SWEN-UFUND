@@ -182,7 +182,7 @@ public class CupboardController {
      * 
      * @author Travis Brown (tmb5932)
      */
-    @GetMapping("/")
+    @GetMapping(value = "/", params = "name")
     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
         LOG.info("GET /cupboard/?name=" + name);
         try {
@@ -232,7 +232,7 @@ public class CupboardController {
      * 
      * @author Nick DeAngelis ndd7026@rit.edu
      */
-    @GetMapping("/")
+    @GetMapping(value = "/", params = "type")
     public ResponseEntity<Need[]> searchByType(@RequestParam String type) {
         LOG.info("GET /cupboard/?type=" + type);
         try {
