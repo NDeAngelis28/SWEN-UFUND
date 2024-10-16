@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.logging.Logger;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.ufund.api.ufundapi.model.Need;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -132,6 +133,9 @@ public class CupboardFileDAO implements CupboardDAO {
     private boolean save() throws IOException {
         Need[] needArray = getNeedsArray();
 
+        // Formats the JSON writer, so the data file is organized
+        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
         // Serializes the Need objects to JSON objects
         // readValue will throw an IOException if there is an issue reading or finding
         // the file
@@ -144,7 +148,7 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] getNeeds() {
-        synchronized(needs){
+        synchronized (needs) {
             return getNeedsArray();
 
         }
