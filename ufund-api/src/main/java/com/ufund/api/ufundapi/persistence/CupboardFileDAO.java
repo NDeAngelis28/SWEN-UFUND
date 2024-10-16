@@ -81,7 +81,7 @@ public class CupboardFileDAO implements CupboardDAO {
 
     /**
      * Creates array of {@linkplain Need needs} from the hashmap for any
-     * {@linkplain Need needs} that contain passed in string
+     * {@linkplain Need needs} names that contain passed in string
      * 
      * @param containsText the text to check each name with. If null, return all
      *                     {@linkplain Need needs} in the hashmap
@@ -92,6 +92,28 @@ public class CupboardFileDAO implements CupboardDAO {
 
         for (Need need : needs.values()) {
             if (containsText == null || need.getName().contains(containsText)) {
+                needArrayList.add(need);
+            }
+        }
+
+        Need[] needArray = new Need[needArrayList.size()];
+        needArrayList.toArray(needArray);
+        return needArray;
+    }
+
+    /**
+     * Creates array of {@linkplain Need needs} from the hashmap for any
+     * {@linkplain Need needs} types that contain passed in string
+     * 
+     * @param containsText the text to check each name with. If null, return all
+     *                     {@linkplain Need needs} in the hashmap
+     * @return The array of {@link Need needs}. May be empty
+     */
+    private Need[] getNeedsTypeArray(String containsText) {
+        ArrayList<Need> needArrayList = new ArrayList<>();
+
+        for (Need need : needs.values()) {
+            if (containsText == null || need.getType().contains(containsText)) {
                 needArrayList.add(need);
             }
         }
@@ -139,6 +161,16 @@ public class CupboardFileDAO implements CupboardDAO {
     public Need[] findNeeds(String containsText) {
         synchronized (needs) {
             return getNeedsArray(containsText);
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public Need[] findNeedsType(String containsText) {
+        synchronized (needs) {
+            return getNeedsTypeArray(containsText);
         }
     }
 

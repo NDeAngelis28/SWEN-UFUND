@@ -80,4 +80,16 @@ public interface CupboardDAO {
      */
     boolean deleteNeed(String name) throws IOException;
 
+    /**
+     * Finds all {@linkplain Need needs} whose type contains the given text
+     * 
+     * @param containsText The text to match against
+     * 
+     * @return An array of {@link Need needs} whose types contains the given text,
+     *         may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    Need[] findNeedsType(String containsText) throws IOException;
+
 }
