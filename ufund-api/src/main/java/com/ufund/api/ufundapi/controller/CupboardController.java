@@ -203,10 +203,10 @@ public class CupboardController {
      *         <p>
      * 
      * @author Alexander Ruffini (aar4896)
-     */
-    @GetMapping("needs")
+     */    
+    @GetMapping("") 
     public ResponseEntity<Need[]> getNeeds(){
-        LOG.info("GET /cupboardneeds");
+        LOG.info("GET /cupboard"); 
         try {
             Need[] needArray = cupboardService.getNeeds();
             return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
@@ -214,6 +214,5 @@ public class CupboardController {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
-
     }
 }
