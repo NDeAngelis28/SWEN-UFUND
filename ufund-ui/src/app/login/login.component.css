@@ -1,0 +1,10 @@
+/* LogInComponent's private CSS styles */
+
+h2 {
+  text-align: center;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+}

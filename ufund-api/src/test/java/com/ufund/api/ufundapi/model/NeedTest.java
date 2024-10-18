@@ -1,0 +1,114 @@
+package com.ufund.api.ufundapi.model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class NeedTest {
+    // test creatation
+    @Test
+    public void testCreate(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        assertEquals(name, newNeed.getName());
+        assertEquals(cost, newNeed.getCost());
+        assertEquals(quantity, newNeed.getQuantity());
+        assertEquals(type, newNeed.getType());
+    }
+
+
+    // test set name
+    @Test
+    public void testName(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        String newName = "Blue Doritos";
+        newNeed.setName(newName);
+
+        assertEquals(newName, newNeed.getName());
+
+    }
+
+    // test set cost
+    @Test
+    public void testCost(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        double newCost = 4.99;
+
+        newNeed.setCost(newCost);
+
+        assertEquals(newCost, newNeed.getCost());
+
+    }
+
+    
+    // test quantity
+    @Test
+    public void testQuantity(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        int newQuantity = 2;
+
+        newNeed.setQuantity(newQuantity);
+
+        assertEquals(newQuantity, newNeed.getQuantity());
+        
+    }
+
+    // test get type
+    @Test
+    public void testType(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        String newType = "bedding";
+
+        newNeed.setType(newType);
+
+        assertEquals(type, newNeed.getType());
+        
+    }
+
+    // test to string
+    @Test
+    public void testToString(){
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type);
+
+        assertEquals("Need [name=Doritos, cost=3.99, quantity=1, type=food]", newNeed.toString());
+        
+    }
+
+    
+
+}
+
