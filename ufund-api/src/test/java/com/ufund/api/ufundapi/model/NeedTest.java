@@ -13,7 +13,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
 
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         assertEquals(name, newNeed.getName());
         assertEquals(cost, newNeed.getCost());
@@ -29,7 +29,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
 
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         String newName = "Blue Doritos";
         newNeed.setName(newName);
@@ -45,7 +45,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
 
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         double newCost = 4.99;
 
@@ -62,7 +62,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
 
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         int newQuantity = 2;
 
@@ -79,7 +79,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
 
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         String newType = "bedding";
 
@@ -96,7 +96,7 @@ public class NeedTest {
         int quantity = 1;
         String type = "food";
         String expected = String.format(Need.STRING_FORMAT, name, cost, quantity, type);
-        Need newNeed = new Need(name, cost, quantity, type);
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         assertEquals(expected, newNeed.toString());
     }
