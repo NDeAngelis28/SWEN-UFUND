@@ -283,8 +283,6 @@ public class CupboardControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
     }
 
-
-
     @Test
     public void testSearchNeedsByType() throws IOException { // findNeeds may throw IOException
         // Setup
@@ -294,10 +292,10 @@ public class CupboardControllerTest {
         needs[1] = new Need("Shoup", 5, 12, "Bedding", "Hot and Steamy");
         // When findNeeds is called with the search string, return the two
         /// needs above
-        when(mockCupboardService.findNeeds(searchString)).thenReturn(needs);
+        when(mockCupboardService.findNeedsType(searchString)).thenReturn(needs);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchNeedsType(searchString);
+        ResponseEntity<Need[]> response = CupboardController.searchByType(searchString);
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
@@ -309,10 +307,10 @@ public class CupboardControllerTest {
         // Setup
         String searchString = "Bed";
         // When createNeed is called on the Mock Cupboard Service, throw an IOException
-        doThrow(new IOException()).when(mockCupboardService).findNeeds(searchString);
+        doThrow(new IOException()).when(mockCupboardService).findNeedsType(searchString);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchNeeds(searchString);
+        ResponseEntity<Need[]> response = CupboardController.searchByType(searchString);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
