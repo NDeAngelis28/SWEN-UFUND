@@ -67,7 +67,7 @@ public class CupboardController {
         try {
             Need newNeed = cupboardService.createNeed(need);
             if (newNeed != null) {
-                return new ResponseEntity<>(newNeed, HttpStatus.OK);
+                return new ResponseEntity<>(newNeed, HttpStatus.CREATED);
             } else {
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
             }
