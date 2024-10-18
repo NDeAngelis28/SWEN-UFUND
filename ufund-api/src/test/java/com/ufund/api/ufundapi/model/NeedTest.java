@@ -1,6 +1,8 @@
 package com.ufund.api.ufundapi.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -90,6 +92,21 @@ public class NeedTest {
         assertEquals(newType, newNeed.getType());
     }
 
+    @Test
+    public void testDescription() {
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+
+        Need newNeed = new Need(name, cost, quantity, type, "Description");
+
+        String newDesc = "This is new";
+        newNeed.setDescription(newDesc);
+
+        assertEquals(newDesc, newNeed.getDescription());
+    }
+
     // test to string
     @Test
     public void testToString() {
@@ -102,5 +119,23 @@ public class NeedTest {
         String expected = String.format(Need.STRING_FORMAT, name, cost, quantity, type, "Description");
 
         assertEquals(expected, newNeed.toString());
+    }
+
+    @Test
+    public void testEquals() {
+        String name = "Doritos";
+        double cost = 3.99;
+        int quantity = 1;
+        String type = "food";
+        String description = "Description";
+
+        Need need1 = new Need(name, cost, quantity, type, description);
+        Need need2 = new Need(name, cost, quantity, type, description);
+        Need need3 = new Need("Lays Chips", cost, quantity, type, description);
+        Need need4 = new Need(name, cost, quantity, type, "different");
+
+        assertTrue(need1.equals(need2));
+        assertFalse(need1.equals(need3));
+        assertFalse(need1.equals(need4));
     }
 }
