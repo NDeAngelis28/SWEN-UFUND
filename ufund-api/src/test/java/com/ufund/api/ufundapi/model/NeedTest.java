@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 public class NeedTest {
     // test creatation
     @Test
-    public void testCreate(){
+    public void testCreate() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -21,10 +21,9 @@ public class NeedTest {
         assertEquals(type, newNeed.getType());
     }
 
-
     // test set name
     @Test
-    public void testName(){
+    public void testName() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -36,12 +35,11 @@ public class NeedTest {
         newNeed.setName(newName);
 
         assertEquals(newName, newNeed.getName());
-
     }
 
     // test set cost
     @Test
-    public void testCost(){
+    public void testCost() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -54,13 +52,11 @@ public class NeedTest {
         newNeed.setCost(newCost);
 
         assertEquals(newCost, newNeed.getCost());
-
     }
 
-    
     // test quantity
     @Test
-    public void testQuantity(){
+    public void testQuantity() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -73,12 +69,11 @@ public class NeedTest {
         newNeed.setQuantity(newQuantity);
 
         assertEquals(newQuantity, newNeed.getQuantity());
-        
     }
 
     // test get type
     @Test
-    public void testType(){
+    public void testType() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -90,25 +85,20 @@ public class NeedTest {
 
         newNeed.setType(newType);
 
-        assertEquals(type, newNeed.getType());
-        
+        assertEquals(newType, newNeed.getType());
     }
 
     // test to string
     @Test
-    public void testToString(){
+    public void testToString() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
         String type = "food";
 
         Need newNeed = new Need(name, cost, quantity, type, "Description");
+        String expected = String.format(Need.STRING_FORMAT, name, cost, quantity, type, "Description");
 
-        assertEquals("Need [name=Doritos, cost=3.99, quantity=1, type=food]", newNeed.toString());
-        
+        assertEquals(expected, newNeed.toString());
     }
-
-    
-
 }
-
