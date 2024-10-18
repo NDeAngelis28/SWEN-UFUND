@@ -95,7 +95,7 @@ public class NeedTest {
         double cost = 3.99;
         int quantity = 1;
         String type = "food";
-        String expected = String.format(Need.STRING_FORMAT, name, cost, quantity, type);
+        String expected = String.format(Need.STRING_FORMAT, name, cost, quantity, type, "Description");
         Need newNeed = new Need(name, cost, quantity, type, "Description");
 
         assertEquals(expected, newNeed.toString());
