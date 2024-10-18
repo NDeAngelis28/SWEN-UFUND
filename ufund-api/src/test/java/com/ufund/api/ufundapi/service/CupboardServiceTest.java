@@ -36,7 +36,7 @@ public class CupboardServiceTest {
     @Test
     public void testCreateNeed() throws IOException {
         // Setup
-        Need need = new Need("Sheets", 49.99, 25, "Bedding");
+        Need need = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
 
         when(mockCupboardDAO.createNeed(need)).thenReturn(need);
 
@@ -50,22 +50,21 @@ public class CupboardServiceTest {
     @Test
     public void testCreateNeedFailed() throws IOException {
         // Setup
-        Need need = new Need("Sheets", 49.99, 25, "Bedding");
-        // when createHero is called, return false simulating failed
-        // creation and save
+        Need need = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+
         when(mockCupboardDAO.createNeed(need)).thenReturn(null);
 
         // Invoke
         Need response = cupboardService.createNeed(need);
 
         // Analyze
-        assertEquals(response, null);
+        assertEquals(null, response);
     }
 
     @Test
     public void testUpdateNeed() throws IOException {
         // Setup
-        Need need = new Need("Soup", 10.99, 2, "Food");
+        Need need = new Need("Soup", 10.99, 2, "Food", "Tomato's and garlic");
 
         when(mockCupboardDAO.updateNeed(need)).thenReturn(need);
         need.setQuantity(100);
@@ -74,14 +73,14 @@ public class CupboardServiceTest {
         Need response = cupboardService.updateNeed(need);
 
         // Analyze
-        assertEquals(response.getQuantity(), 100);
-        assertEquals(response, need);
+        assertEquals(100, response.getQuantity());
+        assertEquals(need, response);
     }
 
     @Test
     public void testUpdateNeedFailed() throws IOException {
         // Setup
-        Need need = new Need("Soup", 10.99, 2, "Food");
+        Need need = new Need("Soup", 10.99, 2, "Food", "Tomato's and garlic");
 
         when(mockCupboardDAO.updateNeed(need)).thenReturn(null);
 
@@ -97,8 +96,8 @@ public class CupboardServiceTest {
         // Setup
         String searchString = "ran";
         Need[] needs = new Need[2];
-        needs[0] = new Need("Oranges", 2.99, 0, "Food");
-        needs[1] = new Need("Orangatan", 20.20, 1, "Animal");
+        needs[0] = new Need("Oranges", 2.99, 0, "Food", "Small and orange");
+        needs[1] = new Need("Orangatan", 20.20, 1, "Animal", "Big and orange");
 
         when(mockCupboardDAO.findNeeds(searchString)).thenReturn(needs);
 
@@ -139,7 +138,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testDeleteHeroNotFound() throws IOException { // deleteHero may throw IOException
+    public void testDeleteHeroNotFound() throws IOException {
         // Setup
         String needName = "Italian Ice";
 
@@ -155,7 +154,7 @@ public class CupboardServiceTest {
     @Test
     public void testGetNeed() throws IOException {
         // Setup
-        Need need = new Need("Cannoli", 2.22, 4, "Food");
+        Need need = new Need("Cannoli", 2.22, 4, "Dessert", "Tasty goodness");
 
         when(mockCupboardDAO.getNeed(need.getName())).thenReturn(need);
 
@@ -184,8 +183,8 @@ public class CupboardServiceTest {
     public void testGetNeeds() throws IOException {
         // Setup
         Need[] needs = new Need[2];
-        needs[0] = new Need("Oranges", 2.99, 0, "Food");
-        needs[1] = new Need("Orangatan", 20.20, 1, "Animal");
+        needs[0] = new Need("Oranges", 2.99, 0, "Food", "small and orange");
+        needs[1] = new Need("Orangatan", 20.20, 1, "Animal", "Big and orange");
 
         when(mockCupboardDAO.getNeeds()).thenReturn(needs);
 
@@ -215,8 +214,8 @@ public class CupboardServiceTest {
         // Setup
         String searchString = "Foo";
         Need[] needs = new Need[2];
-        needs[0] = new Need("Orange", 2.99, 10, "Food");
-        needs[1] = new Need("Apple", 20.20, 1, "Food");
+        needs[0] = new Need("Orange", 2.99, 10, "Food", "fruit");
+        needs[1] = new Need("Apple", 20.20, 1, "Food", "fruit");
 
         when(mockCupboardDAO.findNeedsType(searchString)).thenReturn(needs);
 
