@@ -28,7 +28,7 @@ public class CupboardServiceTest {
      * CupboardDAO
      */
     @BeforeEach
-    public void setupHeroController() {
+    public void setupCupboardController() {
         mockCupboardDAO = mock(CupboardDAO.class);
         cupboardService = new CupboardService(mockCupboardDAO);
     }
