@@ -13,7 +13,7 @@ An online U-Fund system built in Java 17=> and **\_ Angular 17 \_**
 
 ## Prerequisites
 
-- Java 11=>17 (Make sure to have correct JAVA_HOME setup in your environment)
+- Java 17 (Make sure to have correct JAVA_HOME setup in your environment)
 - Maven
 - Angular 17
 
