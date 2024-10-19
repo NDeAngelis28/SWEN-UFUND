@@ -131,19 +131,19 @@ public class NeedTest {
 
         Need need1 = new Need(name, cost, quantity, type, description);
         Need need2 = new Need(name, cost, quantity, type, description);
-        Need need3 = new Need("Lays Chips", cost, quantity, type, description);
-        Need need4 = new Need(name, cost, quantity, type, "different");
-        Need need5 = new Need(name, -1, quantity, type, description);
-        Need need6 = new Need(name, cost, -1, type, description);
-        Need need7 = new Need(name, cost, quantity, "different", description);
+        Need needName = new Need("Lays Chips", cost, quantity, type, description);
+        Need needCost = new Need(name, -1, quantity, type, description);
+        Need needQuan = new Need(name, cost, -1, type, description);
+        Need needType = new Need(name, cost, quantity, "different", description);
+        Need needDesc = new Need(name, cost, quantity, type, "different");
 
         assertFalse(need1.equals(null));
         assertFalse(need1.equals(Integer.valueOf(0)));
         assertTrue(need1.equals(need2));
-        assertFalse(need1.equals(need3));
-        assertFalse(need1.equals(need4));
-        assertFalse(need1.equals(need5));
-        assertFalse(need1.equals(need6));
-        assertFalse(need1.equals(need7));
+        assertFalse(need1.equals(needName));
+        assertFalse(need1.equals(needCost));
+        assertFalse(need1.equals(needQuan));
+        assertFalse(need1.equals(needType));
+        assertFalse(need1.equals(needDesc));
     }
 }
