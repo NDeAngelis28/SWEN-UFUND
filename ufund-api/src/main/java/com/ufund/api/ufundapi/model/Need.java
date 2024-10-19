@@ -144,4 +144,18 @@ public class Need {
     public String toString() {
         return String.format(STRING_FORMAT, name, cost, quantity, type, description);
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (obj instanceof Need) {
+            Need nObj = (Need) obj;
+            return nObj.name.equals(this.name) && nObj.cost == this.cost && nObj.quantity == this.quantity
+                    && nObj.type.equals(this.type) && nObj.description.equals(this.description);
+        } else {
+            return false;
+        }
+    }
 }
