@@ -8,10 +8,10 @@ import { Component } from '@angular/core';
 export class LoginComponent {
 
   logIn() {
-    // TO IMPLEMENT LATER
+    
   }
 
   signUp() {
-    // TO IMPLEMENT LATER
+
   }
 }
