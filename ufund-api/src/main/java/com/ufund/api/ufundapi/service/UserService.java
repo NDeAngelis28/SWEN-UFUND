@@ -22,8 +22,8 @@ public class UserService {
      * the Controller and the FileDAO.
      * 
      * @param userDAO The {@link userDAO User Data Access Object} to
-     *                    perform CRUD operations <br>
-     *                    This dependency is injected by the Spring Framework
+     *                perform CRUD operations <br>
+     *                This dependency is injected by the Spring Framework
      */
     public UserService(UserDAO userDAO, CupboardService cupboardService) {
         this.userDAO = userDAO;
@@ -41,14 +41,16 @@ public class UserService {
      */
     public int addToBasket(Need need) throws IOException {
         Need cupboardNeed = cupboardService.getNeed(need.getName());
-        if (cupboardNeed != null){
-            if (need.getQuantity() > cupboardNeed.getQuantity()){
+        if (cupboardNeed != null) {
+            if (need.getQuantity() > cupboardNeed.getQuantity()) {
                 return 409;
             }
-            if (userDAO.addToBasket(need)){
+            if (userDAO.addToBasket(need)) {
                 return 200;
             }
         } else {
             return 404;
         }
+        return 0;
     }
+}
