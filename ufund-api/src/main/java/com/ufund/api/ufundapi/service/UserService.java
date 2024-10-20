@@ -1,0 +1,54 @@
+package com.ufund.api.ufundapi.service;
+
+import java.io.IOException;
+
+import org.springframework.stereotype.Component;
+
+import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.persistence.UserDAO;
+
+/**
+ * Handles the UserController requests for the User resources
+ * 
+ * @author Nick DeAngelis ndd7026
+ */
+@Component
+public class UserService {
+    private UserDAO userDAO;
+    private CupboardService cupboardService;
+
+    /**
+     * Constructor for the User Service Object. It is the intermediate between
+     * the Controller and the FileDAO.
+     * 
+     * @param userDAO The {@link userDAO User Data Access Object} to
+     *                    perform CRUD operations <br>
+     *                    This dependency is injected by the Spring Framework
+     */
+    public UserService(UserDAO userDAO, CupboardService cupboardService) {
+        this.userDAO = userDAO;
+        this.cupboardService = cupboardService;
+    }
+
+    /**
+     * Calls userDAO to create and save a {@linkplain Need need}
+     * 
+     * @param need {@linkplain Need need} object to be created and saved
+     *
+     * @return new {@link Need need} if successful, null otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public int addToBasket(Need need) throws IOException {
+        Need cupboardNeed = cupboardService.getNeed(need.getName());
+        if (cupboardNeed != null){
+            if (need.getQuantity() > cupboardNeed.getQuantity()){
+                return 409;
+            }
+            if (userDAO.addToBasket(need)){
+                return 200;
+            }
+        } else {
+            return 404;
+        }
+    }
