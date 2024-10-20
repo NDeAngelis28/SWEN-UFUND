@@ -45,7 +45,9 @@ public class UserService {
             if (need.getQuantity() > cupboardNeed.getQuantity()){
                 return 409;
             }
-            return userDAO.addToBasket(need);
+            if (userDAO.addToBasket(need)){
+                return 200;
+            }
         } else {
             return 404;
         }
