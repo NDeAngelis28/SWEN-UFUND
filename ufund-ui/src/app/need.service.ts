@@ -11,7 +11,6 @@ import { Need } from './need';
 })
 export class NeedService {
   private cupboardUrl = 'http://localhost:8080/cupboard';
-  private basketUrl = 'http://localhost:8080/basket';
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
@@ -71,13 +70,6 @@ export class NeedService {
     return this.http
       .put(url, need, this.httpOptions)
       .pipe(catchError(this.handleError<any>('updateNeed')));
-  }
-
-  addNeedBasket(need: Need): Observable<Need> {
-    const url = `${this.basketUrl}/need`;
-    return this.http
-      .post<Need>(url, need, this.httpOptions)
-      .pipe(catchError(this.handleError<Need>('addNeedBasket')));
   }
 
   /**
