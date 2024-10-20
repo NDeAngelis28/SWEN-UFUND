@@ -31,7 +31,7 @@ import com.ufund.api.ufundapi.service.UserService;
  * @author Alexander Ruffini
  */
 @RestController
-@RequestMapping("cupboard")
+@RequestMapping("basket")
 public class UserController {
     private static final Logger LOG = Logger.getLogger(UserController.class.getName());
     private UserService userService;
@@ -48,7 +48,8 @@ public class UserController {
     }
 
     /**
-     * Creates a {@linkplain Need need} with the provided need object in the cupboard
+     * Creates a {@linkplain Need need} with the provided need object in the
+     * cupboard
      * 
      * @param need - The {@link Need need} to create
      * 
@@ -68,15 +69,15 @@ public class UserController {
             int status = userService.addToBasket(need);
             if (status == 200) {
                 return new ResponseEntity<>(HttpStatus.OK);
-            } else if (status == 409){
+            } else if (status == 409) {
                 return new ResponseEntity<>(HttpStatus.CONFLICT);
-            } else if (status == 404){
+            } else if (status == 404) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
+        return null;
     }
 }
-
