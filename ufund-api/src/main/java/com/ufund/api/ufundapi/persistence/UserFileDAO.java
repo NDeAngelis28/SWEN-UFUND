@@ -95,7 +95,7 @@ public class UserFileDAO implements UserDAO {
      * @param username the username of the user
      * @return true if user exists, false otherwise
      */
-    private boolean UserExists(String username) {
+    private boolean userExists(String username) {
         return users.containsKey(username);
     }
 
@@ -136,15 +136,15 @@ public class UserFileDAO implements UserDAO {
         return true;
     }
 
-    private void UpdateUserData() throws IOException {
+    private void updateUserData() throws IOException {
         user.setBasket(basket);
         users.replace(user.getUsername(), user);
         save();
     }
 
     @Override
-    public boolean LogIn(String username) throws IOException {
-        if (UserExists(username)) {
+    public boolean logIn(String username) throws IOException {
+        if (userExists(username)) {
             this.user = users.get(username);
             synchronized (basket) {
                 loadUserData();
@@ -159,8 +159,8 @@ public class UserFileDAO implements UserDAO {
      ** {@inheritDoc}
      */
     @Override
-    public boolean LogOut() throws IOException {
-        UpdateUserData();
+    public boolean logOut() throws IOException {
+        updateUserData();
         user = null;
         basket = null;
         return true;
@@ -170,8 +170,8 @@ public class UserFileDAO implements UserDAO {
      ** {@inheritDoc}
      */
     @Override
-    public boolean SignUp(String username) throws IOException {
-        if (!UserExists(username)) {
+    public boolean signUp(String username) throws IOException {
+        if (!userExists(username)) {
             synchronized (basket) {
                 basket = new HashMap<String, Integer>();
                 this.user = new User(username, basket);
@@ -187,13 +187,13 @@ public class UserFileDAO implements UserDAO {
      ** {@inheritDoc}
      */
     @Override
-    public boolean AddToBasket(Need need) throws IOException {
+    public boolean addToBasket(Need need) throws IOException {
         synchronized (basket) {
             if (basket.containsKey(need.getName())) {
                 return false;
             } else {
                 basket.put(need.getName(), need.getQuantity());
-                UpdateUserData();
+                updateUserData();
                 return true;
             }
         }

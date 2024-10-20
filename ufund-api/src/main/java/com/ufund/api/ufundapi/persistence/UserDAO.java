@@ -19,7 +19,7 @@ public interface UserDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    boolean LogIn(String username) throws IOException;
+    boolean logIn(String username) throws IOException;
 
     /**
      * Signs up new User
@@ -29,7 +29,7 @@ public interface UserDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    boolean SignUp(String username) throws IOException;
+    boolean signUp(String username) throws IOException;
 
     /**
      * Logs User out
@@ -38,7 +38,7 @@ public interface UserDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    boolean LogOut() throws IOException;
+    boolean logOut() throws IOException;
 
     /**
      * Creates and saves a {@linkplain Need need} to the users basket
@@ -49,5 +49,5 @@ public interface UserDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    boolean AddToBasket(Need need) throws IOException;
+    boolean addToBasket(Need need) throws IOException;
 }
