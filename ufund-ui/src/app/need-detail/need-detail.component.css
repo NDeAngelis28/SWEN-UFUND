@@ -1,29 +1,52 @@
-/* NeedDetailComponent's private CSS styles */
-label {
-  color: #435960;
-  font-weight: bold;
-}
-input {
-  font-size: 1em;
-  padding: 0.5rem;
-}
-button {
-  margin-top: 20px;
-  margin-right: 0.5rem;
-  background-color: #eee;
-  padding: 1rem;
-  border-radius: 4px;
-  font-size: 1rem;
-}
-button:hover {
-  background-color: #cfd8dc;
-}
-button:disabled {
-  background-color: #eee;
-  color: #ccc;
-  cursor: auto;
+/* Center the entire content */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3rem;
 }
 
-h2 {
+/* Container to hold the need details */
+.details-container {
   text-align: center;
+  background-color: #f8f9fa;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Label and text styling */
+h2 {
+  color: #2e4053;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+div span {
+  font-weight: bold;
+  color: #435960;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+div {
+  margin-bottom: 1rem;
+}
+
+/* Styling the button */
+button {
+  margin-top: 20px;
+  background-color: #435960;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3a4f61;
 }
