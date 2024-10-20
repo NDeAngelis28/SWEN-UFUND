@@ -22,7 +22,7 @@ public interface UserDAO {
     boolean logIn(String username) throws IOException;
 
     /**
-     * Signs up new User
+     * Signs up new User, and logs them in
      * 
      * @param username the username of the new user
      * @return True if User was successfully created and logged in, false otherwise.
@@ -32,7 +32,7 @@ public interface UserDAO {
     boolean signUp(String username) throws IOException;
 
     /**
-     * Logs User out
+     * Logs currently logged in User out
      * 
      * @return true if user successfully logged out
      * 

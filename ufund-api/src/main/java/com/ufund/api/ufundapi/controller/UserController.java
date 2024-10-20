@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
+import com.ufund.api.ufundapi.service.CupboardService;
 import com.ufund.api.ufundapi.service.UserService;
 
 /**
@@ -79,5 +81,89 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return null;
+    }
+
+    /**
+     * Logs user into existing account
+     * 
+     * @param username - The {@link User user's} username to log in
+     * 
+     * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
+     *         ResponseEntity with HTTP status of 404 (NOT FOUND) if username does
+     *         not exist <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @GetMapping(value = "login/", params = "username")
+    public ResponseEntity<User> logIn(@RequestParam String username) {
+        LOG.info("GET /basket/login/?username=" + username);
+        try {
+            boolean result = userService.logIn(username);
+            if (result) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Signs user up with new account and logs them in, should the user not exist
+     * already
+     *
+     * @return if successful, ResponseEntity with HTTP status of 201 (Created) <br>
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if username already
+     *         exists <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @PostMapping(value = "signup/", params = "username")
+    public ResponseEntity<User> signUp(@RequestParam String username) {
+        LOG.info("GET /basket/signup/?username=" + username);
+        try {
+            boolean result = userService.signUp(username);
+            if (result) {
+                return new ResponseEntity<>(HttpStatus.CREATED);
+            } else {
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Logs user out of account.
+     *
+     * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if already signed
+     *         out<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @PutMapping("logout")
+    public ResponseEntity<User> logOut() {
+        LOG.info("GET /basket/logout");
+        try {
+            boolean result = userService.logOut();
+            if (result) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }

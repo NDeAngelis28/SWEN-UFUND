@@ -10,6 +10,7 @@ import com.ufund.api.ufundapi.persistence.UserDAO;
 /**
  * Handles the UserController requests for the User resources
  * 
+ * @author Travis Brown (tmb5932)
  * @author Nick DeAngelis ndd7026
  */
 @Component
@@ -47,10 +48,43 @@ public class UserService {
             }
             if (userDAO.addToBasket(need)) {
                 return 200;
+            } else {
+                return 409;
             }
         } else {
             return 404;
         }
-        return 0;
+    }
+
+    /**
+     * Logs existing {@linkplain User user} in
+     * 
+     * @param username the username of the user to log in
+     * @return true if log in successful, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean logIn(String username) throws IOException {
+        return userDAO.logIn(username);
+    }
+
+    /**
+     * Signs not currently existing {@linkplain User user} up and logs them in
+     * 
+     * @param username the username of the user to sign up
+     * @return true if sign up successful, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean signUp(String username) throws IOException {
+        return userDAO.signUp(username);
+    }
+
+    /**
+     * Logs out currently logged in {@linkplain User user}
+     * 
+     * @return true if sign up successful, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean logOut() throws IOException {
+        return userDAO.logOut();
     }
 }

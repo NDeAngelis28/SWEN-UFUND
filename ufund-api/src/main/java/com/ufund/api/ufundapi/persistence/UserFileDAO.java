@@ -2,12 +2,8 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Properties;
-import java.util.Set;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -60,7 +56,7 @@ public class UserFileDAO implements UserDAO {
      */
     private void loadUsers() throws IOException {
         User[] userArray = objectMapper.readValue(new File(filename), User[].class);
-
+        users = new HashMap<>();
         for (User user : userArray) {
             users.put(user.getUsername(), user);
         }
@@ -74,13 +70,12 @@ public class UserFileDAO implements UserDAO {
      */
     private boolean loadUserData() throws IOException {
         basket = new HashMap<>();
-
         // Deserializes the JSON objects from the file to an array of users
         // readValue will throw an IOException if there is an issue reading or finding
         // the file
         User[] userArray = objectMapper.readValue(new File(filename), User[].class);
         for (User user : userArray) {
-            if (user.getUsername() == this.user.getUsername()) {
+            if (user.getUsername().equals(this.user.getUsername())) {
                 this.basket = user.getBasket();
                 break;
             }
@@ -146,9 +141,7 @@ public class UserFileDAO implements UserDAO {
     public boolean logIn(String username) throws IOException {
         if (userExists(username)) {
             this.user = users.get(username);
-            synchronized (basket) {
-                loadUserData();
-            }
+            loadUserData();
             return true;
         } else {
             return false;
@@ -160,6 +153,9 @@ public class UserFileDAO implements UserDAO {
      */
     @Override
     public boolean logOut() throws IOException {
+        if (user == null) {
+            return true;
+        }
         updateUserData();
         user = null;
         basket = null;
@@ -172,12 +168,10 @@ public class UserFileDAO implements UserDAO {
     @Override
     public boolean signUp(String username) throws IOException {
         if (!userExists(username)) {
-            synchronized (basket) {
-                basket = new HashMap<String, Integer>();
-                this.user = new User(username, basket);
-                users.put(username, user);
-                return true;
-            }
+            basket = new HashMap<String, Integer>();
+            this.user = new User(username, basket);
+            users.put(username, user);
+            return true;
         } else {
             return false;
         }
@@ -188,6 +182,9 @@ public class UserFileDAO implements UserDAO {
      */
     @Override
     public boolean addToBasket(Need need) throws IOException {
+        if (user == null) {
+            return false;
+        }
         synchronized (basket) {
             if (basket.containsKey(need.getName())) {
                 return false;
