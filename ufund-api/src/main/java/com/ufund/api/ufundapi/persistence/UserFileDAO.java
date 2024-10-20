@@ -171,6 +171,7 @@ public class UserFileDAO implements UserDAO {
             basket = new HashMap<String, Integer>();
             this.user = new User(username, basket);
             users.put(username, user);
+            updateUserData();
             return true;
         } else {
             return false;
