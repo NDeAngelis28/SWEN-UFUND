@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
+import com.ufund.api.ufundapi.service.CupboardService;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -193,6 +194,20 @@ public class UserFileDAO implements UserDAO {
                 basket.put(need.getName(), need.getQuantity());
                 updateUserData();
                 return true;
+            }
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public HashMap<String, Integer> getBasket() {
+        synchronized(basket){
+            if (user == null) {
+                return null;
+            } else {
+                return user.getBasket();
             }
         }
     }

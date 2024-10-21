@@ -1,5 +1,7 @@
 package com.ufund.api.ufundapi.persistence;
 
+import java.util.HashMap;
+
 import java.io.IOException;
 
 import com.ufund.api.ufundapi.model.Need;
@@ -50,4 +52,14 @@ public interface UserDAO {
      * @throws IOException if an issue with underlying storage
      */
     boolean addToBasket(Need need) throws IOException;
+
+    /**
+     * Retrieves all {@linkplain Need needs in basket}
+     * 
+     * @return An array of {@link Need need} objects, may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    HashMap<String, Integer> getBasket() throws IOException;
 }
+
