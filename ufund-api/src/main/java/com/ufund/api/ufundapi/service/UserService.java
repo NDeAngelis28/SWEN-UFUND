@@ -5,6 +5,7 @@ import java.io.IOException;
 import org.springframework.stereotype.Component;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.persistence.UserDAO;
 
 /**
@@ -86,5 +87,15 @@ public class UserService {
      */
     public boolean logOut() throws IOException {
         return userDAO.logOut();
+    }
+
+    /**
+     * Gets the currently logged in {@linkplain User user}
+     * 
+     * @return User who is signed in, null if no user is currently signed in
+     * @throws IOException if an issue with underlying storage
+     */
+    public User getUser() throws IOException {
+        return userDAO.getUser();
     }
 }

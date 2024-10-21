@@ -164,4 +164,31 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    /**
+     * Gets the currently signed in user.
+     *
+     * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if no user is
+     *         signed in <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @GetMapping("user")
+    public ResponseEntity<User> getUser() {
+        LOG.info("GET /basket/user");
+        try {
+            User user = userService.getUser();
+            if (user != null) {
+                return new ResponseEntity<User>(user, HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // No user signed in
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
