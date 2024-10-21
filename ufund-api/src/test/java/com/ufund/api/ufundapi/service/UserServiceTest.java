@@ -1,10 +1,14 @@
 package com.ufund.api.ufundapi.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -12,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.persistence.UserDAO;
 
 /**
@@ -77,4 +82,103 @@ public class UserServiceTest {
         assertEquals(HttpStatus.CONFLICT, responseCN);
     }
 
+    @Test
+    public void testLogIn() throws IOException {
+        // Setup
+        String username = "realUser";
+
+        when(mockUserDAO.logIn(username)).thenReturn(true);
+
+        // Invoke
+        boolean result = userService.logIn(username);
+        // Analyze
+        assertTrue(result);
+    }
+
+    @Test
+    public void testLogInFail() throws IOException {
+        // Setup
+        String username = "fakeUser";
+
+        when(mockUserDAO.logIn(username)).thenReturn(false);
+
+        // Invoke
+        boolean result = userService.logIn(username);
+        // Analyze
+        assertFalse(result);
+    }
+
+    @Test
+    public void testSignUp() throws IOException {
+        // Setup
+        String username = "newUser";
+
+        when(mockUserDAO.signUp(username)).thenReturn(true);
+
+        // Invoke
+        boolean result = userService.signUp(username);
+
+        // Analyze
+        assertTrue(result);
+    }
+
+    @Test
+    public void testSignUpFail() throws IOException {
+        // Setup
+        String username = "existingUser";
+
+        when(mockUserDAO.signUp(username)).thenReturn(false);
+
+        // Invoke
+        boolean result = userService.signUp(username);
+
+        // Analyze
+        assertFalse(result);
+    }
+
+    @Test
+    public void testLogOut() throws IOException {
+        when(mockUserDAO.logOut()).thenReturn(true);
+
+        // Invoke
+        boolean result = userService.logOut();
+
+        // Analyze
+        assertTrue(result);
+    }
+
+    @Test
+    public void testLogOutFail() throws IOException {
+        when(mockUserDAO.logOut()).thenReturn(false);
+
+        // Invoke
+        boolean result = userService.logOut();
+
+        // Analyze
+        assertFalse(result);
+    }
+
+    @Test
+    public void testGetUser() throws IOException {
+        User usr = new User("coolGuy22", new HashMap<>());
+
+        when(mockUserDAO.getUser()).thenReturn(usr);
+
+        // Invoke
+        User result = userService.getUser();
+
+        // Analyze
+        assertEquals(usr, result);
+    }
+
+    @Test
+    public void testGetUserFail() throws IOException {
+        when(mockUserDAO.getUser()).thenReturn(null);
+
+        // Invoke
+        User result = userService.getUser();
+
+        // Analyze
+        assertNull(result);
+    }
 }
