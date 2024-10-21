@@ -64,19 +64,12 @@ public class UserController {
     public ResponseEntity<Need> addToBasket(@RequestBody Need need) {
         LOG.info("POST /basket/need " + need);
         try {
-            int status = userService.addToBasket(need);
-            if (status == 200) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else if (status == 409) {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
-            } else if (status == 404) {
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-            }
+            HttpStatus status = userService.addToBasket(need);
+            return new ResponseEntity<>(status);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        return null;
     }
 
     /**
@@ -155,7 +148,7 @@ public class UserController {
             if (result) {
                 return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // no user signed in
             }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
