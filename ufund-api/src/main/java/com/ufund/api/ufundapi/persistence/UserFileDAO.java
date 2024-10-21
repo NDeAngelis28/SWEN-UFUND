@@ -203,12 +203,11 @@ public class UserFileDAO implements UserDAO {
      */
     @Override
     public HashMap<String, Integer> getBasket() {
+        if (user == null) {
+            return null;
+        } 
         synchronized(basket){
-            if (user == null) {
-                return null;
-            } else {
-                return user.getBasket();
-            }
+            return user.getBasket();
         }
     }
 }
