@@ -196,4 +196,12 @@ public class UserFileDAO implements UserDAO {
             }
         }
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public User getUser() {
+        return user;
+    }
 }

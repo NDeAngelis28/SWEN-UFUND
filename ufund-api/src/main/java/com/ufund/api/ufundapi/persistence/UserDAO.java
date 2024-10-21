@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.persistence;
 import java.io.IOException;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 
 /**
  * Interface for User object persistence
@@ -50,4 +51,11 @@ public interface UserDAO {
      * @throws IOException if an issue with underlying storage
      */
     boolean addToBasket(Need need) throws IOException;
+
+    /**
+     * Gets the currently signed in {@linkplain User user}
+     * 
+     * @return the user signed in currently, null if no user signed in
+     */
+    User getUser();
 }
