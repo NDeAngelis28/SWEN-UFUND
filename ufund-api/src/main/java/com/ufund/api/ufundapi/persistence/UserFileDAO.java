@@ -140,6 +140,9 @@ public class UserFileDAO implements UserDAO {
 
     @Override
     public boolean logIn(String username) throws IOException {
+        if (user != null) {
+            logOut();
+        }
         if (userExists(username)) {
             this.user = users.get(username);
             loadUserData();
@@ -168,6 +171,9 @@ public class UserFileDAO implements UserDAO {
      */
     @Override
     public boolean signUp(String username) throws IOException {
+        if (user != null) {
+            logOut();
+        }
         if (!userExists(username)) {
             basket = new HashMap<String, Integer>();
             this.user = new User(username, basket);
