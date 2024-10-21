@@ -191,9 +191,6 @@ public class UserController {
      *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if no user is
      *         signed in <br>
      * 
-     * 
-     *         otherwise
-     * 
      * @author Travis Brown (tmb5932)
      */
     @GetMapping("user")
