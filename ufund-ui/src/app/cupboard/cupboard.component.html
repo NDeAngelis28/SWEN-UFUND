@@ -76,7 +76,22 @@
   <div class="modal-content">
     <h3>Add to Funding Basket</h3>
     <p>How many units of {{ selectedNeed.name }} would you like to add?</p>
-    <input type="number" [(ngModel)]="quantityToAdd" min="1" step="1" />
+    <div class="quantity-container">
+      <button type="button" class="step-button" (click)="increaseValue()">
+        +
+      </button>
+      <input
+        type="number"
+        [(ngModel)]="quantityToAdd"
+        min="1"
+        step="1"
+        max="{{ selectedNeed.quantity }}"
+      />
+      <button type="button" class="step-button" (click)="decreaseValue()">
+        -
+      </button>
+    </div>
+
     <button (click)="addBasket(selectedNeed, quantityToAdd)">Confirm</button>
     <button (click)="cancel()">Cancel</button>
   </div>
