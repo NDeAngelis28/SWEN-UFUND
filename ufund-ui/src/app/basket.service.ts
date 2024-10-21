@@ -31,9 +31,15 @@ export class BasketService {
   }
 
   signUp(username: String): Observable<User> {
-    const url = `${this.basketUrl}/signup/?username=`;
+    const url = `${this.basketUrl}/signup/?username=${username}`;
     
-    return this.http.post<User>(url + `${username}`, this.httpOptions);
+    return this.http.post<User>(url, this.httpOptions);
+  }
+
+  logOut() {
+    const url = `${this.basketUrl}/logout`;
+
+    return this.http.put<User>(url, this.httpOptions);
   }
 
   /**

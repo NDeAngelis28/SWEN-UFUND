@@ -1,13 +1,18 @@
-<h2>LOGIN COMPONENT!</h2>
+<div class="login-container" *ngIf="!loggedIn">
+  <label for="username">Log In Or Sign Up</label>
+  <input type="text" id="username" #username placeholder="enter username" />
 
-<div class="button-container">
-  <label for="username">Username: </label>
-  <input id="username" #username placeholder="enter username" />
+  <div class="button-container">
+    <button type="button" class="user-button" (click)="logIn(username.value)">
+      Log In
+    </button>
+    <button type="button" class="user-button" (click)="signUp(username.value)">
+      Sign Up
+    </button>
+  </div>
+</div>
 
-  <button type="button" class="login-button" (click)="logIn(username.value)">
-    Log In
-  </button>
-  <button type="button" class="signup-button" (click)="signUp(username.value)">
-    Sign Up
-  </button>
+<div class="login-container" *ngIf="loggedIn">
+  <label>Log Out</label>
+  <button type="button" class="user-button" (click)="logOut()">Log Out</button>
 </div>
