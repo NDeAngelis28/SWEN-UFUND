@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { BasketService } from '../basket.service';
 
 @Component({
   selector: 'app-login',
@@ -7,11 +8,13 @@ import { Component } from '@angular/core';
 })
 export class LoginComponent {
 
-  logIn() {
-    
+  constructor(private basketService: BasketService) {}
+
+  logIn(username : string) {
+    this.basketService.logIn(username).subscribe();
   }
 
-  signUp() {
-
+  signUp(username : string) {
+    this.basketService.signUp(username).subscribe();
   }
 }

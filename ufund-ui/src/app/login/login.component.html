@@ -1,8 +1,13 @@
 <h2>LOGIN COMPONENT!</h2>
 
 <div class="button-container">
-  <button type="button" class="login-button" (click)="logIn()">Log In</button>
-  <button type="button" class="signup-button" (click)="signUp()">
+  <label for="username">Username: </label>
+  <input id="username" #username placeholder="enter username" />
+
+  <button type="button" class="login-button" (click)="logIn(username.value)">
+    Log In
+  </button>
+  <button type="button" class="signup-button" (click)="signUp(username.value)">
     Sign Up
   </button>
 </div>
