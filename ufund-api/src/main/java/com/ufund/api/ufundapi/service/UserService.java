@@ -104,6 +104,10 @@ public class UserService {
         ArrayList<Need> basketNeedList = new ArrayList<>();
 
         HashMap<String, Integer> basket = userDAO.getBasket();
+        if (basket == null) {
+            return null;
+        }
+
         for (String needName : basket.keySet()) {
             int wantedQuantity = basket.get(needName);
             try {
