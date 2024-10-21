@@ -64,19 +64,12 @@ public class UserController {
     public ResponseEntity<Need> addToBasket(@RequestBody Need need) {
         LOG.info("POST /basket/need " + need);
         try {
-            int status = userService.addToBasket(need);
-            if (status == 200) {
-                return new ResponseEntity<>(HttpStatus.OK);
-            } else if (status == 409) {
-                return new ResponseEntity<>(HttpStatus.CONFLICT);
-            } else if (status == 404) {
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-            }
+            HttpStatus status = userService.addToBasket(need);
+            return new ResponseEntity<>(status);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        return null;
     }
 
     /**
@@ -155,8 +148,36 @@ public class UserController {
             if (result) {
                 return new ResponseEntity<>(HttpStatus.OK);
             } else {
-                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // no user signed in
             }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Responds to the getNeed request from CupboardDAO with an array of
+     * {@link Need needs}
+     * 
+     * @return ResponsiteEntity with an array of every {@link Need need} objects
+     *         that the cupboard is holding (These needs may be empty) it also
+     *         returns
+     *         HTTP status of OK<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     * 
+     * @author Nick DeAngelis ndd7026
+     */
+    @GetMapping("")
+    public ResponseEntity<Need[]> getBasket() {
+        LOG.info("GET /basket");
+        try {
+            Need[] needArray = userService.getBasket();
+            if (needArray == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -169,7 +190,8 @@ public class UserController {
      * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
      *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if no user is
      *         signed in <br>
-     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     * 
+     * 
      *         otherwise
      * 
      * @author Travis Brown (tmb5932)
