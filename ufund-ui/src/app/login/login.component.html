@@ -10,6 +10,9 @@
       Sign Up
     </button>
   </div>
+  <div *ngIf="errorMessage" class="errorMessage">
+    {{ errorMessage }}
+  </div>
 </div>
 
 <div class="login-container" *ngIf="loggedIn">
