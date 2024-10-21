@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { BasketService } from '../basket.service';
+import { User } from '../user';
 
 @Component({
   selector: 'app-login',
@@ -6,12 +8,71 @@ import { Component } from '@angular/core';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
+  loggedIn: boolean = false;
+  errorMessage: string = "";
 
-  logIn() {
-    
+  constructor(private basketService: BasketService) { }
+
+  ngOnInit(): void {
+    this.basketService.getUser().subscribe(
+      (user: User) => {
+        if (user) { // if user retrieved
+          this.loggedIn = true;
+        }
+      },
+      error => {
+        console.error('Failed to fetch user:', error);
+        this.loggedIn = false;
+      }
+    );
+  }
+  
+  logIn(username : string) {
+    this.basketService.logIn(username).subscribe(
+      response => {
+        // Set loggedIn to true for successful responses
+        this.loggedIn = true;
+        this.errorMessage = "";
+      },
+      error => {
+        // Set loggedIn to false for any 400 or 500 level errors
+          this.loggedIn = false;
+          switch (error.status) {
+            case 404: { this.errorMessage = "Username Not Found!"; break; }
+            case 409: { this.errorMessage = "Username Already Exists!"; break; }
+            case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
+            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
+            default: { this.errorMessage = "An error has occurred"; break; }
+          };
+      })
   }
 
-  signUp() {
+  signUp(username : string) {
+    if (username == "" || username == undefined) {
+      this.errorMessage = "Username Cannot Be Blank!";
+      return;
+    }
+    this.basketService.signUp(username).subscribe(
+      response => {
+        // Set loggedIn to true for successful responses
+        this.loggedIn = true;
+        this.errorMessage = "";
+      },
+      error => {
+        // Set loggedIn to false for any 400 or 500 level errors
+          this.loggedIn = false;
+          switch (error.status) {
+            case 404: { this.errorMessage = "Username Not Found!"; break; }
+            case 409: { this.errorMessage = "Username Already Exists!"; break; }
+            case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
+            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
+            default: { this.errorMessage = "An error has occurred"; break; }
+          };
+      });
+  }
 
+  logOut() {
+    this.basketService.logOut().subscribe();
+    this.loggedIn = false;
   }
 }

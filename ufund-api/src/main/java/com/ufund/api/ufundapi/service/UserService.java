@@ -1,9 +1,8 @@
 package com.ufund.api.ufundapi.service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import java.io.IOException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -91,6 +90,16 @@ public class UserService {
      */
     public boolean logOut() throws IOException {
         return userDAO.logOut();
+    }
+
+    /**
+     * Gets the currently logged in {@linkplain User user}
+     * 
+     * @return User who is signed in, null if no user is currently signed in
+     * @throws IOException if an issue with underlying storage
+     */
+    public User getUser() throws IOException {
+        return userDAO.getUser();
     }
 
     /**
