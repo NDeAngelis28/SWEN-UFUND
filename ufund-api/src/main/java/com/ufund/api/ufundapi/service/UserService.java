@@ -1,7 +1,10 @@
 package com.ufund.api.ufundapi.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 import com.ufund.api.ufundapi.model.Need;
@@ -41,19 +44,19 @@ public class UserService {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    public int addToBasket(Need need) throws IOException {
+    public HttpStatus addToBasket(Need need) throws IOException {
         Need cupboardNeed = cupboardService.getNeed(need.getName());
         if (cupboardNeed != null) {
             if (need.getQuantity() > cupboardNeed.getQuantity()) {
-                return 409;
+                return HttpStatus.BAD_REQUEST;
             }
             if (userDAO.addToBasket(need)) {
-                return 200;
+                return HttpStatus.OK;
             } else {
-                return 409;
+                return HttpStatus.CONFLICT;
             }
         } else {
-            return 404;
+            return HttpStatus.NOT_FOUND;
         }
     }
 
@@ -97,5 +100,38 @@ public class UserService {
      */
     public User getUser() throws IOException {
         return userDAO.getUser();
+    }
+
+    /**
+     * Calls cupboardDAO to retrieve all {@linkplain Need needs}
+     * 
+     * @return An array of {@link Need need} objects, may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public Need[] getBasket() throws IOException {
+        ArrayList<Need> basketNeedList = new ArrayList<>();
+
+        HashMap<String, Integer> basket = userDAO.getBasket();
+        if (basket == null) {
+            return null;
+        }
+
+        for (String needName : basket.keySet()) {
+            int wantedQuantity = basket.get(needName);
+            try {
+                Need need = cupboardService.getNeed(needName);
+                if (need != null) {
+                    need.setQuantity(wantedQuantity);
+                    basketNeedList.add(need);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        Need[] basketArray = new Need[basketNeedList.size()];
+        basketNeedList.toArray(basketArray);
+        return basketArray;
     }
 }
