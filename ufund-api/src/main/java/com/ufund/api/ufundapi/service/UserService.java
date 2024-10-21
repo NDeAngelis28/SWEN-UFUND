@@ -1,5 +1,8 @@
 package com.ufund.api.ufundapi.service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import java.io.IOException;
 
 import org.springframework.http.HttpStatus;
@@ -88,5 +91,38 @@ public class UserService {
      */
     public boolean logOut() throws IOException {
         return userDAO.logOut();
+    }
+
+    /**
+     * Calls cupboardDAO to retrieve all {@linkplain Need needs}
+     * 
+     * @return An array of {@link Need need} objects, may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public Need[] getBasket() throws IOException {
+        ArrayList<Need> basketNeedList = new ArrayList<>();
+
+        HashMap<String, Integer> basket = userDAO.getBasket();
+        if (basket == null) {
+            return null;
+        }
+
+        for (String needName : basket.keySet()) {
+            int wantedQuantity = basket.get(needName);
+            try {
+                Need need = cupboardService.getNeed(needName);
+                if (need != null) {
+                    need.setQuantity(wantedQuantity);
+                    basketNeedList.add(need);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        Need[] basketArray = new Need[basketNeedList.size()];
+        basketNeedList.toArray(basketArray);
+        return basketArray;
     }
 }
