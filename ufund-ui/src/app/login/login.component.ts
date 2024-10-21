@@ -21,20 +21,20 @@ export class LoginComponent {
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
-        if (error.status >= 400) {
           this.loggedIn = false;
           switch (error.status) {
             case 404: { this.errorMessage = "Username Not Found!"; break; }
             case 409: { this.errorMessage = "Username Already Exists!"; break; }
             case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
-          }
-        };
+            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
+            default: { this.errorMessage = "An error has occurred"; break; }
+          };
       })
   }
 
   signUp(username : string) {
     if (username == "" || username == undefined) {
-      this.errorMessage = "Username cannot be blank!";
+      this.errorMessage = "Username Cannot Be Blank!";
       return;
     }
     this.basketService.signUp(username).subscribe(
@@ -45,15 +45,14 @@ export class LoginComponent {
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
-        if (error.status >= 400) {
           this.loggedIn = false;
           switch (error.status) {
             case 404: { this.errorMessage = "Username Not Found!"; break; }
             case 409: { this.errorMessage = "Username Already Exists!"; break; }
             case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
-
-          }
-        };
+            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
+            default: { this.errorMessage = "An error has occurred"; break; }
+          };
       });
   }
 
