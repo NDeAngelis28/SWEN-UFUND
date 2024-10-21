@@ -124,7 +124,7 @@ public class UserController {
      */
     @PostMapping(value = "signup/", params = "username")
     public ResponseEntity<User> signUp(@RequestParam String username) {
-        LOG.info("GET /basket/signup/?username=" + username);
+        LOG.info("POST /basket/signup/?username=" + username);
         try {
             boolean result = userService.signUp(username);
             if (result) {
