@@ -1,6 +1,6 @@
 <h2>The Cupboard</h2>
 
-<div class="create-need-container" hidden>
+<div class="create-need-container">
   <label for="need-name">Need name: </label>
   <input id="need-name" #needName />
 
@@ -53,6 +53,14 @@
       (click)="delete(need)"
     >
       x
+    </button>
+    <button
+      type="button"
+      class="addtobasket"
+      title="addtobasket"
+      (click)="update(need)"
+    >
+      Add To Funding Basket
     </button>
   </li>
 </ul>
