@@ -27,8 +27,6 @@ import com.ufund.api.ufundapi.service.UserService;
  * 
  * @author Travis Brown (tmb5932)
  * @author Nick DeAngelis ndd7026@rit.edu
- * @author Colin Cannell (cjc1985)
- * @author Alexander Ruffini
  */
 @RestController
 @RequestMapping("basket")
