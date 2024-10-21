@@ -2,9 +2,11 @@ package com.ufund.api.ufundapi.service;
 
 import java.io.IOException;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.persistence.UserDAO;
 
 /**
@@ -40,19 +42,19 @@ public class UserService {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    public int addToBasket(Need need) throws IOException {
+    public HttpStatus addToBasket(Need need) throws IOException {
         Need cupboardNeed = cupboardService.getNeed(need.getName());
         if (cupboardNeed != null) {
             if (need.getQuantity() > cupboardNeed.getQuantity()) {
-                return 409;
+                return HttpStatus.BAD_REQUEST;
             }
             if (userDAO.addToBasket(need)) {
-                return 200;
+                return HttpStatus.OK;
             } else {
-                return 409;
+                return HttpStatus.CONFLICT;
             }
         } else {
-            return 404;
+            return HttpStatus.NOT_FOUND;
         }
     }
 

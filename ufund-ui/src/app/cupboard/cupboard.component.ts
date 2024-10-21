@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-
 import { Need } from '../need';
 import { NeedService } from '../need.service';
+import { BasketService } from '../basket.service';
 
 @Component({
   selector: 'app-cupboard',
@@ -10,8 +10,13 @@ import { NeedService } from '../need.service';
 })
 export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
+  selectedNeed: Need | null = null; // Track the selected need for modal
+  quantityToAdd: number = 1; // Track quantity to add
 
-  constructor(private needService: NeedService) {}
+  constructor(
+    private needService: NeedService,
+    private basketService: BasketService
+  ) {}
 
   ngOnInit(): void {
     this.getCupboard();
@@ -51,8 +56,20 @@ export class CupboardComponent implements OnInit {
     this.needService.deleteNeed(need.name).subscribe();
   }
 
-  addBasket(need: Need): void {
-    this.cupboard = this.cupboard.filter((h) => h !== need);
-    this.needService.addNeedBasket(need).subscribe();
+  // Method to show the popup for adding to the basket
+  promptQuantity(need: Need): void {
+    this.selectedNeed = need;
+    this.quantityToAdd = 1; // Reset quantity to 1
+  }
+
+  // Method to add the need to the basket
+  addBasket(need: Need, quantity: number): void {
+    this.selectedNeed = null; // Hide modal
+    need.quantity = quantity; // Set the quantity to the user-specified value
+    this.basketService.addNeedBasket(need).subscribe();
+  }
+
+  cancel(): void {
+    this.selectedNeed = null; // Hide modal without adding
   }
 }
