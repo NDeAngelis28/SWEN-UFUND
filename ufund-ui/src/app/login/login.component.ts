@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { BasketService } from '../basket.service';
+import { User } from '../user';
 
 @Component({
   selector: 'app-login',
@@ -10,8 +11,22 @@ export class LoginComponent {
   loggedIn: boolean = false;
   errorMessage: string = "";
 
-  constructor(private basketService: BasketService) {}
+  constructor(private basketService: BasketService) { }
 
+  ngOnInit(): void {
+    this.basketService.getUser().subscribe(
+      (user: User) => {
+        if (user) { // if user retrieved
+          this.loggedIn = true;
+        }
+      },
+      error => {
+        console.error('Failed to fetch user:', error);
+        this.loggedIn = false;
+      }
+    );
+  }
+  
   logIn(username : string) {
     this.basketService.logIn(username).subscribe(
       response => {
