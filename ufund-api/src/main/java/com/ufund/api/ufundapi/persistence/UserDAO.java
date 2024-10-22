@@ -69,4 +69,15 @@ public interface UserDAO {
      * @throws IOException if an issue with underlying storage
      */
     HashMap<String, Integer> getBasket() throws IOException;
+
+    /**
+     * Deletes a {@linkplain Need need} from the users basket
+     * 
+     * @param name The name of the {@link Need need} to delete
+     * 
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    boolean deleteNeed(String name) throws IOException;
 }

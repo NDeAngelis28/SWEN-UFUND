@@ -134,4 +134,15 @@ public class UserService {
         basketNeedList.toArray(basketArray);
         return basketArray;
     }
+
+    /**
+     * Deletes a {@link Need need} from the user's basket
+     * 
+     * @param name The name of the need to be deleted
+     * @return true if the need was successfully deleted, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean deleteNeed(String name) throws IOException {
+        return userDAO.deleteNeed(name);
+    }
 }
