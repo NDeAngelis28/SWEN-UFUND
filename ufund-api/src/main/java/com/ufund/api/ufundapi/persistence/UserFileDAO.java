@@ -224,4 +224,29 @@ public class UserFileDAO implements UserDAO {
     public User getUser() {
         return user;
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean deleteNeed(String name) throws IOException {
+        if (user == null) {
+            return false;
+        }
+        synchronized (basket) {
+            if (basket.containsKey(name)) {
+                basket.remove(name);
+                try {
+                    updateUserData();
+                    return save();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+
+    }
 }
