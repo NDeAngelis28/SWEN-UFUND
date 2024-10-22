@@ -15,8 +15,8 @@ import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.service.UserService;
 
 public class UserControllerTest {
-    private UserController UserController;
     private UserService mockUserService;
+    private UserController userController;
 
     /**
      * Before each test, create a new CupboardController object and inject
@@ -25,13 +25,13 @@ public class UserControllerTest {
     @BeforeEach
     public void setupCupboardController() {
         mockUserService = mock(UserService.class);
-        UserController = new UserController(mockUserService);
+        userController = new UserController(mockUserService);
     }
 
     @Test
     public void testAddToBasket() throws IOException { // getNeed may throw IOException
 
-        when(mockCupboardService.getNeed(need.getName())).thenReturn(need);
+        when(mockUserService.getNeed(need.getName())).thenReturn(need);
 
         // Invoke
         ResponseEntity<Need> response = CupboardController.getNeed(need.getName());
