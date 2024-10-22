@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
-import com.ufund.api.ufundapi.service.CupboardService;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
