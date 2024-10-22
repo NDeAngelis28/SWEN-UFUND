@@ -1,10 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Need } from '../need';
+import { BasketService } from '../basket.service';
 
 @Component({
-  selector: 'app-funding-basket',
+  selector: 'app-basket',
   templateUrl: './funding-basket.component.html',
-  styleUrl: './funding-basket.component.css'
+  styleUrls: ['./funding-basket.component.css'],
 })
-export class FundingBasketComponent {
+export class FundingBasketComponent implements OnInit {
+  basket: Need[] = [];
+  selectedNeed: Need | null = null; // Track the selected need for modal
 
+  constructor(private basketService: BasketService) {}
+
+  ngOnInit(): void {
+    this.getBasket();
+  }
+
+  getBasket(): void {
+    this.basketService
+      .getBasket()
+      .subscribe((basket) => (this.basket = basket));
+  }
 }
