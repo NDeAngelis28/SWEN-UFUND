@@ -15,7 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Implements functionality for JSON file-based persistence for Users
+ * Implements functionality for JSON file-based persistance for Users
  * 
  * {@literal @}Component Spring annotation instantiates a single instance of
  * this class and injects the instance into other classes as needed
@@ -24,12 +24,12 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class UserFileDAO implements UserDAO {
-    // Local cache of User objects, to avoid reading from file each time
+    // Local cache of Need objects, to avoid reading from file each time
     HashMap<String, User> users;
     HashMap<String, Integer> basket;
     User user;
 
-    // Provides conversion between User objects and JSON text format
+    // Provides conversion between Need objects and JSON text format
     private ObjectMapper objectMapper;
 
     // Filename to read from and write to
@@ -64,13 +64,16 @@ public class UserFileDAO implements UserDAO {
     }
 
     /**
-     * Loads a specific user's basket
+     * Loads a specific users basket
      * 
      * @return true if user data is loaded successfully
      * @throws IOException if an issue with underlying storage
      */
     private boolean loadUserData() throws IOException {
         basket = new HashMap<>();
+        // Deserializes the JSON objects from the file to an array of users
+        // readValue will throw an IOException if there is an issue reading or finding
+        // the file
         User[] userArray = objectMapper.readValue(new File(filename), User[].class);
         for (User user : userArray) {
             if (user.getUsername().equals(this.user.getUsername())) {
@@ -78,6 +81,7 @@ public class UserFileDAO implements UserDAO {
                 break;
             }
         }
+
         return true;
     }
 
@@ -117,7 +121,13 @@ public class UserFileDAO implements UserDAO {
      */
     private boolean save() throws IOException {
         User[] userArray = getAllUsers();
+
+        // Formats the JSON writer, so the data file is organized
         objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+        // Serializes the Need objects to JSON objects
+        // readValue will throw an IOException if there is an issue reading or finding
+        // the file
         objectMapper.writeValue(new File(filename), userArray);
         return true;
     }
@@ -142,6 +152,9 @@ public class UserFileDAO implements UserDAO {
         }
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public boolean logOut() throws IOException {
         if (user == null) {
@@ -153,13 +166,16 @@ public class UserFileDAO implements UserDAO {
         return true;
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public boolean signUp(String username) throws IOException {
         if (user != null) {
             logOut();
         }
         if (!userExists(username)) {
-            basket = new HashMap<>();
+            basket = new HashMap<String, Integer>();
             this.user = new User(username, basket);
             users.put(username, user);
             updateUserData();
@@ -169,6 +185,9 @@ public class UserFileDAO implements UserDAO {
         }
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public boolean addToBasket(Need need) throws IOException {
         if (user == null) {
@@ -185,6 +204,9 @@ public class UserFileDAO implements UserDAO {
         }
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public HashMap<String, Integer> getBasket() {
         if (user == null) {
@@ -196,31 +218,7 @@ public class UserFileDAO implements UserDAO {
     }
 
     /**
-     ** Deletes a {@link Need need} from the user's basket
-     */
-    @Override
-    public boolean deleteNeed(String name) throws IOException {
-        if (user == null) {
-            return false;
-        }
-        synchronized (basket) {
-            if (basket.containsKey(name)) {
-                basket.remove(name);
-                try {
-                    updateUserData();
-                    return save();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-    }
-
-    /**
-     * Gets the currently signed-in user.
+     ** {@inheritDoc}
      */
     @Override
     public User getUser() {
