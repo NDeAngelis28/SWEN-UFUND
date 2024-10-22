@@ -125,4 +125,8 @@ public class UserService {
         basketNeedList.toArray(basketArray);
         return basketArray;
     }
+
+    public boolean deleteNeed(String name) throws IOException {
+        return userDAO.deleteNeed(name);
+    }
 }
