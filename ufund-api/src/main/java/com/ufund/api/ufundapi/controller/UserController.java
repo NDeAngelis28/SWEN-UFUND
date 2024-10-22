@@ -6,9 +6,7 @@ import java.util.logging.Logger;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,7 +35,7 @@ public class UserController {
     private UserService userService;
 
     /**
-     * Creates a REST API controller to respond to requests
+     * Creates a REST API controller to reponds to requests
      * 
      * @param cupboardService The {@link CupboardService cupboard service class} to
      *                        link the DAO to perform CRUD operations <br>
@@ -47,22 +45,52 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Other existing methods
+    /**
+     * Creates a {@linkplain Need need} with the provided need object in the
+     * cupboard
+     * 
+     * @param need - The {@link Need need} to create
+     * 
+     * @return ResponseEntity with created {@link Need need} object and HTTP status
+     *         of 201 (CREATED) <br>
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if {@link Need
+     *         need} object already exists<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Nick DeAngelis ndd7026
+     */
+    @PostMapping("need")
+    public ResponseEntity<Need> addToBasket(@RequestBody Need need) {
+        LOG.info("POST /basket/need " + need);
+        try {
+            HttpStatus status = userService.addToBasket(need);
+            return new ResponseEntity<>(status);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 
     /**
-     * Deletes a {@linkplain Need need} from the basket.
-     *
-     * @param name - The name of the {@link Need need} to delete.
-     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
-     *         ResponseEntity with HTTP status of 404 (NOT FOUND) if the need does not exist <br>
-     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
+     * Logs user into existing account
+     * 
+     * @param username - The {@link User user's} username to log in
+     * 
+     * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
+     *         ResponseEntity with HTTP status of 404 (NOT FOUND) if username does
+     *         not exist <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
      */
-    @DeleteMapping("need/{name}")
-    public ResponseEntity<Need[]> deleteNeedBasket(@PathVariable String name) {
-        LOG.info("DELETE /basket/need/" + name);
+    @GetMapping(value = "login/", params = "username")
+    public ResponseEntity<User> logIn(@RequestParam String username) {
+        LOG.info("GET /basket/login/?username=" + username);
         try {
-            boolean success = userService.deleteNeed(name);
-            if (success) {
+            boolean result = userService.logIn(username);
+            if (result) {
                 return new ResponseEntity<>(HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -74,7 +102,90 @@ public class UserController {
     }
 
     /**
-     * Gets the currently signed-in user.
+     * Signs user up with new account and logs them in, should the user not exist
+     * already
+     *
+     * @return if successful, ResponseEntity with HTTP status of 201 (Created) <br>
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if username already
+     *         exists <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @PostMapping(value = "signup/", params = "username")
+    public ResponseEntity<User> signUp(@RequestParam String username) {
+        LOG.info("POST /basket/signup/?username=" + username);
+        try {
+            boolean result = userService.signUp(username);
+            if (result) {
+                return new ResponseEntity<>(HttpStatus.CREATED);
+            } else {
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Logs user out of account.
+     *
+     * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if already signed
+     *         out<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
+     *         otherwise
+     * 
+     * @author Travis Brown (tmb5932)
+     */
+    @PutMapping("logout")
+    public ResponseEntity<User> logOut() {
+        LOG.info("GET /basket/logout");
+        try {
+            boolean result = userService.logOut();
+            if (result) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // no user signed in
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Responds to the getNeed request from CupboardDAO with an array of
+     * {@link Need needs}
+     * 
+     * @return ResponsiteEntity with an array of every {@link Need need} objects
+     *         that the cupboard is holding (These needs may be empty) it also
+     *         returns
+     *         HTTP status of OK<br>
+     *         ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+     *         <p>
+     * 
+     * @author Nick DeAngelis ndd7026
+     */
+    @GetMapping("")
+    public ResponseEntity<Need[]> getBasket() {
+        LOG.info("GET /basket");
+        try {
+            Need[] needArray = userService.getBasket();
+            if (needArray == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Gets the currently signed in user.
      *
      * @return if successful, ResponseEntity with HTTP status of 200 (OK) <br>
      *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if no user is
