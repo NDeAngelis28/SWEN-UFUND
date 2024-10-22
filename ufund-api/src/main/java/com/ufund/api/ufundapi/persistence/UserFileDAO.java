@@ -235,13 +235,8 @@ public class UserFileDAO implements UserDAO {
         synchronized (basket) {
             if (basket.containsKey(name)) {
                 basket.remove(name);
-                try {
-                    updateUserData();
-                    return save();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return false;
-                }
+                updateUserData();
+                return true;
             } else {
                 return false;
             }
