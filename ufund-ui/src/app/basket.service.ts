@@ -5,6 +5,7 @@ import { Observable, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 
 import { Need } from './need';
+import { User } from './user';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +22,30 @@ export class BasketService {
     return this.http
       .post<Need>(url, need, this.httpOptions)
       .pipe(catchError(this.handleError<Need>('addNeedBasket')));
+  }
+
+  logIn(username: String): Observable<User> {
+    const url = `${this.basketUrl}/login/?username=${username}`;
+
+    return this.http.get<User>(url, this.httpOptions);
+  }
+
+  getUser() : Observable<User> {
+    const url = `${this.basketUrl}/user`;
+
+    return this.http.get<User>(url, this.httpOptions);
+  }
+
+  signUp(username: String): Observable<User> {
+    const url = `${this.basketUrl}/signup/?username=${username}`;
+    
+    return this.http.post<User>(url, this.httpOptions);
+  }
+
+  logOut() {
+    const url = `${this.basketUrl}/logout`;
+
+    return this.http.put<User>(url, this.httpOptions);
   }
 
   /**

@@ -72,4 +72,31 @@ export class CupboardComponent implements OnInit {
   cancel(): void {
     this.selectedNeed = null; // Hide modal without adding
   }
+
+  increaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToAdd < this.selectedNeed.quantity) {
+      this.quantityToAdd++;
+    } else {
+      this.quantityToAdd = this.selectedNeed.quantity;
+    }
+  }
+
+  decreaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToAdd > 1) {
+      if (this.quantityToAdd > this.selectedNeed.quantity) {
+        this.quantityToAdd = this.selectedNeed.quantity;
+      } else {
+        this.quantityToAdd--;
+      }
+    } else {
+      this.quantityToAdd = 1;
+    }
+  }
+
 }

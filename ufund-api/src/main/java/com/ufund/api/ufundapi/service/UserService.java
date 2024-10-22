@@ -1,9 +1,8 @@
 package com.ufund.api.ufundapi.service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import java.io.IOException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -94,6 +93,16 @@ public class UserService {
     }
 
     /**
+     * Gets the currently logged in {@linkplain User user}
+     * 
+     * @return User who is signed in, null if no user is currently signed in
+     * @throws IOException if an issue with underlying storage
+     */
+    public User getUser() throws IOException {
+        return userDAO.getUser();
+    }
+
+    /**
      * Calls cupboardDAO to retrieve all {@linkplain Need needs}
      * 
      * @return An array of {@link Need need} objects, may be empty
@@ -126,6 +135,13 @@ public class UserService {
         return basketArray;
     }
 
+    /**
+     * Deletes a {@link Need need} from the user's basket
+     * 
+     * @param name The name of the need to be deleted
+     * @return true if the need was successfully deleted, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
     public boolean deleteNeed(String name) throws IOException {
         return userDAO.deleteNeed(name);
     }

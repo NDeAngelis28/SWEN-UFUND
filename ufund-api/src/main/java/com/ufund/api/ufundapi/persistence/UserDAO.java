@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.io.IOException;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 
 /**
  * Interface for User object persistence
@@ -54,6 +55,13 @@ public interface UserDAO {
     boolean addToBasket(Need need) throws IOException;
 
     /**
+     * Gets the currently signed in {@linkplain User user}
+     * 
+     * @return the user signed in currently, null if no user signed in
+     */
+    User getUser();
+
+    /**
      * Retrieves all {@linkplain Need needs in basket}
      * 
      * @return An array of {@link Need need} objects, may be empty
@@ -73,4 +81,3 @@ public interface UserDAO {
      */
     boolean deleteNeed(String name) throws IOException;
 }
-
