@@ -239,7 +239,7 @@ public class UserController {
 
     @PutMapping("checkout")
     public ResponseEntity<User> checkoutBasket() {
-        LOG.info("DELETE /basket/checkout");
+        LOG.info("PUT /basket/checkout");
         try {
             HttpStatus status = userService.checkoutBasket();
             return new ResponseEntity<>(status);
