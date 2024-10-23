@@ -93,4 +93,43 @@ public class UserControllerTest {
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
+
+    @Test
+    public void testSignUp() throws IOException { // getNeed may throw IOException
+        String username = "coolGuy1000";
+
+        when(mockUserService.signUp(username)).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<User> response = userController.signUp(username);
+
+        // Analyze
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+    }
+
+    @Test
+    public void testSignUpFail() throws IOException { // getNeed may throw IOException
+        String username = "badUsernamae";
+
+        when(mockUserService.signUp(username)).thenReturn(false);
+
+        // Invoke
+        ResponseEntity<User> response = userController.signUp(username);
+
+        // Analyze
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+    }
+
+    @Test
+    public void testSignUpError() throws IOException { // getNeed may throw IOException
+        String username = "badUsernamae";
+
+        when(mockUserService.signUp(username)).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<User> response = userController.signUp(username);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
 }
