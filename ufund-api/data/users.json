@@ -1,0 +1,15 @@
+[ {
+  "username" : "Billy Joel",
+  "basket" : {
+    "bacon" : 20,
+    "book" : 2
+  }
+}, {
+  "username" : "travis",
+  "basket" : {
+    "bacon" : 1,
+    "Baby Oil" : 15,
+    "Johnny" : 2,
+    "book" : 1
+  }
+} ]

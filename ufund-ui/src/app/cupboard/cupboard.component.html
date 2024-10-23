@@ -43,7 +43,13 @@
     <a routerLink="/detail/{{ need.name }}">
       <span class="badge">{{ need.name }}</span>
     </a>
-    <button type="button" class="edit" title="edit need" (click)="update(need)">
+    <button
+      type="button"
+      class="edit"
+      title="edit need"
+      (click)="update(need)"
+      hidden
+    >
       edit
     </button>
     <button
@@ -54,8 +60,39 @@
     >
       x
     </button>
+    <button
+      type="button"
+      class="addtobasket"
+      title="add to basket"
+      (click)="promptQuantity(need)"
+    >
+      Add To Funding Basket
+    </button>
   </li>
 </ul>
-<app-need-search></app-need-search>
 
-<app-need-detail></app-need-detail>
+<!-- Modal for adding to funding basket -->
+<div *ngIf="selectedNeed" class="modal">
+  <div class="modal-content">
+    <h3>Add to Funding Basket</h3>
+    <p>How many units of {{ selectedNeed.name }} would you like to add?</p>
+    <div class="quantity-container">
+      <button type="button" class="step-button" (click)="increaseValue()">
+        +
+      </button>
+      <input
+        type="number"
+        [(ngModel)]="quantityToAdd"
+        min="1"
+        step="1"
+        max="{{ selectedNeed.quantity }}"
+      />
+      <button type="button" class="step-button" (click)="decreaseValue()">
+        -
+      </button>
+    </div>
+
+    <button (click)="addBasket(selectedNeed, quantityToAdd)">Confirm</button>
+    <button (click)="cancel()">Cancel</button>
+  </div>
+</div>
