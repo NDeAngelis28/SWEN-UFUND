@@ -6,10 +6,5 @@
   }
 }, {
   "username" : "travis",
-  "basket" : {
-    "bacon" : 1,
-    "Baby Oil" : 15,
-    "Johnny" : 2,
-    "book" : 1
-  }
+  "basket" : { }
 } ]
