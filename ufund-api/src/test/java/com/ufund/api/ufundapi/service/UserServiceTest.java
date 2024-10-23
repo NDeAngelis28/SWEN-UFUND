@@ -8,8 +8,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import org.assertj.core.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -183,7 +185,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException{
+    public void testDeleteNeed() throws IOException {
         String needName = "baby oil";
 
         when(mockUserDAO.deleteNeed(needName)).thenReturn(true);
@@ -191,5 +193,67 @@ public class UserServiceTest {
         boolean response = userService.deleteNeed(needName);
 
         assertEquals(response, true);
+    }
+
+    @Test
+    public void testGetBasket() throws IOException {
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+
+        ArrayList<Need> expected = new ArrayList<>();
+        expected.add(need1);
+        expected.add(need2);
+        expected.add(need3);
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need1.getName(), need1.getQuantity());
+        basket.put(need2.getName(), need2.getQuantity());
+        basket.put(need3.getName(), need3.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
+        when(mockCupboardService.getNeed(need2.getName())).thenReturn(need2);
+        when(mockCupboardService.getNeed(need3.getName())).thenReturn(need3);
+
+        Need[] response = userService.getBasket();
+
+        assertTrue(expected.containsAll(Arrays.asList(response)));
+    }
+
+    @Test
+    public void testGetBasketFail() throws IOException {
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+
+        ArrayList<Need> expected = new ArrayList<>();
+        expected.add(need1);
+        expected.add(need2);
+        expected.add(need3);
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need1.getName(), need1.getQuantity());
+        basket.put(need2.getName(), need2.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
+        when(mockCupboardService.getNeed(need2.getName())).thenReturn(null);
+        when(mockCupboardService.getNeed(need3.getName())).thenReturn(need3);
+
+        Need[] response = userService.getBasket();
+        assertFalse(expected.containsAll(Arrays.asList(response))
+                && Arrays.asList(response).containsAll(expected));
+
+        when(mockUserDAO.getBasket()).thenReturn(null);
+        Need[] responseNull = userService.getBasket();
+        assertNull(responseNull);
+
+        when(mockCupboardService.getNeed(need3.getName())).thenThrow(IOException.class);
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+
+        Need[] responseError = userService.getBasket();
+        assertFalse(expected.containsAll(Arrays.asList(responseError))
+                && Arrays.asList(responseError).containsAll(expected));
     }
 }
