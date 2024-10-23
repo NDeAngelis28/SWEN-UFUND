@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,12 @@ import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.service.UserService;
 
+/**
+ * Test the User Controller class
+ * 
+ * @author Travis Brown (tmb5932)
+ */
+@Tag("Controller-tier")
 public class UserControllerTest {
     private UserService mockUserService;
     private UserController userController;
@@ -31,7 +38,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testAddToBasket() throws IOException { // getNeed may throw IOException
+    public void testAddToBasket() throws IOException {
         Need need = new Need("ketchup", 2.99, 10, "Condiment", "description");
 
         when(mockUserService.addToBasket(need)).thenReturn(HttpStatus.OK);
@@ -44,7 +51,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testAddToBasketError() throws IOException { // getNeed may throw IOException
+    public void testAddToBasketError() throws IOException {
         Need fail = new Need("ketchup", 2.99, 10, "Condiment", "description");
 
         when(mockUserService.addToBasket(fail)).thenThrow(IOException.class);
@@ -57,7 +64,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogIn() throws IOException { // getNeed may throw IOException
+    public void testLogIn() throws IOException {
         String username = "coolGuy1000";
 
         when(mockUserService.logIn(username)).thenReturn(true);
@@ -70,7 +77,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogInFail() throws IOException { // getNeed may throw IOException
+    public void testLogInFail() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.logIn(username)).thenReturn(false);
@@ -83,7 +90,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogInError() throws IOException { // getNeed may throw IOException
+    public void testLogInError() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.logIn(username)).thenThrow(IOException.class);
@@ -96,7 +103,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUp() throws IOException { // getNeed may throw IOException
+    public void testSignUp() throws IOException {
         String username = "coolGuy1000";
 
         when(mockUserService.signUp(username)).thenReturn(true);
@@ -109,7 +116,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUpFail() throws IOException { // getNeed may throw IOException
+    public void testSignUpFail() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.signUp(username)).thenReturn(false);
@@ -122,7 +129,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUpError() throws IOException { // getNeed may throw IOException
+    public void testSignUpError() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.signUp(username)).thenThrow(IOException.class);
@@ -135,7 +142,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOut() throws IOException { // getNeed may throw IOException
+    public void testLogOut() throws IOException {
         when(mockUserService.logOut()).thenReturn(true);
 
         // Invoke
@@ -146,7 +153,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOutFail() throws IOException { // getNeed may throw IOException
+    public void testLogOutFail() throws IOException {
         when(mockUserService.logOut()).thenReturn(false);
 
         // Invoke
@@ -157,7 +164,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOutError() throws IOException { // getNeed may throw IOException
+    public void testLogOutError() throws IOException {
         when(mockUserService.logOut()).thenThrow(IOException.class);
 
         // Invoke
@@ -168,7 +175,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUser() throws IOException { // getNeed may throw IOException
+    public void testGetUser() throws IOException {
         User user = new User("CoolMan21", new HashMap<String, Integer>());
 
         when(mockUserService.getUser()).thenReturn(user);
@@ -182,7 +189,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUserFail() throws IOException { // getNeed may throw IOException
+    public void testGetUserFail() throws IOException {
         when(mockUserService.getUser()).thenReturn(null);
 
         // Invoke
@@ -193,11 +200,50 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUserError() throws IOException { // getNeed may throw IOException
+    public void testGetUserError() throws IOException {
         when(mockUserService.getUser()).thenThrow(IOException.class);
 
         // Invoke
         ResponseEntity<User> response = userController.getUser();
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetBasket() throws IOException {
+        Need need1 = new Need("coolneed1", 2.11, 10, "Abstract", "Weird");
+        Need need2 = new Need("ketchup", 5.22, 1, "Condiment", "Red");
+        Need need3 = new Need("chips", 0.99, 99, "Snack", "tasty");
+        Need[] needs = { need1, need2, need3 };
+
+        when(mockUserService.getBasket()).thenReturn(needs);
+
+        // Invoke
+        ResponseEntity<Need[]> response = userController.getBasket();
+
+        // Analyze
+        assertEquals(needs, response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetBasketFail() throws IOException {
+        when(mockUserService.getBasket()).thenReturn(null);
+
+        // Invoke
+        ResponseEntity<Need[]> response = userController.getBasket();
+
+        // Analyze
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetBasketError() throws IOException { // getNeed may throw IOException
+        when(mockUserService.getBasket()).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<Need[]> response = userController.getBasket();
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
