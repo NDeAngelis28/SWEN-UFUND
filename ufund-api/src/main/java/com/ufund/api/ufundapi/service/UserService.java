@@ -103,9 +103,10 @@ public class UserService {
     }
 
     /**
-     * Calls cupboardDAO to retrieve all {@linkplain Need needs}
+     * Calls userDAO to retrieve all {@linkplain Need needs} in the users basket
      * 
-     * @return An array of {@link Need need} objects, may be empty
+     * @return An array of {@link Need need} objects, may be empty. Returns null if
+     *         no {@linkplain User user} is signed in
      * 
      * @throws IOException if an issue with underlying storage
      */
@@ -133,7 +134,65 @@ public class UserService {
         return basketArray;
     }
 
+    /**
+     * Calls userDAO to remove a {@linkplain Need need} from the currently logged
+     * in {@linkplain User users} basket
+     * 
+     * @return true if removes need successfully, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
     public boolean deleteNeed(String name) throws IOException {
         return userDAO.deleteNeed(name);
+    }
+
+    /**
+     * Calls userDAO to checkout all {@linkplain Need needs} in the currently logged
+     * in {@linkplain User users} basket
+     * 
+     * @return HTTP Status depending on result of checking out.
+     *         BAD REQUEST (400) if no user is signed in, or a checkout quantity is
+     *         greater than the requested amount in the cupboard.
+     *         CONFLICT (409) if one of the needs is no longer in the cupboard.
+     *         OK (200) if the checkout is successful.
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public HttpStatus checkoutBasket() throws IOException {
+        HashMap<String, Integer> basket = userDAO.getBasket();
+        if (basket == null) {
+            return HttpStatus.BAD_REQUEST;
+        }
+
+        // Checks that all the needs in the basket are still available for checking out
+        for (String needName : basket.keySet()) {
+            Need need = cupboardService.getNeed(needName);
+            int basketQuantity = basket.get(needName);
+            // Check If a need no longer exists in cupboard, if so delete it from the basket
+            // and return bad request
+            if (need == null) {
+                if (!userDAO.deleteNeed(needName)) {
+                    return HttpStatus.BAD_REQUEST;
+                }
+                return HttpStatus.CONFLICT;
+                // Check if if basket quantity is more than cupboard quantity, if so update
+                // basket to max and return bad request
+            } else if (need.getQuantity() < basketQuantity) {
+                userDAO.updateBasketNeedAmount(need);
+                return HttpStatus.BAD_REQUEST;
+            }
+        }
+
+        // If all needs still exist then check them out
+        for (String needName : basket.keySet()) {
+            int basketQuantity = basket.get(needName);
+            Need need = cupboardService.getNeed(needName);
+
+            need.setQuantity(need.getQuantity() - basketQuantity);
+            cupboardService.updateNeed(need);
+
+            userDAO.deleteNeed(needName);
+        }
+        return HttpStatus.OK;
     }
 }
