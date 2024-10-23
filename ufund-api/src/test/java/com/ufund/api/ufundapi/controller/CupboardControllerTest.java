@@ -19,7 +19,8 @@ import org.springframework.http.ResponseEntity;
 /**
  * Test the Cupboard Controller class
  * 
- * @author SWEN Faculty
+ * @author Nick DeAngelis
+ * @author Travis Brown (tmb5932)
  */
 @Tag("Controller-tier")
 public class CupboardControllerTest {

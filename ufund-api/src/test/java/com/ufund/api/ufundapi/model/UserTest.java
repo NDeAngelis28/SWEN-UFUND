@@ -9,6 +9,11 @@ import java.util.HashMap;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Test the User Model class
+ * 
+ * @author Travis Brown (tmb5932)
+ */
 @Tag("Model-tier")
 public class UserTest {
 
