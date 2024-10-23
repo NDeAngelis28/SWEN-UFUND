@@ -80,4 +80,15 @@ public interface UserDAO {
      * @throws IOException if an issue with underlying storage
      */
     boolean deleteNeed(String name) throws IOException;
+
+    /**
+     * Updates a {@linkplain Need needs} amount to buy in the users basket
+     * 
+     * @param need The need in the user's basket to update
+     * 
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    boolean updateBasketNeedAmount(Need need) throws IOException;
 }

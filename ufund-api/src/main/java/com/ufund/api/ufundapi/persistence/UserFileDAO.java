@@ -131,12 +131,33 @@ public class UserFileDAO implements UserDAO {
         return true;
     }
 
+    /**
+     * Updates the user basket and saves
+     * 
+     * @throws IOException when file cannot be accessed or written to
+     */
     private void updateUserData() throws IOException {
         user.setBasket(basket);
         users.replace(user.getUsername(), user);
         save();
     }
 
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean updateBasketNeedAmount(Need need) throws IOException {
+        if (!basket.containsKey(need.getName())) {
+            return false;
+        }
+        basket.replace(need.getName(), need.getQuantity());
+        updateUserData();
+        return true;
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public boolean logIn(String username) throws IOException {
         if (user != null) {
@@ -241,6 +262,5 @@ public class UserFileDAO implements UserDAO {
                 return false;
             }
         }
-
     }
 }
