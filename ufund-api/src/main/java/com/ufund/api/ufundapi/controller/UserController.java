@@ -6,7 +6,9 @@ import java.util.logging.Logger;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -202,6 +204,32 @@ public class UserController {
                 return new ResponseEntity<User>(user, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // No user signed in
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /*
+     * Deletes a {@linkplain Need need} from the basket.
+     *
+     * @param name - The name of the {@link Need need} to delete.
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     * ResponseEntity with HTTP status of 404 (NOT FOUND) if the need does not exist
+     * <br>
+     * ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
+     */
+    @DeleteMapping("need/{name}")
+    public ResponseEntity<Need[]> deleteNeedBasket(@PathVariable String name) {
+        LOG.info("DELETE /basket/need/" + name);
+        try {
+            boolean success = userService.deleteNeed(name);
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
