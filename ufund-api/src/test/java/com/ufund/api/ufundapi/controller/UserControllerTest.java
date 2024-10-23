@@ -30,15 +30,28 @@ public class UserControllerTest {
 
     @Test
     public void testAddToBasket() throws IOException { // getNeed may throw IOException
+        Need need = new Need("ketchup", 2.99, 10, "Condiment", "description");
 
-        when(mockUserService.getNeed(need.getName())).thenReturn(need);
+        when(mockUserService.addToBasket(need)).thenReturn(HttpStatus.OK);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.getNeed(need.getName());
+        ResponseEntity<Need> response = userController.addToBasket(need);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(need, response.getBody());
+    }
+
+    @Test
+    public void testAddToBasketError() throws IOException { // getNeed may throw IOException
+        Need fail = new Need("ketchup", 2.99, 10, "Condiment", "description");
+
+        when(mockUserService.addToBasket(fail)).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<Need> failResponse = userController.addToBasket(fail);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, failResponse.getStatusCode());
     }
 
 }
