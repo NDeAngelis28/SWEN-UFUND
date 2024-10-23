@@ -256,4 +256,37 @@ public class UserServiceTest {
         assertFalse(expected.containsAll(Arrays.asList(responseError))
                 && Arrays.asList(responseError).containsAll(expected));
     }
+
+    @Test
+    public void testCheckoutBasket() throws IOException {
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+
+        ArrayList<Need> expected = new ArrayList<>();
+        expected.add(need1);
+        expected.add(need2);
+        expected.add(need3);
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need1.getName(), need1.getQuantity());
+        basket.put(need2.getName(), need2.getQuantity());
+        basket.put(need3.getName(), need3.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
+        when(mockCupboardService.getNeed(need2.getName())).thenReturn(need2);
+        when(mockCupboardService.getNeed(need3.getName())).thenReturn(need3);
+        when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(true);
+        when(mockUserDAO.deleteNeed(need2.getName())).thenReturn(true);
+        when(mockUserDAO.deleteNeed(need3.getName())).thenReturn(true);
+
+        HttpStatus response = userService.checkoutBasket();
+
+        assertEquals(HttpStatus.OK, response);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(null);
+        HttpStatus response2 = userService.checkoutBasket();
+
+        assertEquals(HttpStatus.BAD_REQUEST, response2);
+    }
 }
