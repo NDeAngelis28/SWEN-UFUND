@@ -222,7 +222,7 @@ public class UserController {
      * ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
      */
     @DeleteMapping("need/{name}")
-    public ResponseEntity<Need[]> deleteNeedBasket(@PathVariable String name) {
+    public ResponseEntity<Need> deleteNeedBasket(@PathVariable String name) {
         LOG.info("DELETE /basket/need/" + name);
         try {
             boolean success = userService.deleteNeed(name);

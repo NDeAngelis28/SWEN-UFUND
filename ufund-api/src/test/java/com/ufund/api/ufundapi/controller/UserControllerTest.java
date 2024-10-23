@@ -248,4 +248,41 @@ public class UserControllerTest {
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
+
+    @Test
+    public void testDeleteNeedBasket() throws IOException {
+        String name = "needname";
+
+        when(mockUserService.deleteNeed(name)).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<Need> response = userController.deleteNeedBasket(name);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testDeleteNeedBasketFail() throws IOException {
+        String name = "needname";
+        when(mockUserService.deleteNeed(name)).thenReturn(false);
+
+        // Invoke
+        ResponseEntity<Need> response = userController.deleteNeedBasket(name);
+
+        // Analyze
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
+    public void testDeleteNeedBasketError() throws IOException {
+        String name = "needname";
+        when(mockUserService.deleteNeed(name)).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<Need> response = userController.deleteNeedBasket(name);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
 }
