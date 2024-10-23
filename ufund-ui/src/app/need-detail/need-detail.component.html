@@ -1,4 +1,8 @@
-<h2>NEED DETAIL COMPONENT!</h2>
 <div *ngIf="need">
   <h2>{{ need.name | uppercase }} Details</h2>
+  <div><span>Cost: </span>{{ need.cost }}</div>
+  <div><span>Quantity Needed: </span>{{ need.quantity }}</div>
+  <div><span>Type: </span>{{ need.type }}</div>
+  <div><span>Description: </span>{{ need.description }}</div>
 </div>
+<button (click)="goBack()">Go Back</button>
