@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.service.UserService;
 
 public class UserControllerTest {
@@ -54,4 +55,42 @@ public class UserControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, failResponse.getStatusCode());
     }
 
+    @Test
+    public void testLogIn() throws IOException { // getNeed may throw IOException
+        String username = "coolGuy1000";
+
+        when(mockUserService.logIn(username)).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logIn(username);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testLogInFail() throws IOException { // getNeed may throw IOException
+        String username = "badUsernamae";
+
+        when(mockUserService.logIn(username)).thenReturn(false);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logIn(username);
+
+        // Analyze
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
+    public void testLogInError() throws IOException { // getNeed may throw IOException
+        String username = "badUsernamae";
+
+        when(mockUserService.logIn(username)).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logIn(username);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
 }
