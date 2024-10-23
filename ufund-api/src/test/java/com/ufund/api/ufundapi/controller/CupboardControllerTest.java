@@ -83,11 +83,6 @@ public class CupboardControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
-    /*****************************************************************
-     * The following tests will fail until all CupboardController methods
-     * are implemented.
-     ****************************************************************/
-
     @Test
     public void testCreateNeed() throws IOException { // createNeed may throw IOException
         // Setup
