@@ -263,4 +263,19 @@ public class UserFileDAO implements UserDAO {
             }
         }
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean clearBasket() throws IOException {
+        if (user == null) {
+            return false;
+        }
+        synchronized (basket) {
+            basket = new HashMap<>();
+            updateUserData();
+            return true;
+        }
+    }
 }
