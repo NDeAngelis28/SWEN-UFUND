@@ -1,7 +1,7 @@
 <div class="basket-container">
   <h2>Funding Basket</h2>
 
-  <ul class="funding-basket-list">
+  <ul *ngIf="basket.length > 0; else emptyBasket" class="funding-basket-list">
     <li *ngFor="let need of basket" class="basket-item">
       <a routerLink="/detail/{{ need.name }}" class="basket-link">
         <span class="badge">{{ need.name }}: </span>
@@ -9,4 +9,8 @@
       </a>
     </li>
   </ul>
+
+  <ng-template #emptyBasket>
+    <p>Your funding basket is currently empty.</p>
+  </ng-template>
 </div>
