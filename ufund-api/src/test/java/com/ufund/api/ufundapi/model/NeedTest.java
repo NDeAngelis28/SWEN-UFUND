@@ -7,6 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Test the Need Model class
+ * 
+ * @author Colin Cannell
+ * @author Travis Brown (tmb5932)
+ */
 @Tag("Model-tier")
 public class NeedTest {
     // test creatation
