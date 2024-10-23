@@ -1,5 +1,3 @@
-<h2>The Cupboard</h2>
-
 <div class="create-need-container" hidden>
   <label for="need-name">Need name: </label>
   <input id="need-name" #needName />
@@ -39,9 +37,11 @@
 </div>
 
 <ul class="cupboard">
+  <h2>The Cupboard</h2>
   <li *ngFor="let need of cupboard" class="item-detail">
-    <a routerLink="/detail/{{ need.name }}">
-      <span class="badge">{{ need.name }}</span>
+    <a [routerLink]="'/detail/' + need.name" class="detail-button">
+      <span class="badge">{{ need.name }}: </span>
+      <span class="quantity">{{ need.quantity }}</span>
     </a>
     <button
       type="button"
@@ -59,7 +59,7 @@
       (click)="delete(need)"
       *ngIf="admin"
     >
-      x
+      X
     </button>
     <button
       type="button"
@@ -68,7 +68,7 @@
       (click)="promptQuantity(need)"
       *ngIf="!admin"
     >
-      Add To Funding Basket
+      +
     </button>
   </li>
 </ul>
