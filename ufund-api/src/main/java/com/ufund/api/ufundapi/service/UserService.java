@@ -121,8 +121,10 @@ public class UserService {
             int wantedQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
             if (need != null) {
-                need.setQuantity(wantedQuantity);
-                basketNeedList.add(need);
+                Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
+                        need.getDescription());
+                copy.setQuantity(wantedQuantity);
+                basketNeedList.add(copy);
             }
         }
 

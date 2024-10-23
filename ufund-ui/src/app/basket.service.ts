@@ -8,7 +8,7 @@ import { Need } from './need';
 import { User } from './user';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BasketService {
   private basketUrl = 'http://localhost:8080/basket';
@@ -30,7 +30,7 @@ export class BasketService {
     return this.http.get<User>(url, this.httpOptions);
   }
 
-  getUser() : Observable<User> {
+  getUser(): Observable<User> {
     const url = `${this.basketUrl}/user`;
 
     return this.http.get<User>(url, this.httpOptions);
@@ -38,7 +38,7 @@ export class BasketService {
 
   signUp(username: String): Observable<User> {
     const url = `${this.basketUrl}/signup/?username=${username}`;
-    
+
     return this.http.post<User>(url, this.httpOptions);
   }
 
@@ -46,6 +46,13 @@ export class BasketService {
     const url = `${this.basketUrl}/logout`;
 
     return this.http.put<User>(url, this.httpOptions);
+  }
+
+  /** GET basket from the server */
+  getBasket(): Observable<Need[]> {
+    return this.http
+      .get<Need[]>(this.basketUrl)
+      .pipe(catchError(this.handleError<Need[]>('getBasket', [])));
   }
 
   /**
