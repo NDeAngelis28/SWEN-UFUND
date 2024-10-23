@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
 import { BasketService } from '../basket.service';
+import { User } from '../user';
 
 @Component({
   selector: 'app-cupboard',
@@ -12,6 +13,8 @@ export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
+  admin: boolean = false; // Track if the user is an admin
+  showAddNeed: boolean = false; // Track if the Add Need modal should be visible
 
   constructor(
     private needService: NeedService,
@@ -20,14 +23,27 @@ export class CupboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getCupboard();
+    this.basketService.getUser().subscribe(
+      (user: User) => {
+        if (user.username == 'admin') {
+          this.admin = true;
+        }
+      },
+      (error) => {
+        console.error('Failed to fetch user:', error);
+        this.admin = false;
+      }
+    );
   }
 
+  // Fetch cupboard items
   getCupboard(): void {
     this.needService
       .getCupboard()
       .subscribe((cupboard) => (this.cupboard = cupboard));
   }
 
+  // Add a new need to the cupboard
   add(
     name: string,
     cost: number,
@@ -43,7 +59,17 @@ export class CupboardComponent implements OnInit {
       .addNeed({ name, cost, quantity, type, description } as Need)
       .subscribe((need) => {
         this.cupboard.push(need);
+        this.hideAddNeedModal(); // Close the modal after adding the need
       });
+  }
+
+  // Show the Add Need modal (only for admins)
+  showAddNeedModal(): void {
+    this.showAddNeed = true;
+  }
+
+  hideAddNeedModal(): void {
+    this.showAddNeed = false;
   }
 
   update(need: Need): void {
@@ -56,13 +82,12 @@ export class CupboardComponent implements OnInit {
     this.needService.deleteNeed(need.name).subscribe();
   }
 
-  // Method to show the popup for adding to the basket
+  // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
     this.selectedNeed = need;
     this.quantityToAdd = 1; // Reset quantity to 1
   }
 
-  // Method to add the need to the basket
   addBasket(need: Need, quantity: number): void {
     this.selectedNeed = null; // Hide modal
     need.quantity = quantity; // Set the quantity to the user-specified value
@@ -89,14 +114,9 @@ export class CupboardComponent implements OnInit {
       return;
     }
     if (this.quantityToAdd > 1) {
-      if (this.quantityToAdd > this.selectedNeed.quantity) {
-        this.quantityToAdd = this.selectedNeed.quantity;
-      } else {
-        this.quantityToAdd--;
-      }
+      this.quantityToAdd--;
     } else {
       this.quantityToAdd = 1;
     }
   }
-
 }
