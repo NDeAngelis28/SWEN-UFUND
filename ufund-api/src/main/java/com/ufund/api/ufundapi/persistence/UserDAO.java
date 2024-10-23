@@ -91,4 +91,13 @@ public interface UserDAO {
      * @throws IOException if an issue with underlying storage
      */
     boolean updateBasketNeedAmount(Need need) throws IOException;
+
+    /**
+     * Clears all {@linkplain Need needs} from the users basket
+     * 
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean clearBasket() throws IOException;
 }
