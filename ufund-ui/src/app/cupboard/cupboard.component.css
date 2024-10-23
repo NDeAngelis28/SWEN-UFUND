@@ -9,10 +9,18 @@ h2 {
 }
 
 .cupboard {
-  list-style: none;
-  padding: 0;
-  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1.5em;
+  justify-content: center;
+  background-color: lightblue;
+  padding: 30px 50px;
+  width: 100%;
   max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 50px;
 }
 
 .quantity-container {
@@ -87,4 +95,13 @@ h2 {
 .modal button {
   margin-top: 15px;
   padding: 10px 20px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 5px 10px;
+  margin-top: 30px;
+  border-radius: 0.5em;
 }

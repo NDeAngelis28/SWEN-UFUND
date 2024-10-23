@@ -2,16 +2,19 @@ import { Component, OnInit } from '@angular/core';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
 import { BasketService } from '../basket.service';
+import { User } from '../user';
 
 @Component({
   selector: 'app-cupboard',
   templateUrl: './cupboard.component.html',
   styleUrls: ['./cupboard.component.css'],
 })
+
 export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
+  admin: boolean = false;
 
   constructor(
     private needService: NeedService,
@@ -20,6 +23,17 @@ export class CupboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getCupboard();
+    this.basketService.getUser().subscribe(
+      (user: User) => {
+        if (user.username == "admin") { 
+          this.admin = true;
+        }
+      },
+      error => {
+        console.error('Failed to fetch user:', error);
+        this.admin = false;
+      }
+    );
   }
 
   getCupboard(): void {
@@ -98,5 +112,4 @@ export class CupboardComponent implements OnInit {
       this.quantityToAdd = 1;
     }
   }
-
 }
