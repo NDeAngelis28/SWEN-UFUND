@@ -181,4 +181,15 @@ public class UserServiceTest {
         // Analyze
         assertNull(result);
     }
+
+    @Test
+    public void testDeleteNeed() throws IOException {
+        String needName = "baby oil";
+
+        when(mockUserDAO.deleteNeed(needName)).thenReturn(true);
+
+        boolean response = userService.deleteNeed(needName);
+
+        assertEquals(response, true);
+    }
 }
