@@ -15,6 +15,11 @@ export class FundingBasketComponent implements OnInit {
 
   ngOnInit(): void {
     this.getBasket();
+
+    // Listen for notifications from the shared service
+    this.basketService.notify$.subscribe(() => {
+      this.getBasket();
+    });
   }
 
   getBasket(): void {
