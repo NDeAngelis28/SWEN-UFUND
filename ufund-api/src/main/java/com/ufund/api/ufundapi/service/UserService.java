@@ -119,16 +119,12 @@ public class UserService {
 
         for (String needName : basket.keySet()) {
             int wantedQuantity = basket.get(needName);
-            try {
-                Need need = cupboardService.getNeed(needName);
-                if (need != null) {
-                    Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
-                            need.getDescription());
-                    copy.setQuantity(wantedQuantity);
-                    basketNeedList.add(copy);
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+            Need need = cupboardService.getNeed(needName);
+            if (need != null) {
+                Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
+                        need.getDescription());
+                copy.setQuantity(wantedQuantity);
+                basketNeedList.add(copy);
             }
         }
 
