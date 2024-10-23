@@ -190,9 +190,8 @@ public class UserService {
 
             need.setQuantity(need.getQuantity() - basketQuantity);
             cupboardService.updateNeed(need);
-
-            userDAO.deleteNeed(needName);
         }
+        userDAO.clearBasket();
         return HttpStatus.OK;
     }
 }
