@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.service;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -10,6 +11,9 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.util.HashMap;
 
+import java.util.ArrayList;
+
+import org.assertj.core.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -191,5 +195,31 @@ public class UserServiceTest {
         boolean response = userService.deleteNeed(needName);
 
         assertEquals(response, true);
+    }
+
+    @Test
+    public void testGetBasket() throws IOException {
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+
+        ArrayList<Need> expected = new ArrayList<>();
+        expected.add(need1);
+        expected.add(need2);
+        expected.add(need3);
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need1.getName(), need1.getQuantity());
+        basket.put(need2.getName(), need2.getQuantity());
+        basket.put(need3.getName(), need3.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
+        when(mockCupboardService.getNeed(need2.getName())).thenReturn(need2);
+        when(mockCupboardService.getNeed(need3.getName())).thenReturn(need3);
+
+        Need[] response = userService.getBasket();
+
+        assertTrue(expected.containsAll(Arrays.asList(response)));
     }
 }
