@@ -5,6 +5,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -128,6 +129,75 @@ public class UserControllerTest {
 
         // Invoke
         ResponseEntity<User> response = userController.signUp(username);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
+    @Test
+    public void testLogOut() throws IOException { // getNeed may throw IOException
+        when(mockUserService.logOut()).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logOut();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testLogOutFail() throws IOException { // getNeed may throw IOException
+        when(mockUserService.logOut()).thenReturn(false);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logOut();
+
+        // Analyze
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void testLogOutError() throws IOException { // getNeed may throw IOException
+        when(mockUserService.logOut()).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<User> response = userController.logOut();
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetUser() throws IOException { // getNeed may throw IOException
+        User user = new User("CoolMan21", new HashMap<String, Integer>());
+
+        when(mockUserService.getUser()).thenReturn(user);
+
+        // Invoke
+        ResponseEntity<User> response = userController.getUser();
+
+        // Analyze
+        assertEquals(user, response.getBody());
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetUserFail() throws IOException { // getNeed may throw IOException
+        when(mockUserService.getUser()).thenReturn(null);
+
+        // Invoke
+        ResponseEntity<User> response = userController.getUser();
+
+        // Analyze
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetUserError() throws IOException { // getNeed may throw IOException
+        when(mockUserService.getUser()).thenThrow(IOException.class);
+
+        // Invoke
+        ResponseEntity<User> response = userController.getUser();
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
