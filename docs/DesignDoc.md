@@ -50,7 +50,8 @@ Users can sign-up/log-in and log out to save their data and unlock functionality
 
 ### Definition of MVP
 
-[Sprint 4] The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
+> _[Sprint 4] Update
+The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
 
@@ -66,33 +67,11 @@ This section describes the application domain.
 
 ![Domain Model](domain-model.png)
 
-> _**[Sprint 4]** The U-Fund application domain centers around two
-> key user roles: Helpers and U-Fund Managers. Helpers can view, search,
-> and manage various needs (such as food, hygiene, and bedding) by adding
-> or removing them from their funding basket and proceeding to checkout
-> for donation. U-Fund Managers, on the other hand, are responsible for
-> maintaining the Needs Cupboard, where they can add, edit, and remove
-> needs, but they cannot view Helpers' funding baskets. Additionally,
-> U-Fund Managers manage volunteer schedules by allowing users to sign
-> up, remove, or modify shifts. The system tracks contributions through
->  a Top Contributors section and ensures that needs and volunteer
-> data persist across sessions.
+[Sprint 4] The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
 
 ## Architecture and Design
 
-> The application follows an MVVM (Model-View-ViewModel) architecture,
-> with a REST API enabling communication between the client and server.
-> The Model layer handles data storage and business logic, persisting
-> data in files. The View is the user interface that Helpers and U-Fund
-> Managers interact with to manage needs. The ViewModel acts as an
-> intermediary, handling API requests and responses, and updating
-> the view based on user actions. REST endpoints handle CRUD operations
-> for resources like Needs, Funding Baskets, and Volunteer Schedules,
-> with HTTP methods (GET, POST, PUT, DELETE) ensuring a stateless and
-> efficient interaction between the client and the backend. The API
-> also controls user roles, determining access to specific features
-> based on whether the user is logged in as a Helper or U-Fund Manager.
-> SEE BELOW DIAGRAM FOR MORE INFORMATION
+The application follows an MVVM (Model-View-ViewModel) architecture, with a REST API enabling communication between the client and server. The Model layer handles data storage and business logic, persisting data in files. The View is the user interface that Helpers and U-Fund Managers interact with to manage needs. The ViewModel acts as an intermediary, handling API requests and responses, and updating the view based on user actions. REST endpoints handle CRUD operations for resources like Needs, Funding Baskets, and Volunteer Schedules, with HTTP methods (GET, POST, PUT, DELETE) ensuring a stateless and efficient interaction between the client and the backend. The API also controls user roles, determining access to specific features based on whether the user is logged in as a Helper or U-Fund Manager. SEE BELOW DIAGRAM FOR MORE INFORMATION.
 
 ### Summary
 
