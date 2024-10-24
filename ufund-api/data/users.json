@@ -1,4 +1,10 @@
 [ {
+  "username" : "colin",
+  "basket" : { }
+}, {
+  "username" : "admin",
+  "basket" : { }
+}, {
   "username" : "Billy Joel",
   "basket" : {
     "bacon" : 20,

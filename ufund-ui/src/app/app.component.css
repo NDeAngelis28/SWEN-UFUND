@@ -2,12 +2,18 @@
 h1 {
   margin-bottom: 0;
 }
+
+nav {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  justify-content: space-between; /* Space between items */
+  padding: 10px; /* Add some padding for aesthetics */
+}
+
 nav a {
   padding: 1rem;
-  margin-right: 25px;
+  margin-right: 25px; /* Space between navigation links */
   text-decoration: none;
-  margin-top: 10px;
-  display: inline-block;
   background-color: #e8e8e8;
   color: #3d3d3d;
   border-radius: 4px;
@@ -17,6 +23,16 @@ nav a:hover {
   color: white;
   background-color: #42545c;
 }
+
 nav a:active {
   background-color: black;
+}
+
+.current_user {
+  margin-left: auto; /* Push this div to the right */
+  display: inline-block;
+  font-size: 18px; 
+  color: white; 
+  background-color: black;
+  padding: 10px;
 }
