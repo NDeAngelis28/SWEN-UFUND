@@ -31,9 +31,7 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-> _**[Sprint 4]** The goal of this project is to create a way for a
-> non-profit homeless shelter to fund their operations and supplies
-> through donations.
+[Sprint 4] The goal of this project is to create a way for a non-profit homeless shelter to fund their operations and supplies through donations.
 
 ### Glossary and Acronyms
 
@@ -48,20 +46,11 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 This section describes the features of the application.
 
-> Users can sign-up/log-in and log out to save their data and unlock functionality
-> Helpers can browse/search the cupboard and add quantities of needs to their baskets
-> Admins can manipulate the cupboard contents to reflect accurate data
-> Helpers can check out their funding baskets to donate to the organization
-> The UI should look pleasant so users want to use the site
+Users can sign-up/log-in and log out to save their data and unlock functionality. Helpers can browse/search the cupboard and add quantities of needs to their baskets. Admins can manipulate the cupboard contents to reflect accurate data. Helpers can check out their funding baskets to donate to the organization. The UI should look pleasant so users want to use the site.
 
 ### Definition of MVP
 
-> _**[Sprint 4]** The Product Owner wants an MVP with minimal authentication
-> where users log in with a simple username. Helpers can view, search, and
-> manage needs in their funding basket, while U-fund Managers can add,
-> remove, and edit needs in their cupboard but cannot view funding baskets.
-> The system must persist data to files so user actions are saved across
-> sessions, though no database is required.
+[Sprint 4] The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
 
