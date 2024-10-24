@@ -2,7 +2,7 @@
 
 # Modify this document to expand any and all sections that are applicable for a better understanding from your users/testers/collaborators (remove this comment and other instructions areas for your FINAL release)
 
-An online U-Fund system built in Java 17=> and **\_ Angular 17 \_**
+An online U-Fund system built in Java 17 and **\_ Angular 17 \_**
 
 ## Team
 
@@ -13,20 +13,20 @@ An online U-Fund system built in Java 17=> and **\_ Angular 17 \_**
 
 ## Prerequisites
 
-- Java 17 (Make sure to have correct JAVA_HOME setup in your environment)
+- Java 17
 - Maven
 - Angular 17
 
 ## How to run it
 
 1. Clone the repository and go to the root directory.
-2. Execute `mvn compile exec:java`
-3. Open in your browser `http://localhost:8080/`
-4. _add any other steps required or examples of how to use/run_
+2. Execute `mvn compile exec:java` to run the API
+3. Open in your browser `http://localhost:8080/` 
+4. Execute `ng serve --open` to run the UI and automatically open the localhost
 
 ## Known bugs and disclaimers
 
-Disclaimer: There is no UI functionality currently. All functions need to be specified by a command-line instruction
+none as of now!
 
 ## How to test it
 
