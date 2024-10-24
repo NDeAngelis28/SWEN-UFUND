@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { User } from './user';
 import { BasketService } from './basket.service';
-
+import { User } from './user';
 
 
 @Component({
@@ -11,19 +10,22 @@ import { BasketService } from './basket.service';
 })
 export class AppComponent {
   title = 'Snack \'n Nap';
-  current_user = '';
+  current_user: String = '';
 
   constructor(private basketService: BasketService) { }
+
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
-        if (user) {
+        if (user) { // if user retrieved
           this.current_user = user.username;
         }
       },
       error => {
         console.error('Failed to fetch user:', error);
+        this.current_user = '';
       }
     );
   }
 }
+
