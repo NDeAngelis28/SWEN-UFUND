@@ -1,6 +1,8 @@
 [ {
   "username" : "colin",
-  "basket" : { }
+  "basket" : {
+    "Soup" : 1
+  }
 }, {
   "username" : "admin",
   "basket" : { }

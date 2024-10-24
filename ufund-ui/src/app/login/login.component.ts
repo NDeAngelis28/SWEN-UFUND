@@ -26,6 +26,7 @@ export class LoginComponent {
       error => {
         console.error('Failed to fetch user:', error);
         this.loggedIn = false;
+        this.appComponent.current_user = "Not logged in";
       }
     );
   }
