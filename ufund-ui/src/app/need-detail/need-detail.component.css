@@ -1,29 +1,68 @@
-/* NeedDetailComponent's private CSS styles */
-label {
-  color: #435960;
-  font-weight: bold;
-}
-input {
-  font-size: 1em;
-  padding: 0.5rem;
-}
-button {
-  margin-top: 20px;
-  margin-right: 0.5rem;
-  background-color: #eee;
-  padding: 1rem;
-  border-radius: 4px;
-  font-size: 1rem;
-}
-button:hover {
-  background-color: #cfd8dc;
-}
-button:disabled {
-  background-color: #eee;
-  color: #ccc;
-  cursor: auto;
+/* Center the entire content */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3rem;
 }
 
+/* Container to hold the need details */
+.details-container {
+  text-align: center;
+  background-color: lightblue;
+  padding: 30px 50px;
+  border-radius: 1.5em;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  margin-top: 50px;
+}
+
+/* Label and text styling */
 h2 {
   text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+div span {
+  font-weight: bold;
+  color: #435960;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+div {
+  margin-bottom: 1rem;
+}
+
+/* Styling the Go Back button */
+button {
+  margin-top: 20px;
+  background-color: #007bff;
+  color: #fff;
+  padding: 15px;
+  border-radius: 0.5em;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 200px;
+}
+
+/* Hover state for the button */
+button:hover {
+  background-color: #0056b3;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Active state for the button */
+button:active {
+  transform: scale(0.98);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
