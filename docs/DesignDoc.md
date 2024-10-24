@@ -11,7 +11,7 @@ geometry: margin=1in
 
 ## Team Information
 
-- Team name: TEAMNAME
+- Team name: A+
 - Team members
   - Travis Brown
   - Nick DeAngelis
@@ -20,32 +20,48 @@ geometry: margin=1in
 
 ## Executive Summary
 
-This is a summary of the project.
+This project created a u-fund style website for a non-profit organization. In our
+case, a homeless shelter. Users can log into the website as helpers or admin. 
+Helpers can pick 'needs' from the cupboard and quantities of the needs that they 
+would like to add to their 'funding basket', to purchase later, effectively 
+donating to the non-profit. Admins can update the cupboard
+full of needs for helpers to buy. They can add new needs, remove needs, or
+edit current needs. 
+Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-> _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
-> important user group and user goals._
+> _**[Sprint 4]** The goal of this project is to create a way for a
+> non-profit homeless shelter to fund their operations and supplies
+> through donations.
 
 ### Glossary and Acronyms
 
-> _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
+> _**[Spirnt 4]** Provide a table of terms and acronyms._
 
 | Term | Definition  |
 | ---- | ----------- |
 | SPA  | Single Page |
+| UI   | User Interface |
 
 ## Requirements
 
 This section describes the features of the application.
 
-> _In this section you do not need to be exhaustive and list every
-> story. Focus on top-level features from the Vision document and
-> maybe Epics and critical Stories._
+> Users can sign-up/log-in and log out to save their data and unlock functionality
+> Helpers can browse/search the cupboard and add quantities of needs to their baskets
+> Admins can manipulate the cupboard contents to reflect accurate data
+> Helpers can check out their funding baskets to donate to the organization
+> The UI should look pleasant so users want to use the site
 
 ### Definition of MVP
 
-> _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
+> _**[Sprint 4]** The Product Owner wants an MVP with minimal authentication
+> where users log in with a simple username. Helpers can view, search, and
+> manage needs in their funding basket, while U-fund Managers can add,
+> remove, and edit needs in their cupboard but cannot view funding baskets.
+> The system must persist data to files so user actions are saved across
+> sessions, though no database is required.
 
 ### MVP Features
 
@@ -59,15 +75,35 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![Domain Model](domain-model-placeholder.png)
+![Domain Model](domain-model.png)
 
-> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
-> can discuss the more important domain entities and their relationship
-> to each other._
+> _**[Sprint 4]** The U-Fund application domain centers around two
+> key user roles: Helpers and U-Fund Managers. Helpers can view, search,
+> and manage various needs (such as food, hygiene, and bedding) by adding
+> or removing them from their funding basket and proceeding to checkout
+> for donation. U-Fund Managers, on the other hand, are responsible for
+> maintaining the Needs Cupboard, where they can add, edit, and remove
+> needs, but they cannot view Helpers' funding baskets. Additionally,
+> U-Fund Managers manage volunteer schedules by allowing users to sign
+> up, remove, or modify shifts. The system tracks contributions through
+>  a Top Contributors section and ensures that needs and volunteer
+> data persist across sessions.
 
 ## Architecture and Design
 
-This section describes the application architecture.
+> The application follows an MVVM (Model-View-ViewModel) architecture,
+> with a REST API enabling communication between the client and server.
+> The Model layer handles data storage and business logic, persisting
+> data in files. The View is the user interface that Helpers and U-Fund
+> Managers interact with to manage needs. The ViewModel acts as an
+> intermediary, handling API requests and responses, and updating
+> the view based on user actions. REST endpoints handle CRUD operations
+> for resources like Needs, Funding Baskets, and Volunteer Schedules,
+> with HTTP methods (GET, POST, PUT, DELETE) ensuring a stateless and
+> efficient interaction between the client and the backend. The API
+> also controls user roles, determining access to specific features
+> based on whether the user is logged in as a Helper or U-Fund Manager.
+> SEE BELOW DIAGRAM FOR MORE INFORMATION
 
 ### Summary
 
@@ -114,8 +150,6 @@ This section describes the web interface flow; this is how the user views and in
 
 ### ViewModel Tier
 
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
-
 - CupboardController - The RestAPI Controller class for the Needs Cupboard
 - CupboardService - The Service class for the Needs Cupboard
 
@@ -129,8 +163,6 @@ This section describes the web interface flow; this is how the user views and in
 > ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
 
 ### Model Tier
-
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
 
 - CupboardFileDAO - The Peristence class for the Needs Cupboard
 
