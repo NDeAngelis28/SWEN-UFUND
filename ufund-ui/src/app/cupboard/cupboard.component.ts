@@ -10,10 +10,8 @@ import { BasketService } from '../basket.service';
 })
 export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
-  filtered: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
-  search: string = "";
 
   constructor(
     private needService: NeedService,
@@ -27,13 +25,8 @@ export class CupboardComponent implements OnInit {
   getCupboard(): void {
     this.needService
       .getCupboard()
-      .subscribe((cupboard) => {
-        this.cupboard = cupboard;
-        this.filtered= cupboard; 
-      });
+      .subscribe((cupboard) => (this.cupboard = cupboard));
   }
-  
-  
 
   add(
     name: string,
@@ -106,16 +99,4 @@ export class CupboardComponent implements OnInit {
     }
   }
 
-  searchCupboard(): void {
-    console.log('Search method called with input:', this.search);
-
-    if (this.search.trim()) {
-      this.filtered = this.cupboard.filter((need) =>
-        need.name.toLowerCase().includes(this.search.toLowerCase())
-      );
-    } else {
-      this.filtered = this.cupboard; 
-    }
-  }
 }
-
