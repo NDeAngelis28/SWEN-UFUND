@@ -22,4 +22,12 @@
   "quantity" : 2,
   "type" : "Knowledge",
   "description" : "Learning textbook"
-} ]
+},{
+  "name" : "Cereal",
+  "cost" : 5.0,
+  "quantity" : 10,
+  "type" : "Food",
+  "description" : "Breakfast"
+}
+
+]

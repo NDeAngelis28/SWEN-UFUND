@@ -88,3 +88,17 @@ h2 {
   margin-top: 15px;
   padding: 10px 20px;
 }
+
+.dark_button {
+  background-color: lightgray;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dark_button.selected {
+  background-color: black;
+  color: white;
+}

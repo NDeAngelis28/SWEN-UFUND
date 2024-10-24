@@ -1,14 +1,33 @@
 <h2>The Cupboard</h2>
 
+<button
+  (click)="change_search(0)"
+  [ngClass]="{'selected': active_button === 0}"
+  class="dark_button"
+>
+  Name
+</button>
+<button
+  (click)="change_search(1)"
+  [ngClass]="{'selected': active_button === 1}"
+  class="dark_button"
+>
+  Type
+</button>
+<div>
+  Search Needs
 <form>
   <input
     type="text"
-    placeholder="Search needs..."
+    placeholder="Search needs.."
     [(ngModel)]="search"
     name="search"
     (input)="searchCupboard()"
   />
 </form>
+</div>
+
+
 
 <div class="create-need-container" hidden>
   <label for="need-name">Need name: </label>

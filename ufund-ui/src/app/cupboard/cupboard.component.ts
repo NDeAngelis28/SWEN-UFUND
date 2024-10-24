@@ -14,6 +14,7 @@ export class CupboardComponent implements OnInit {
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
   search: string = "";
+  active_button: number = 2;
 
   constructor(
     private needService: NeedService,
@@ -107,13 +108,31 @@ export class CupboardComponent implements OnInit {
   }
 
   searchCupboard(): void {
-    if (this.search.trim()) {
+    const searchTerm = this.search.toLowerCase().trim();
+
+    if (this.active_button === 0) {
+      // Search by Name
       this.filtered = this.cupboard.filter((need) =>
-        need.name.toLowerCase().includes(this.search.toLowerCase())
+        need.name.toLowerCase().includes(searchTerm)
       );
-    } else {
-      this.filtered = this.cupboard; 
+    } else if (this.active_button === 1) {
+      // Search by Type
+      this.filtered = this.cupboard.filter((need) =>
+        need.type.toLowerCase().includes(searchTerm)
+      );
     }
   }
+
+  change_search(n: number): void {
+    if (this.active_button === n) {
+      this.active_button = 2; // Deselect if clicked again
+    } else {
+      this.active_button = n; // Set active search method
+    }
+
+    this.searchCupboard(); // Re-apply search filter based on updated button
+  }
+
 }
+
 
