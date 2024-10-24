@@ -304,20 +304,35 @@ public class UserServiceTest {
         when(mockUserDAO.deleteNeed(need2.getName())).thenReturn(true);
         when(mockUserDAO.deleteNeed(need3.getName())).thenReturn(true);
 
-        HttpStatus basketResponse = userService.checkoutBasket();
+        HttpStatus basketBadResponse = userService.checkoutBasket();
 
         // Fails because basket = null
-        assertEquals(HttpStatus.BAD_REQUEST, basketResponse);
+        assertEquals(HttpStatus.BAD_REQUEST, basketBadResponse);
 
+        // Start
         when(mockUserDAO.getBasket()).thenReturn(basket);
-        HttpStatus response = userService.checkoutBasket();
-
-        // Fails because basket = null
-        assertEquals(HttpStatus.BAD_REQUEST, response);
-
         when(mockCupboardService.getNeed(need1.getName())).thenReturn(null);
-        HttpStatus response2 = userService.checkoutBasket();
+        HttpStatus responseNeedBad = userService.checkoutBasket();
 
-        assertEquals(HttpStatus.BAD_REQUEST, response2);
+        // Fails because need = null
+        assertEquals(HttpStatus.CONFLICT, responseNeedBad);
+        // End
+
+        // Start
+        when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(false);
+        HttpStatus responseDeleteFail = userService.checkoutBasket();
+
+        // Fails because deleteneed() returns false
+        assertEquals(HttpStatus.BAD_REQUEST, responseDeleteFail);
+        // End
+
+        // Start
+        when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(false);
+        HttpStatus responseBadQuantity = userService.checkoutBasket();
+
+        // Fails because need.getQuantity() < basketQuantity
+        assertEquals(HttpStatus.BAD_REQUEST, responseBadQuantity);
+        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
+        // End
     }
 }
