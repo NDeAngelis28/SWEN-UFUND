@@ -35,7 +35,7 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 ### Glossary and Acronyms
 
-> _**[Spirnt 4]** Provide a table of terms and acronyms._
+> _**[Sprint 4]** Provide a table of terms and acronyms._
 
 | Term | Definition  |
 | ---- | ----------- |
@@ -50,7 +50,7 @@ Users can sign-up/log-in and log out to save their data and unlock functionality
 
 ### Definition of MVP
 
-> _[Sprint 4] Update
+_[update for Sprint 4]
 The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
