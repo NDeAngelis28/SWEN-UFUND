@@ -13,6 +13,7 @@
   margin: 0 auto;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   margin-top: 50px;
+  text-align: center;
 }
 
 h2 {
@@ -20,6 +21,7 @@ h2 {
   font-size: 2em;
   color: #333;
   margin-bottom: 20px;
+  width: 100%;
 }
 
 .funding-basket-list {
@@ -30,10 +32,12 @@ h2 {
 
 .basket-item {
   margin: 10px 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
 }
 
 .basket-link {
-  display: block;
   text-decoration: none;
   padding: 15px;
   background-color: #f0f0f0;
@@ -41,8 +45,14 @@ h2 {
   text-align: center;
   font-size: 1.2em;
   color: #333;
+  width: 100%;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.basket-link:hover {
+  background-color: #ddd;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 
 .basket-link:hover {
@@ -68,4 +78,26 @@ h2 {
 .basket-link:active {
   transform: scale(0.98);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.removeFromBasket {
+  margin-left: 5px;
+  width: 32px;
+  height: 32px;
+  font-size: 30px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.removeFromBasket:hover {
+  background-color: #0056b3;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
