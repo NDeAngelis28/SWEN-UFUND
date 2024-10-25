@@ -4,15 +4,15 @@ h1 {
 }
 
 nav {
-  display: flex; 
+  display: flex;
   align-items: center;
-  justify-content: space-between; 
-  padding: 10px; 
+  justify-content: space-between;
+  padding: 10px;
 }
 
 nav a {
   padding: 1rem;
-  margin-right: 25px; 
+  margin-right: 25px;
   text-decoration: none;
   background-color: #e8e8e8;
   color: #3d3d3d;
@@ -29,10 +29,11 @@ nav a:active {
 }
 
 .current_user {
-  margin-left: auto; 
+  margin-left: auto;
   display: inline-block;
-  font-size: 18px; 
-  color: white; 
+  font-size: 18px;
+  color: white;
   background-color: #369;
   padding: 10px;
+  border-radius: 0.75em;
 }
