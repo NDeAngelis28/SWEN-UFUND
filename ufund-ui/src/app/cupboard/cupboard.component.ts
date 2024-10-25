@@ -58,6 +58,10 @@ export class CupboardComponent implements OnInit {
   ): void {
     name = name.trim();
 
+    if (this.cupboard.find(need => need.name == name)) {
+      this.errorMessage = 'This need name already exists...';
+      return;
+    }
     // Ensure all fields are filled
     if (
       !name ||
