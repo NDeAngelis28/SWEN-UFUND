@@ -1,43 +1,13 @@
 <div class="cupboard">
   <h2>Needs Cupboard</h2>
-  <div class="create-need-container" hidden>
-    <label for="need-name">Need name: </label>
-    <input id="need-name" #needName />
-
-    <label for="need-cost"> Need cost: </label>
-    <input id="need-cost" type="number" #needCost min="0" step="0.01" />
-
-    <label for="need-quantity"> Need quantity: </label>
-    <input id="need-quantity" type="number" #needQuantity min="1" step="1" />
-
-    <label for="need-type"> Need type: </label>
-    <input id="need-type" #needType />
-
-    <label for="need-desc"> Need description: </label>
-    <input id="need-desc" #needDesc />
-    <br />
-    <button
-      type="button"
-      class="add-button"
-      (click)="
-        add(
-          needName.value,
-          needCost.valueAsNumber,
-          needQuantity.valueAsNumber,
-          needType.value,
-          needDesc.value
-        );
-        needName.value = '';
-        needCost.valueAsNumber = 0;
-        needQuantity.valueAsNumber = 1;
-        needType.value = '';
-        needDesc.value = ''
-      "
-    >
-      Add need
-    </button>
-  </div>
-
+  <button
+    *ngIf="admin"
+    type="button"
+    (click)="showAddNeedModal()"
+    class="add-need-b"
+  >
+    Add Need
+  </button>
   <ul class="cupboard-list">
     <div *ngIf="cupboard.length === 0" class="no-needs-message">
       <p>No needs available in the cupboard.</p>
@@ -101,5 +71,47 @@
 
     <button (click)="addBasket(selectedNeed, quantityToAdd)">Confirm</button>
     <button (click)="cancel()">Cancel</button>
+  </div>
+</div>
+
+<!-- Modal for Adding Need (Visible for Admins Only) -->
+<div *ngIf="admin && showAddNeed" class="modal">
+  <div class="modal-content">
+    <h3>Add New Need</h3>
+
+    <label for="need-name">Need name:</label>
+    <input id="need-name" #needName />
+
+    <label for="need-cost">Need cost:</label>
+    <input id="need-cost" type="number" #needCost min="0" step="0.01" />
+
+    <label for="need-quantity">Need quantity:</label>
+    <input id="need-quantity" type="number" #needQuantity min="1" step="1" />
+
+    <label for="need-type">Need type:</label>
+    <input id="need-type" #needType />
+
+    <label for="need-desc">Need description:</label>
+    <input id="need-desc" #needDesc />
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        (click)="
+          add(
+            needName.value,
+            needCost.valueAsNumber,
+            needQuantity.valueAsNumber,
+            needType.value,
+            needDesc.value
+          )
+        "
+      >
+        Add Need
+      </button>
+      <button type="button" (click)="hideAddNeedModal()">Cancel</button>
+    </div>
   </div>
 </div>

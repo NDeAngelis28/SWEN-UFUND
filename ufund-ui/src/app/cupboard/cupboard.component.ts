@@ -49,7 +49,6 @@ export class CupboardComponent implements OnInit {
       .subscribe((cupboard) => (this.cupboard = cupboard));
   }
 
-  // Add a new need to the cupboard with validation
   add(
     name: string,
     cost: number,
