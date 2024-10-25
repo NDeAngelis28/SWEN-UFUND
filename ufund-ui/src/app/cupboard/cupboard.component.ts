@@ -11,12 +11,16 @@ import { User } from '../user';
 })
 export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
+  filtered: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
+  search: string = '';
+  active_button: number = 2;
   admin: boolean = false; // Track if the user is an admin
   loggedIn: boolean = false;
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
   errorMessage: string = ''; // Track error message
+  search_placeholder: string = 'Select a Way to Search';
 
   constructor(
     private needService: NeedService,
@@ -44,9 +48,10 @@ export class CupboardComponent implements OnInit {
 
   // Fetch cupboard items
   getCupboard(): void {
-    this.needService
-      .getCupboard()
-      .subscribe((cupboard) => (this.cupboard = cupboard));
+    this.needService.getCupboard().subscribe((cupboard) => {
+      this.cupboard = cupboard;
+      this.filtered = cupboard;
+    });
   }
 
   add(
@@ -58,7 +63,7 @@ export class CupboardComponent implements OnInit {
   ): void {
     name = name.trim();
 
-    if (this.cupboard.find(need => need.name == name)) {
+    if (this.cupboard.find((need) => need.name == name)) {
       this.errorMessage = 'This need name already exists...';
       return;
     }
@@ -85,6 +90,7 @@ export class CupboardComponent implements OnInit {
         this.cupboard.push(need);
         this.hideAddNeedModal(); // Close the modal after adding the need
       });
+      this.reloadCupboard();
   }
 
   // Show the Add Need modal (only for admins)
@@ -99,12 +105,14 @@ export class CupboardComponent implements OnInit {
   update(need: Need): void {
     this.cupboard = this.cupboard.filter((h) => h !== need);
     this.needService.updateNeed(need).subscribe();
+    this.reloadCupboard();
   }
 
   delete(need: Need): void {
     this.cupboard = this.cupboard.filter((h) => h !== need);
     this.needService.deleteNeed(need.name).subscribe();
-  }
+    this.reloadCupboard();
+    }
 
   // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
@@ -143,6 +151,45 @@ export class CupboardComponent implements OnInit {
       this.quantityToAdd--;
     } else {
       this.quantityToAdd = 1;
+    }
+  }
+
+  reloadCupboard(): void {
+    if (this.search.toLowerCase().trim() != '') { 
+      this.searchCupboard();
+    }
+    else {
+      this.filtered = this.cupboard;
+    }
+  }
+
+  searchCupboard(): void {
+    const searchTerm = this.search.toLowerCase().trim();
+
+    if (this.active_button === 0) {
+      // Search by Name
+      this.filtered = this.cupboard.filter((need) =>
+        need.name.toLowerCase().includes(searchTerm)
+      );
+    } else if (this.active_button === 1) {
+      // Search by Type
+      this.filtered = this.cupboard.filter((need) =>
+        need.type.toLowerCase().includes(searchTerm)
+      );
+    }
+  }
+
+  change_search(n: number): void {
+    if (this.active_button == n) {
+      return;
+    } else {
+      this.active_button = n; // Set active search method
+      if (n == 0) {
+        this.search_placeholder = 'Search By Name';
+      } else {
+        this.search_placeholder = 'Search By Type';
+      }
+      this.searchCupboard(); // Re-apply search filter based on updated button
     }
   }
 }

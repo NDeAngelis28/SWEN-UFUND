@@ -1,5 +1,43 @@
 <div class="cupboard">
   <h2>Needs Cupboard</h2>
+
+  <div class="search-parameter">
+    <div class="button-group">
+      <button
+        (click)="change_search(0)"
+        [ngClass]="{ selected: active_button === 0 }"
+        class="dark_button"
+      >
+        Name
+      </button>
+      <button
+        (click)="change_search(1)"
+        [ngClass]="{ selected: active_button === 1 }"
+        class="dark_button"
+      >
+        Type
+      </button>
+      <form class="search-form">
+        <input
+          type="text"
+          placeholder="{{ search_placeholder }}"
+          [(ngModel)]="search"
+          name="search"
+          (input)="searchCupboard()"
+          class="search-input"
+        />
+        <button
+          type="button"
+          class="clear-button"
+          title="Clear Search"
+          (click)="search = ''; searchCupboard()"
+        >
+          Clear
+        </button>
+      </form>
+    </div>
+  </div>
+
   <button
     *ngIf="admin"
     type="button"
@@ -8,24 +46,16 @@
   >
     Add Need
   </button>
+
   <ul class="cupboard-list">
     <div *ngIf="cupboard.length === 0" class="no-needs-message">
       <p>No needs available in the cupboard.</p>
     </div>
-    <li *ngFor="let need of cupboard" class="item-detail">
-      <a [routerLink]="'/detail/' + need.name" class="detail-button">
-        <span class="badge">{{ need.name }}</span>
+    <li *ngFor="let need of filtered" class="item-detail">
+      <a routerLink="/detail/{{ need.name }}" class="detail-button">
+        <span class="badge">{{ need.name }}</span> <span>:</span>
         <span class="quantity">{{ need.quantity }}</span>
       </a>
-      <button
-        type="button"
-        class="edit"
-        title="edit need"
-        (click)="update(need)"
-        hidden
-      >
-        edit
-      </button>
       <button
         type="button"
         class="delete"
