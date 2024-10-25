@@ -15,6 +15,7 @@ export class CupboardComponent implements OnInit {
   quantityToAdd: number = 1; // Track quantity to add
   admin: boolean = false; // Track if the user is an admin
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
+  errorMessage: string = ''; // Track error message
 
   constructor(
     private needService: NeedService,
@@ -43,7 +44,7 @@ export class CupboardComponent implements OnInit {
       .subscribe((cupboard) => (this.cupboard = cupboard));
   }
 
-  // Add a new need to the cupboard
+  // Add a new need to the cupboard with validation
   add(
     name: string,
     cost: number,
@@ -52,9 +53,24 @@ export class CupboardComponent implements OnInit {
     description: String
   ): void {
     name = name.trim();
-    if (!name) {
+
+    // Ensure all fields are filled
+    if (
+      !name ||
+      isNaN(cost) ||
+      cost <= 0 ||
+      quantity <= 0 ||
+      !type.trim() ||
+      !description.trim()
+    ) {
+      this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
       return;
     }
+
+    // Clear the error message if validation passes
+    this.errorMessage = '';
+
+    // Proceed with adding the need
     this.needService
       .addNeed({ name, cost, quantity, type, description } as Need)
       .subscribe((need) => {

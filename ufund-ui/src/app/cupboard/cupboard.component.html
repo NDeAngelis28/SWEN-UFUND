@@ -58,6 +58,8 @@
     <label for="need-desc">Need description:</label>
     <input id="need-desc" #needDesc />
 
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
     <div class="modal-actions">
       <button
         type="button"
