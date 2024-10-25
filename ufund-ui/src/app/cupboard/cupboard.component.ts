@@ -9,12 +9,12 @@ import { User } from '../user';
   templateUrl: './cupboard.component.html',
   styleUrls: ['./cupboard.component.css'],
 })
-
 export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
   admin: boolean = false;
+  loggedIn: boolean = false;
 
   constructor(
     private needService: NeedService,
@@ -25,13 +25,17 @@ export class CupboardComponent implements OnInit {
     this.getCupboard();
     this.basketService.getUser().subscribe(
       (user: User) => {
-        if (user.username == "admin") { 
+        if (user.username == 'admin') {
           this.admin = true;
+          this.loggedIn = true;
+        } else if (user.username != null && user.username != 'admin') {
+          this.loggedIn = true;
         }
       },
-      error => {
+      (error) => {
         console.error('Failed to fetch user:', error);
         this.admin = false;
+        this.loggedIn = false;
       }
     );
   }
