@@ -1,10 +1,4 @@
 [ {
-  "name" : "Soup",
-  "cost" : 9.99,
-  "quantity" : 10,
-  "type" : "Dessert",
-  "description" : "Boiling hot!"
-}, {
   "name" : "bacon",
   "cost" : 1.0,
   "quantity" : 25,
@@ -22,12 +16,10 @@
   "quantity" : 2,
   "type" : "Knowledge",
   "description" : "Learning textbook"
-},{
+}, {
   "name" : "Cereal",
   "cost" : 5.0,
   "quantity" : 10,
   "type" : "Food",
   "description" : "Breakfast"
-}
-
-]
+} ]

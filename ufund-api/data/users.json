@@ -1,4 +1,18 @@
 [ {
+  "username" : "Alex",
+  "basket" : {
+    "Soup" : 5,
+    "book" : 2
+  }
+}, {
+  "username" : "colin",
+  "basket" : {
+    "Soup" : 1
+  }
+}, {
+  "username" : "admin",
+  "basket" : { }
+}, {
   "username" : "Billy Joel",
   "basket" : {
     "bacon" : 20,

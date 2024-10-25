@@ -285,4 +285,24 @@ public class UserControllerTest {
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
+
+    @Test
+    public void testCheckoutBasket() throws IOException {
+
+        when(mockUserService.checkoutBasket()).thenReturn(HttpStatus.OK);
+
+        ResponseEntity<User> response = userController.checkoutBasket();
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testCheckoutBasketError() throws IOException {
+
+        when(mockUserService.checkoutBasket()).thenThrow(IOException.class);
+
+        ResponseEntity<User> response = userController.checkoutBasket();
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
 }

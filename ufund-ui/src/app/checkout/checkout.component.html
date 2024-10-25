@@ -1,6 +1,4 @@
-<h2>CHECKOUT COMPONENT!</h2>
-
-<div class="button-container">
+<div class="button-container" *ngIf="!basketEmpty">
   <button type="button" class="checkout-button" (click)="checkout()">
     Checkout Funding Basket
   </button>

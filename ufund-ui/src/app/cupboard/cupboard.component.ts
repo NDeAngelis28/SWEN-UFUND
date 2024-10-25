@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
 import { BasketService } from '../basket.service';
+import { User } from '../user';
 
 @Component({
   selector: 'app-cupboard',
@@ -15,6 +16,10 @@ export class CupboardComponent implements OnInit {
   quantityToAdd: number = 1; // Track quantity to add
   search: string = "";
   active_button: number = 2;
+  admin: boolean = false; // Track if the user is an admin
+  loggedIn: boolean = false;
+  showAddNeed: boolean = false; // Track if the Add Need modal should be visible
+  errorMessage: string = ''; // Track error message
 
   constructor(
     private needService: NeedService,
@@ -23,8 +28,24 @@ export class CupboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getCupboard();
+    this.basketService.getUser().subscribe(
+      (user: User) => {
+        if (user.username == 'admin') {
+          this.admin = true;
+          this.loggedIn = true;
+        } else if (user.username != null && user.username != 'admin') {
+          this.loggedIn = true;
+        }
+      },
+      (error) => {
+        console.error('Failed to fetch user:', error);
+        this.admin = false;
+        this.loggedIn = false;
+      }
+    );
   }
 
+  // Fetch cupboard items
   getCupboard(): void {
     this.needService
       .getCupboard()
@@ -44,14 +65,43 @@ export class CupboardComponent implements OnInit {
     description: String
   ): void {
     name = name.trim();
-    if (!name) {
+
+    if (this.cupboard.find(need => need.name == name)) {
+      this.errorMessage = 'This need name already exists...';
       return;
     }
+    // Ensure all fields are filled
+    if (
+      !name ||
+      isNaN(cost) ||
+      cost <= 0 ||
+      quantity <= 0 ||
+      !type.trim() ||
+      !description.trim()
+    ) {
+      this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
+      return;
+    }
+
+    // Clear the error message if validation passes
+    this.errorMessage = '';
+
+    // Proceed with adding the need
     this.needService
       .addNeed({ name, cost, quantity, type, description } as Need)
       .subscribe((need) => {
         this.cupboard.push(need);
+        this.hideAddNeedModal(); // Close the modal after adding the need
       });
+  }
+
+  // Show the Add Need modal (only for admins)
+  showAddNeedModal(): void {
+    this.showAddNeed = true;
+  }
+
+  hideAddNeedModal(): void {
+    this.showAddNeed = false;
   }
 
   update(need: Need): void {
@@ -64,17 +114,18 @@ export class CupboardComponent implements OnInit {
     this.needService.deleteNeed(need.name).subscribe();
   }
 
-  // Method to show the popup for adding to the basket
+  // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
     this.selectedNeed = need;
     this.quantityToAdd = 1; // Reset quantity to 1
   }
 
-  // Method to add the need to the basket
   addBasket(need: Need, quantity: number): void {
     this.selectedNeed = null; // Hide modal
+    var ogQuant = need.quantity;
     need.quantity = quantity; // Set the quantity to the user-specified value
     this.basketService.addNeedBasket(need).subscribe();
+    need.quantity = ogQuant;
   }
 
   cancel(): void {
@@ -97,11 +148,7 @@ export class CupboardComponent implements OnInit {
       return;
     }
     if (this.quantityToAdd > 1) {
-      if (this.quantityToAdd > this.selectedNeed.quantity) {
-        this.quantityToAdd = this.selectedNeed.quantity;
-      } else {
-        this.quantityToAdd--;
-      }
+      this.quantityToAdd--;
     } else {
       this.quantityToAdd = 1;
     }
