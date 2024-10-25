@@ -236,4 +236,17 @@ public class UserController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    @PutMapping("checkout")
+    public ResponseEntity<User> checkoutBasket() {
+        LOG.info("PUT /basket/checkout");
+        try {
+            HttpStatus status = userService.checkoutBasket();
+            return new ResponseEntity<>(status);
+
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
