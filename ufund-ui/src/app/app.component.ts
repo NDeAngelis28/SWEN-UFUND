@@ -23,7 +23,7 @@ export class AppComponent {
       },
       error => {
         console.error('Failed to fetch user:', error);
-        this.current_user = 'Logged out';
+        this.current_user = 'Not logged in';
       }
     );
   }
