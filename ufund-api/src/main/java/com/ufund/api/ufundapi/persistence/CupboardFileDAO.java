@@ -1,6 +1,5 @@
 package com.ufund.api.ufundapi.persistence;
 
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -12,7 +11,6 @@ import com.ufund.api.ufundapi.model.Need;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
 
 /**
  * Implements functionality for JSON file-based persistance for Needs
@@ -146,7 +144,6 @@ public class CupboardFileDAO implements CupboardDAO {
     /**
      ** {@inheritDoc}
      */
-    
     @Override
     public Need[] getNeeds() {
         synchronized (needs) {
