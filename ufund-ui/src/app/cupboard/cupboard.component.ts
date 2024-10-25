@@ -124,15 +124,12 @@ export class CupboardComponent implements OnInit {
   }
 
   change_search(n: number): void {
-    if (this.active_button === n) {
-      this.active_button = 2; // Deselect if clicked again
+    if (this.active_button == n) {
+      return;
     } else {
       this.active_button = n; // Set active search method
+      this.searchCupboard(); // Re-apply search filter based on updated button
     }
-
-    this.searchCupboard(); // Re-apply search filter based on updated button
   }
-
 }
-
 
