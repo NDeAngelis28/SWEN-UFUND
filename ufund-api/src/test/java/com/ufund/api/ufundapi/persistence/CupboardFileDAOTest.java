@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.persistence;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -112,6 +113,16 @@ public class CupboardFileDAOTest {
         assertNotNull(result);
         Need actual = cupboardFileDAO.getNeed(need.getName());
         assertEquals(actual, need);
+
+        // Setup
+        Need needNone = new Need("Jacket", 49.99, 0, "clothing", "description");
+
+        // Invoke
+        assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(needNone), "Unexpected exception thrown");
+        boolean falseResult = cupboardFileDAO.needs.containsKey(needNone.getName());
+
+        // Analyze
+        assertFalse(falseResult);
     }
 
     // Update Need Fail
@@ -185,8 +196,11 @@ public class CupboardFileDAOTest {
     // getNeedsTypeArray test
     @Test
     public void testFileNeedsType() throws IOException {
-        Need[] needType = cupboardFileDAO.findNeedsType("food");
-        assertEquals(needType.length, 1);
+        Need[] needsFood = cupboardFileDAO.findNeedsType("food");
+        assertEquals(needsFood.length, 1);
+
+        Need[] needsAll = cupboardFileDAO.findNeedsType("");
+        assertEquals(needsAll.length, 3);
     }
 
     // getNeedsTypeArray fail
