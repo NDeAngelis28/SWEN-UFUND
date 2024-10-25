@@ -1,80 +1,67 @@
-<h2>The Cupboard</h2>
+<div class="cupboard">
+  <h2>The Cupboard</h2>
+  <div class="search-parameter">
+    <label>Search Parameter</label>
+    <div class="button-group">
+      <button
+        (click)="change_search(0)"
+        [ngClass]="{ selected: active_button === 0 }"
+        class="dark_button"
+      >
+        Name
+      </button>
+      <button
+        (click)="change_search(1)"
+        [ngClass]="{ selected: active_button === 1 }"
+        class="dark_button"
+      >
+        Type
+      </button>
+    </div>
+  </div>
+  <div>
+    <form>
+      <input
+        type="text"
+        placeholder="Search needs.."
+        [(ngModel)]="search"
+        name="search"
+        (input)="searchCupboard()"
+      />
+    </form>
+  </div>
+  <div class="create-need-container" hidden>
+    <label for="need-name">Need name: </label>
+    <input id="need-name" #needName />
 
-<div class="search-parameter">
-  <label>Search Parameter</label>
-  <div class="button-group">
+    <label for="need-cost"> Need cost: </label>
+    <input id="need-cost" type="number" #needCost min="0" step="0.01" />
+
+    <label for="need-quantity"> Need quantity: </label>
+    <input id="need-quantity" type="number" #needQuantity min="1" step="1" />
+
+    <label for="need-type"> Need type: </label>
+    <input id="need-type" #needType />
+
+    <label for="need-desc"> Need description: </label>
+    <input id="need-desc" #needDesc />
+    <br />
     <button
-      (click)="change_search(0)"
-      [ngClass]="{'selected': active_button === 0}"
-      class="dark_button"
+      *ngIf="admin"
+      type="button"
+      (click)="showAddNeedModal()"
+      class="add-need-b"
     >
-      Name
-    </button>
-    <button
-      (click)="change_search(1)"
-      [ngClass]="{'selected': active_button === 1}"
-      class="dark_button"
-    >
-      Type
+      Add Need
     </button>
   </div>
 </div>
 
-<div>
-<form>
-  <input
-    type="text"
-    placeholder="Search needs.."
-    [(ngModel)]="search"
-    name="search"
-    (input)="searchCupboard()"
-  />
-</form>
-
-
-
-<div class="create-need-container" hidden>
-  <label for="need-name">Need name: </label>
-  <input id="need-name" #needName />
-
-  <label for="need-cost"> Need cost: </label>
-  <input id="need-cost" type="number" #needCost min="0" step="0.01" />
-
-  <label for="need-quantity"> Need quantity: </label>
-  <input id="need-quantity" type="number" #needQuantity min="1" step="1" />
-
-  <label for="need-type"> Need type: </label>
-  <input id="need-type" #needType />
-
-  <label for="need-desc"> Need description: </label>
-  <input id="need-desc" #needDesc />
-  <br />
-  <button
-    type="button"
-    class="add-button"
-    (click)="
-      add(
-        needName.value,
-        needCost.valueAsNumber,
-        needQuantity.valueAsNumber,
-        needType.value,
-        needDesc.value
-      );
-      needName.value = '';
-      needCost.valueAsNumber = 0;
-      needQuantity.valueAsNumber = 1;
-      needType.value = '';
-      needDesc.value = ''
-    "
-  >
-    Add need
-  </button>
-</div>
-
 <ul class="cupboard">
-  <li *ngFor="let need of filtered">
-    <a routerLink="/detail/{{ need.name }}">
+  <li *ngFor="let need of filtered" class="item-detail">
+    <a [routerLink]="'/detail/' + need.name" class="detail-button">
       <span class="badge">{{ need.name }}</span>
+      <span class="quantity">{{ need.quantity }}</span>
     </a>
     <button
       type="button"
@@ -90,16 +77,18 @@
       class="delete"
       title="delete need"
       (click)="delete(need)"
+      *ngIf="admin"
     >
-      x
+      X
     </button>
     <button
       type="button"
       class="addtobasket"
       title="add to basket"
       (click)="promptQuantity(need)"
+      *ngIf="!admin && loggedIn"
     >
-      Add To Funding Basket
+      +
     </button>
   </li>
 </ul>
@@ -127,5 +116,47 @@
 
     <button (click)="addBasket(selectedNeed, quantityToAdd)">Confirm</button>
     <button (click)="cancel()">Cancel</button>
+  </div>
+</div>
+
+<!-- Modal for Adding Need (Visible for Admins Only) -->
+<div *ngIf="admin && showAddNeed" class="modal">
+  <div class="modal-content">
+    <h3>Add New Need</h3>
+
+    <label for="need-name">Need name:</label>
+    <input id="need-name" #needName />
+
+    <label for="need-cost">Need cost:</label>
+    <input id="need-cost" type="number" #needCost min="0" step="0.01" />
+
+    <label for="need-quantity">Need quantity:</label>
+    <input id="need-quantity" type="number" #needQuantity min="1" step="1" />
+
+    <label for="need-type">Need type:</label>
+    <input id="need-type" #needType />
+
+    <label for="need-desc">Need description:</label>
+    <input id="need-desc" #needDesc />
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        (click)="
+          add(
+            needName.value,
+            needCost.valueAsNumber,
+            needQuantity.valueAsNumber,
+            needType.value,
+            needDesc.value
+          )
+        "
+      >
+        Add Need
+      </button>
+      <button type="button" (click)="hideAddNeedModal()">Cancel</button>
+    </div>
   </div>
 </div>
