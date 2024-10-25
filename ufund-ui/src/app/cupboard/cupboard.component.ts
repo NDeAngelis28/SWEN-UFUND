@@ -90,7 +90,7 @@ export class CupboardComponent implements OnInit {
         this.cupboard.push(need);
         this.hideAddNeedModal(); // Close the modal after adding the need
       });
-      this.reloadCupboard();
+    this.reloadCupboard();
   }
 
   // Show the Add Need modal (only for admins)
@@ -102,17 +102,11 @@ export class CupboardComponent implements OnInit {
     this.showAddNeed = false;
   }
 
-  update(need: Need): void {
-    this.cupboard = this.cupboard.filter((h) => h !== need);
-    this.needService.updateNeed(need).subscribe();
-    this.reloadCupboard();
-  }
-
   delete(need: Need): void {
     this.cupboard = this.cupboard.filter((h) => h !== need);
     this.needService.deleteNeed(need.name).subscribe();
     this.reloadCupboard();
-    }
+  }
 
   // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
@@ -155,10 +149,9 @@ export class CupboardComponent implements OnInit {
   }
 
   reloadCupboard(): void {
-    if (this.search.toLowerCase().trim() != '') { 
+    if (this.search.toLowerCase().trim() != '') {
       this.searchCupboard();
-    }
-    else {
+    } else {
       this.filtered = this.cupboard;
     }
   }
