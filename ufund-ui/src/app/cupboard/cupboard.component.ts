@@ -63,13 +63,16 @@ export class CupboardComponent implements OnInit {
   ): void {
     name = name.trim();
     var errors: boolean = false;
-    if (this.cupboard.find((need) => need.name == name)) {
-      this.errorMessage = 'This need name already exists...';
-      return;
-    }
+    var nameTaken: boolean = true;
+
     // Ensure all fields are filled
+
     const needName = document.getElementById('need-name');
-    if (!name) {
+    nameTaken = (this.cupboard.find((need) => need.name == name) != null);
+    if (!name || nameTaken) {
+      if (nameTaken) {
+        this.errorMessage = 'This need name already exists...';
+      }
       if (needName) {
         needName.style.border = '1px solid red';
       }
@@ -127,8 +130,10 @@ export class CupboardComponent implements OnInit {
         needDesc.style.border = '';
       }
     }
-    if (errors) {
+    if (errors && !nameTaken) {
       this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
+      return;
+    } else if (nameTaken) {
       return;
     }
 
