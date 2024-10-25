@@ -104,12 +104,14 @@ export class CupboardComponent implements OnInit {
   update(need: Need): void {
     this.cupboard = this.cupboard.filter((h) => h !== need);
     this.needService.updateNeed(need).subscribe();
+    this.searchCupboard();
   }
 
   delete(need: Need): void {
     this.cupboard = this.cupboard.filter((h) => h !== need);
     this.needService.deleteNeed(need.name).subscribe();
-  }
+    this.searchCupboard();
+    }
 
   // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
