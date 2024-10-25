@@ -21,35 +21,35 @@ export class BasketService {
     const url = `${this.basketUrl}/need`;
     
     return this.http.post<Need>(url, need, this.httpOptions)
-      .pipe(catchError(this.handleError<Need>('addNeedBasket', undefined)));
+      .pipe(catchError(this.handleError<Need>('addNeedBasket')));
   }
 
   logIn(username: String): Observable<User> {
     const url = `${this.basketUrl}/login/?username=${username}`;
 
     return this.http.get<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('LogIn', undefined)));
+    .pipe(catchError(this.handleError<User>('LogIn')));
   }
 
   getUser(): Observable<User> {
     const url = `${this.basketUrl}/user`;
 
     return this.http.get<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('GetUser', undefined)));
+    .pipe(catchError(this.handleError<User>('GetUser')));
   }
 
   signUp(username: String): Observable<User> {
     const url = `${this.basketUrl}/signup/?username=${username}`;
 
     return this.http.post<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('SignUp', undefined)));
+    .pipe(catchError(this.handleError<User>('SignUp')));
   }
 
   logOut() {
     const url = `${this.basketUrl}/logout`;
 
     return this.http.put<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('LogOut', undefined)));
+    .pipe(catchError(this.handleError<User>('LogOut')));
   }
 
   /** GET basket from the server */
