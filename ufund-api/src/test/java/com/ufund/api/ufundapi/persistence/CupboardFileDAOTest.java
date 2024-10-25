@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -14,6 +15,9 @@ import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
@@ -158,18 +162,29 @@ public class CupboardFileDAOTest {
     public void testFindNeeds() {
         // Invoke
         Need[] needs = cupboardFileDAO.findNeeds("P");
+        ArrayList<Need> needsArray = new ArrayList<>(Arrays.asList(needs));
+        Need[] expected = { testNeeds[0], testNeeds[1] };
+        ArrayList<Need> expectedArray = new ArrayList<>(Arrays.asList(expected));
+
         // Analyze
         assertEquals(needs.length, 2);
+        assertTrue(expectedArray.containsAll(needsArray) && needsArray.containsAll(expectedArray));
+
+        Need[] needs2 = cupboardFileDAO.findNeeds("");
+        ArrayList<Need> needsArray2 = new ArrayList<>(Arrays.asList(needs2));
+        ArrayList<Need> expectedArray2 = new ArrayList<>(Arrays.asList(testNeeds));
+        assertTrue(expectedArray2.containsAll(needsArray2) && needsArray2.containsAll(expectedArray2));
     }
 
     // Test getNeeds
     @Test
     public void testGetNeeds() {
-
         Need[] needs = cupboardFileDAO.getNeeds();
-        // Analyze
-        assertArrayEquals(needs, needs);
+        ArrayList<Need> needsArray = new ArrayList<>(Arrays.asList(needs));
+        ArrayList<Need> expectedArray = new ArrayList<>(Arrays.asList(testNeeds));
 
+        // Analyze
+        assertTrue(expectedArray.containsAll(needsArray) && needsArray.containsAll(expectedArray));
     }
 
     // Constructor Test
