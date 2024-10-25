@@ -44,7 +44,7 @@
     </div>
     <li *ngFor="let need of cupboard" class="item-detail">
       <a [routerLink]="'/detail/' + need.name" class="detail-button">
-        <span class="badge">{{ need.name }}: </span>
+        <span class="badge">{{ need.name }}</span>
         <span class="quantity">{{ need.quantity }}</span>
       </a>
       <button
@@ -90,7 +90,7 @@
       <input
         type="number"
         [(ngModel)]="quantityToAdd"
-        min="1"
+        min="1 "
         step="1"
         max="{{ selectedNeed.quantity }}"
       />

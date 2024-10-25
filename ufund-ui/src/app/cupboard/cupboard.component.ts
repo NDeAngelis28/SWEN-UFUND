@@ -13,7 +13,7 @@ export class CupboardComponent implements OnInit {
   cupboard: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
-  admin: boolean = false;
+  admin: boolean = false; // track if admin
   loggedIn: boolean = false;
 
   constructor(
