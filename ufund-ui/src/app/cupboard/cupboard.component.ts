@@ -68,14 +68,33 @@ export class CupboardComponent implements OnInit {
       return;
     }
     // Ensure all fields are filled
-    if (
-      !name ||
-      isNaN(cost) ||
-      cost <= 0 ||
-      quantity <= 0 ||
-      !type.trim() ||
-      !description.trim()
-    ) {
+    if (!name) {
+      var box = document.getElementById('need-name');
+      if (box) {
+        box.style.border = '1px solid red';
+      }
+    } else if (isNaN(cost) || cost <= 0) {
+      var box = document.getElementById('need-cost');
+      if (box) {
+        box.style.border = '1px solid red';
+      }
+    } else if (quantity <= 0) {
+      var box = document.getElementById('need-quantity');
+      if (box) {
+        box.style.border = '1px solid red';
+      }
+    } else if (!type.trim()) {
+      var box = document.getElementById('need-type');
+      if (box) {
+        box.style.border = '1px solid red';
+      }
+    } else if (!description.trim()) {
+      var box = document.getElementById('need-description');
+      if (box) {
+        box.style.border = '1px solid red';
+      }
+    }
+     {
       this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
       return;
     }
