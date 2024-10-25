@@ -182,4 +182,19 @@ public class CupboardFileDAOTest {
                 "IOException not thrown");
     }
 
+    //getNeedsTypeArray test
+    @Test
+    public void testFileNeedsType() throws IOException {
+       Need[] needType = cupboardFileDAO.findNeedsType("food");
+       assertEquals(needType.length, 1);
+    }
+      //getNeedsTypeArray fail
+      @Test
+      public void testFileNeedsTypeFail() throws IOException {
+         Need[] needType = cupboardFileDAO.findNeedsType("eeeeee");
+        assertEquals(needType.length, 0);
+      }
+
+
+
 }

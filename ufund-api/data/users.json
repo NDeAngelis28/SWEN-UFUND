@@ -1,4 +1,10 @@
 [ {
+  "username" : "Alex",
+  "basket" : {
+    "Soup" : 5,
+    "book" : 2
+  }
+}, {
   "username" : "colin",
   "basket" : {
     "Soup" : 1
