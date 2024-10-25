@@ -228,4 +228,12 @@ public class UserFileDAOTest {
         assertTrue(result);
         assertTrue(userFileDAO.basket.isEmpty());
     }
+
+    @Test
+    public void testClearBasketFail() throws IOException {
+        userFileDAO.user = null;
+
+        boolean result = userFileDAO.clearBasket();
+        assertFalse(result);
+    }
 }
