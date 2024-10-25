@@ -14,6 +14,7 @@ export class CupboardComponent implements OnInit {
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
   admin: boolean = false; // Track if the user is an admin
+  loggedIn: boolean = false;
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
   errorMessage: string = ''; // Track error message
 
@@ -28,11 +29,15 @@ export class CupboardComponent implements OnInit {
       (user: User) => {
         if (user.username == 'admin') {
           this.admin = true;
+          this.loggedIn = true;
+        } else if (user.username != null && user.username != 'admin') {
+          this.loggedIn = true;
         }
       },
       (error) => {
         console.error('Failed to fetch user:', error);
         this.admin = false;
+        this.loggedIn = false;
       }
     );
   }

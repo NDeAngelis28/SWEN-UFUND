@@ -1,21 +1,26 @@
-[ {
-  "username" : "Nick",
-  "basket" : { }
-}, {
-  "username" : "admin",
-  "basket" : { }
-}, {
-  "username" : "Billy Joel",
-  "basket" : {
-    "bacon" : 20,
-    "book" : 2
+[
+  {
+    "username": "Nick",
+    "basket": {}
+  },
+  {
+    "username": "admin",
+    "basket": {}
+  },
+  {
+    "username": "Billy Joel",
+    "basket": {
+      "bacon": 20,
+      "book": 2
+    }
+  },
+  {
+    "username": "travis",
+    "basket": {
+      "bacon": 1,
+      "Baby Oil": 15,
+      "Johnny": 2,
+      "book": 1
+    }
   }
-}, {
-  "username" : "travis",
-  "basket" : {
-    "bacon" : 1,
-    "Baby Oil" : 15,
-    "Johnny" : 2,
-    "book" : 1
-  }
-} ]
+]
