@@ -28,12 +28,22 @@ nav a:active {
   background-color: black;
 }
 
-.current_user {
+#current_user {
   margin-left: auto;
   display: inline-block;
   font-size: 18px;
   color: white;
-  background-color: #369;
-  padding: 10px;
+  background-color: #357ab8;
+  padding: 10px 20px;
   border-radius: 0.75em;
+  transition: transform 0.3s ease;
+}
+#current_user:hover {
+  background-color: #369;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#current_user:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }

@@ -3,3 +3,27 @@
 h2 {
   text-align: center;
 }
+
+#log-in-button {
+  display: flex;
+  font-size: 24px;
+  color: white;
+  background-color: #357ab8;
+  padding: 15px 25px;
+  border-radius: 0.75em;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+#log-in-button:hover {
+  background-color: #369;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#log-in-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
