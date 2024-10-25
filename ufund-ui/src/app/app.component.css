@@ -2,12 +2,18 @@
 h1 {
   margin-bottom: 0;
 }
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+}
+
 nav a {
   padding: 1rem;
   margin-right: 25px;
   text-decoration: none;
-  margin-top: 10px;
-  display: inline-block;
   background-color: #e8e8e8;
   color: #3d3d3d;
   border-radius: 4px;
@@ -17,6 +23,27 @@ nav a:hover {
   color: white;
   background-color: #42545c;
 }
+
 nav a:active {
   background-color: black;
+}
+
+#current_user {
+  margin-left: auto;
+  display: inline-block;
+  font-size: 18px;
+  color: white;
+  background-color: #357ab8;
+  padding: 10px 20px;
+  border-radius: 0.75em;
+  transition: transform 0.3s ease;
+}
+#current_user:hover {
+  background-color: #369;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#current_user:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
