@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { Observable, of } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 
 import { Need } from './need';
 
@@ -20,17 +20,16 @@ export class NeedService {
 
   /** GET cupboard from the server */
   getCupboard(): Observable<Need[]> {
-    return this.http
-      .get<Need[]>(this.cupboardUrl)
+    return this.http.get<Need[]>(this.cupboardUrl)
       .pipe(catchError(this.handleError<Need[]>('getCupboard', [])));
   }
 
   /** GET need by name. Will 404 if name not found */
   getNeed(name: string): Observable<Need> {
     const url = `${this.cupboardUrl}/need/${name}`;
-    return this.http
-      .get<Need>(url)
-      .pipe(catchError(this.handleError<Need>(`getNeed name=${name}`)));
+    
+    return this.http.get<Need>(url)
+      .pipe(catchError(this.handleError<Need>(`getNeed name=${name}`, undefined)));
   }
 
   /* GET cupboard whose name contains search term */
@@ -50,8 +49,8 @@ export class NeedService {
   /** POST: add a new need to the server */
   addNeed(need: Need): Observable<Need> {
     const url = `${this.cupboardUrl}/need`;
-    return this.http
-      .post<Need>(url, need, this.httpOptions)
+    
+    return this.http.post<Need>(url, need, this.httpOptions)
       .pipe(catchError(this.handleError<Need>('addNeed')));
   }
 
@@ -59,16 +58,15 @@ export class NeedService {
   deleteNeed(name: string): Observable<Need> {
     const url = `${this.cupboardUrl}/need/${name}`;
 
-    return this.http
-      .delete<Need>(url, this.httpOptions)
+    return this.http.delete<Need>(url, this.httpOptions)
       .pipe(catchError(this.handleError<Need>('deleteNeed')));
   }
 
   /** PUT: update the need on the server */
   updateNeed(need: Need): Observable<any> {
     const url = `${this.cupboardUrl}/need`;
-    return this.http
-      .put(url, need, this.httpOptions)
+    
+    return this.http.put(url, need, this.httpOptions)
       .pipe(catchError(this.handleError<any>('updateNeed')));
   }
 
