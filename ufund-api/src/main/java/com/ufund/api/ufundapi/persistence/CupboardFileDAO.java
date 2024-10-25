@@ -89,7 +89,7 @@ public class CupboardFileDAO implements CupboardDAO {
         ArrayList<Need> needArrayList = new ArrayList<>();
 
         for (Need need : needs.values()) {
-            if (containsText == null || need.getName().contains(containsText)) {
+            if (containsText == null || containsText.equals("") || need.getName().contains(containsText)) {
                 needArrayList.add(need);
             }
         }
@@ -111,7 +111,7 @@ public class CupboardFileDAO implements CupboardDAO {
         ArrayList<Need> needArrayList = new ArrayList<>();
 
         for (Need need : needs.values()) {
-            if (containsText == null || need.getType().contains(containsText)) {
+            if (containsText.equals("") || need.getType().contains(containsText)) {
                 needArrayList.add(need);
             }
         }
