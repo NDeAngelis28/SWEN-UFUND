@@ -1,4 +1,5 @@
 package com.ufund.api.ufundapi.persistence;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,7 +20,6 @@ import com.ufund.api.ufundapi.model.Need;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestTemplate;
 
 @Tag("Persistence-tier")
 public class CupboardFileDAOTest {
@@ -28,137 +28,140 @@ public class CupboardFileDAOTest {
     Need[] testNeeds;
     ObjectMapper mockObjectMapper;
 
-      @BeforeEach
+    @BeforeEach
     public void setupHeroFileDAO() throws IOException {
         mockObjectMapper = mock(ObjectMapper.class);
         testNeeds = new Need[3];
-        testNeeds[0] = new Need("PetFood", 5, 1, "food");
+        testNeeds[0] = new Need("PetFood", 5, 1, "food", "description");
 
-        testNeeds[1] = new Need("PaperTowels", 10, 4, "toiletry");
+        testNeeds[1] = new Need("PaperTowels", 10, 4, "toiletry", "description");
 
-        testNeeds[2] = new Need("Jacket", 20, 1, "clothing");
+        testNeeds[2] = new Need("Jacket", 20, 1, "clothing", "description");
 
         // When the object mapper is supposed to read from the file
         // the mock object mapper will return the hero array above
         when(mockObjectMapper
-            .readValue(new File("doesnt_matter.txt"),Need[].class))
+                .readValue(new File("doesnt_matter.txt"), Need[].class))
                 .thenReturn(testNeeds);
-        cupboardFileDAO = new CupboardFileDAO("doesnt_matter.txt",mockObjectMapper);
+        cupboardFileDAO = new CupboardFileDAO("doesnt_matter.txt", mockObjectMapper);
     }
 
-    //Create Test success 
+    // Create Test success
     @Test
-    public void testCreateNeed(){
+    public void testCreateNeed() {
         // Setup Variables
         String name = "CatFood";
         int cost = 5;
         int quanity = 1;
         String type = "food";
-        Need newNeed = new Need(name, cost, quanity, type);
+        Need newNeed = new Need(name, cost, quanity, type, "description");
         Need result = assertDoesNotThrow(() -> cupboardFileDAO.createNeed(newNeed),
-        "Unexpected exception thrown");
+                "Unexpected exception thrown");
         assertNotNull(result);
         assertEquals(result, newNeed);
     }
-    //Create Need Test Fail
+
+    // Create Need Test Fail
     @Test
-    public void testCreateNeedFail(){
+    public void testCreateNeedFail() {
         // Setup Variables
         String name = "PetFood";
         int cost = 5;
         int quanity = 1;
         String type = "food";
-        Need newNeed = new Need(name, cost, quanity, type);
+        Need newNeed = new Need(name, cost, quanity, type, "description");
         Need result = assertDoesNotThrow(() -> cupboardFileDAO.createNeed(newNeed),
-        "Unexpected exception thrown");
+                "Unexpected exception thrown");
         assertNull(result);
     }
-    //Delete Need success
+
+    // Delete Need success
     @Test
-    public void testDeleteNeed(){
+    public void testDeleteNeed() {
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed("PetFood"),
-                            "Unexpected exception thrown");
+                "Unexpected exception thrown");
 
         // Analzye
-        assertEquals(result,true);
-        assertEquals(cupboardFileDAO.needs.size(),testNeeds.length-1);
+        assertEquals(result, true);
+        assertEquals(cupboardFileDAO.needs.size(), testNeeds.length - 1);
 
     }
-    //Delete need Fail
+
+    // Delete need Fail
     @Test
-    public void testDeleteNeedFail(){
+    public void testDeleteNeedFail() {
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed("CatFood"),
-                            "Unexpected exception thrown");
+                "Unexpected exception thrown");
 
         // Analzye
-        assertEquals(result,false);
-        assertEquals(cupboardFileDAO.needs.size(),testNeeds.length);
+        assertEquals(result, false);
+        assertEquals(cupboardFileDAO.needs.size(), testNeeds.length);
     }
 
-    //Update Need success
+    // Update Need success
     @Test
-    public void testUpdateNeed(){
-        //Setup
-        Need need = new Need("PetFood", 5, 1, "food");
+    public void testUpdateNeed() {
+        // Setup
+        Need need = new Need("PetFood", 5, 1, "food", "description");
 
         // Invoke
         Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
-                                "Unexpected exception thrown");
+                "Unexpected exception thrown");
 
         // Analyze
         assertNotNull(result);
         Need actual = cupboardFileDAO.getNeed(need.getName());
-        assertEquals(actual,need);
+        assertEquals(actual, need);
     }
 
-    //Update Need Fail
+    // Update Need Fail
     @Test
-    public void testUpdateNeedFail(){
-        //Setup
-        Need need = new Need("Sweater",10, 2, "clothing");
+    public void testUpdateNeedFail() {
+        // Setup
+        Need need = new Need("Sweater", 10, 2, "clothing", "description");
 
         // Invoke
         Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
-                                "Unexpected exception thrown");
+                "Unexpected exception thrown");
 
         // Analyze
         assertNull(result);
     }
 
-
-    //Save test
+    // Save test
     @Test
-    public void testSaveException() throws IOException{
+    public void testSaveException() throws IOException {
         doThrow(new IOException())
-            .when(mockObjectMapper)
-                .writeValue(any(File.class),any(Need[].class));
+                .when(mockObjectMapper)
+                .writeValue(any(File.class), any(Need[].class));
 
-        Need need = new Need("Gloves", 10, 2, "clothing");
+        Need need = new Need("Gloves", 10, 2, "clothing", "description");
 
         assertThrows(IOException.class,
-                        () -> cupboardFileDAO.createNeed(need),
-                        "IOException not thrown");
+                () -> cupboardFileDAO.createNeed(need),
+                "IOException not thrown");
     }
-    //Test Find needs
+
+    // Test Find needs
     @Test
     public void testFindNeeds() {
         // Invoke
         Need[] needs = cupboardFileDAO.findNeeds("P");
         // Analyze
-        assertEquals(needs.length,2);
+        assertEquals(needs.length, 2);
     }
-    //Test getNeeds
+
+    // Test getNeeds
     @Test
-    public void testGetNeeds(){
+    public void testGetNeeds() {
 
         Need[] needs = cupboardFileDAO.getNeeds();
         // Analyze
         assertArrayEquals(needs, needs);
-           
+
     }
 
-   
-    //Constructor Test
+    // Constructor Test
     @Test
     public void testConstructorException() throws IOException {
         // Setup
@@ -170,17 +173,13 @@ public class CupboardFileDAOTest {
         // from the HeroFileDAO load method, an IOException is
         // raised
         doThrow(new IOException())
-            .when(mockObjectMapper)
-                .readValue(new File("doesnt_matter.txt"),Need[].class);
+                .when(mockObjectMapper)
+                .readValue(new File("doesnt_matter.txt"), Need[].class);
 
         // Invoke & Analyze
         assertThrows(IOException.class,
-                        () -> new CupboardFileDAO("doesnt_matter.txt",mockObjectMapper),
-                        "IOException not thrown");
+                () -> new CupboardFileDAO("doesnt_matter.txt", mockObjectMapper),
+                "IOException not thrown");
     }
-
-
-    
-
 
 }
