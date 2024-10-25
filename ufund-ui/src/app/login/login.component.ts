@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { User } from '../user';
+import { AppComponent } from '../app.component';
+
 
 @Component({
   selector: 'app-login',
@@ -11,7 +13,8 @@ export class LoginComponent {
   loggedIn: boolean = false;
   errorMessage: string = "";
 
-  constructor(private basketService: BasketService) { }
+  constructor(private appComponent: AppComponent,
+    private basketService: BasketService) { }
 
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
@@ -23,6 +26,7 @@ export class LoginComponent {
       error => {
         console.error('Failed to fetch user:', error);
         this.loggedIn = false;
+        this.appComponent.current_user = "Not logged in";
       }
     );
   }
@@ -33,6 +37,7 @@ export class LoginComponent {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
         this.errorMessage = "";
+        this.appComponent.current_user = username;
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -57,6 +62,7 @@ export class LoginComponent {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
         this.errorMessage = "";
+        this.appComponent.current_user = username;
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -74,5 +80,6 @@ export class LoginComponent {
   logOut() {
     this.basketService.logOut().subscribe();
     this.loggedIn = false;
+    this.appComponent.current_user = "Not logged in";
   }
 }

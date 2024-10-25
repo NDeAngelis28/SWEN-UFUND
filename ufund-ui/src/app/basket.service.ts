@@ -1,21 +1,42 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 
 import { Need } from './need';
 import { User } from './user';
 
+
 @Injectable({
   providedIn: 'root',
 })
 export class BasketService {
+  private notifySource = new Subject<void>();
+  notify$ = this.notifySource.asObservable();
+  private basketCountSource = new BehaviorSubject<number>(0);
+  basketCount$ = this.basketCountSource.asObservable();
+
   private basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+
   };
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient) {}
+
+  notifyBasket() {
+    this.notifySource.next();
+  }
+
+  updateBasketCount(newCount: number): void {
+    this.basketCountSource.next(newCount);
+  }
+  
+  // Get the current basket count
+  getCurrentBasketCount(): number {
+    return this.basketCountSource.getValue();
+  }
 
   addNeedBasket(need: Need): Observable<Need> {
     const url = `${this.basketUrl}/need`;
@@ -28,6 +49,12 @@ export class BasketService {
     const url = `${this.basketUrl}/login/?username=${username}`;
 
     return this.http.get<User>(url, this.httpOptions);
+  }
+
+  checkout(): Observable<User> {
+    const url = `${this.basketUrl}/checkout`;
+
+    return this.http.put<User>(url, this.httpOptions);
   }
 
   getUser(): Observable<User> {
