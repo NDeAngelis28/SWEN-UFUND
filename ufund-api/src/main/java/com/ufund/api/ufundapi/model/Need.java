@@ -9,7 +9,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class Need {
     // Package private for tests
-    static final String STRING_FORMAT = "Need [name=%s, cost=%f, quantity=%d, type=%s]";
+    static final String STRING_FORMAT = "Need [name=%s, cost=%f, quantity=%d, type=%s, description=%s]";
 
     @JsonProperty("name")
     private String name;
@@ -19,27 +19,32 @@ public class Need {
     private int quantity;
     @JsonProperty("type")
     private String type;
+    @JsonProperty("description")
+    private String description;
 
     /**
-     * Create a need with the given name, cost, quantity, and type
+     * Create a need with the given name, cost, quantity, type, and description
      * 
-     * @param name     The name of the need
-     * @param cost     The cost of the need
-     * @param quantity The quantity of the need
-     * @param type     The type of the need
+     * @param name        The name of the need
+     * @param cost        The cost of the need
+     * @param quantity    The quantity of the need
+     * @param type        The type of the need
+     * @param description The description of the need
      * 
-     *                 {@literal @}JsonProperty is used in serialization and
-     *                 deserialization of the JSON object to the Java object in
-     *                 mapping the fields. If a field is not provided in the JSON
-     *                 object, the Java field gets the default Java value, i.e. 0
-     *                 for int
+     *                    {@literal @}JsonProperty is used in serialization and
+     *                    deserialization of the JSON object to the Java object in
+     *                    mapping the fields. If a field is not provided in the JSON
+     *                    object, the Java field gets the default Java value, i.e. 0
+     *                    for int
      */
     public Need(@JsonProperty("name") String name, @JsonProperty("cost") double cost,
-            @JsonProperty("quantity") int quantity, @JsonProperty("type") String type) {
+            @JsonProperty("quantity") int quantity, @JsonProperty("type") String type,
+            @JsonProperty("description") String description) {
         this.name = name;
         this.cost = cost;
         this.quantity = quantity;
         this.type = type;
+        this.description = description;
     }
 
     /**
@@ -115,10 +120,42 @@ public class Need {
     }
 
     /**
+     * Sets the description of the need
+     * 
+     * @param description The description of the need
+     */
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    /**
+     * Retrieves the description of the need
+     * 
+     * @return The description of the need
+     */
+    public String getDescription() {
+        return description;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, name, cost, quantity, type);
+        return String.format(STRING_FORMAT, name, cost, quantity, type, description);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (obj instanceof Need) {
+            Need nObj = (Need) obj;
+            return nObj.name.equals(this.name) && nObj.cost == this.cost && nObj.quantity == this.quantity
+                    && nObj.type.equals(this.type) && nObj.description.equals(this.description);
+        } else {
+            return false;
+        }
     }
 }

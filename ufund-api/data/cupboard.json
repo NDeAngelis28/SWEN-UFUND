@@ -1,1 +1,25 @@
-[]
+[ {
+  "name" : "Soup",
+  "cost" : 9.99,
+  "quantity" : 10,
+  "type" : "Dessert",
+  "description" : "Boiling hot!"
+}, {
+  "name" : "bacon",
+  "cost" : 1.0,
+  "quantity" : 25,
+  "type" : "Food",
+  "description" : "Tasty"
+}, {
+  "name" : "Baby Oil",
+  "cost" : 19.99,
+  "quantity" : 1000,
+  "type" : "Bedding",
+  "description" : "Important"
+}, {
+  "name" : "book",
+  "cost" : 1.0,
+  "quantity" : 2,
+  "type" : "Knowledge",
+  "description" : "Learning textbook"
+} ]
