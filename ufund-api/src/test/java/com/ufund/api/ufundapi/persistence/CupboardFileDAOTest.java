@@ -87,7 +87,6 @@ public class CupboardFileDAOTest {
         // Analzye
         assertEquals(result, true);
         assertEquals(cupboardFileDAO.needs.size(), testNeeds.length - 1);
-
     }
 
     // Delete need Fail
