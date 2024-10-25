@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -19,8 +19,7 @@ export class BasketService {
 
   private basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
-
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
   };
   constructor(
     private http: HttpClient) {}
@@ -48,8 +47,7 @@ export class BasketService {
   logIn(username: String): Observable<User> {
     const url = `${this.basketUrl}/login/?username=${username}`;
 
-    return this.http.get<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('LogIn')));
+    return this.http.get<User>(url, this.httpOptions);
   }
 
   checkout(): Observable<User> {
@@ -62,22 +60,19 @@ export class BasketService {
   getUser(): Observable<User> {
     const url = `${this.basketUrl}/user`;
 
-    return this.http.get<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('GetUser')));
+    return this.http.get<User>(url, this.httpOptions);
   }
 
   signUp(username: String): Observable<User> {
     const url = `${this.basketUrl}/signup/?username=${username}`;
 
-    return this.http.post<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('SignUp')));
+    return this.http.post<User>(url, this.httpOptions);
   }
 
   logOut() {
     const url = `${this.basketUrl}/logout`;
 
-    return this.http.put<User>(url, this.httpOptions)
-    .pipe(catchError(this.handleError<User>('LogOut')));
+    return this.http.put<User>(url, this.httpOptions);
   }
 
   /** GET basket from the server */
