@@ -233,7 +233,7 @@ public class UserFileDAO implements UserDAO {
             return null;
         }
         synchronized (basket) {
-            return user.getBasket();
+            return basket;
         }
     }
 
