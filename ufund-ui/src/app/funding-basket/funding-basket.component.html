@@ -7,6 +7,14 @@
         <span class="badge">{{ need.name }}: </span>
         <span class="quantity">{{ need.quantity }}</span>
       </a>
+      <button
+        type="button"
+        class="removeFromBasket"
+        title="remove from basket"
+        (click)="removeFromBasket(need)"
+      >
+        -
+      </button>
     </li>
   </ul>
   <ng-template #emptyBasket>
