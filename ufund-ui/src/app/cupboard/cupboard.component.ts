@@ -83,8 +83,10 @@ export class CupboardComponent implements OnInit {
   // Method to add the need to the basket
   addBasket(need: Need, quantity: number): void {
     this.selectedNeed = null; // Hide modal
+    var ogQuant = need.quantity;
     need.quantity = quantity; // Set the quantity to the user-specified value
     this.basketService.addNeedBasket(need).subscribe();
+    need.quantity = ogQuant;
   }
 
   cancel(): void {
