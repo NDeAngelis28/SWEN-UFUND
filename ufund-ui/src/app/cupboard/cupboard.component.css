@@ -79,6 +79,33 @@ h2 {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+.clear-button {
+  margin-left: 5px;
+  padding: 10px 20px;
+  width: 60px;
+  height: 32px;
+  font-size: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.clear-button:hover {
+  background-color: #232323;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.clear-button:active {
+  transform: scale(0.95);
+}
+
 .add-button:hover,
 .delete:hover,
 .addtobasket:hover {

@@ -20,12 +20,20 @@
       <form class="search-form">
         <input
           type="text"
-          placeholder="{{ search_placebolder }}"
+          placeholder="{{ search_placeholder }}"
           [(ngModel)]="search"
           name="search"
           (input)="searchCupboard()"
           class="search-input"
         />
+        <button
+          type="button"
+          class="clear-button"
+          title="Clear Search"
+          (click)="search = ''; searchCupboard()"
+        >
+          Clear
+        </button>
       </form>
     </div>
   </div>

@@ -20,7 +20,7 @@ export class CupboardComponent implements OnInit {
   loggedIn: boolean = false;
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
   errorMessage: string = ''; // Track error message
-  search_placebolder: string = 'Select a Way to Search';
+  search_placeholder: string = 'Select a Way to Search';
 
   constructor(
     private needService: NeedService,
@@ -175,9 +175,9 @@ export class CupboardComponent implements OnInit {
     } else {
       this.active_button = n; // Set active search method
       if (n == 0) {
-        this.search_placebolder = 'Search By Name';
+        this.search_placeholder = 'Search By Name';
       } else {
-        this.search_placebolder = 'Search By Type';
+        this.search_placeholder = 'Search By Type';
       }
       this.searchCupboard(); // Re-apply search filter based on updated button
     }
