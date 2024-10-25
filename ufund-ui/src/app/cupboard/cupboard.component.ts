@@ -14,7 +14,7 @@ export class CupboardComponent implements OnInit {
   filtered: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
-  search: string = "";
+  search: string = '';
   active_button: number = 2;
   admin: boolean = false; // Track if the user is an admin
   loggedIn: boolean = false;
@@ -48,15 +48,11 @@ export class CupboardComponent implements OnInit {
 
   // Fetch cupboard items
   getCupboard(): void {
-    this.needService
-      .getCupboard()
-      .subscribe((cupboard) => {
-        this.cupboard = cupboard;
-        this.filtered= cupboard; 
-      });
+    this.needService.getCupboard().subscribe((cupboard) => {
+      this.cupboard = cupboard;
+      this.filtered = cupboard;
+    });
   }
-  
-  
 
   add(
     name: string,
@@ -67,7 +63,7 @@ export class CupboardComponent implements OnInit {
   ): void {
     name = name.trim();
 
-    if (this.cupboard.find(need => need.name == name)) {
+    if (this.cupboard.find((need) => need.name == name)) {
       this.errorMessage = 'This need name already exists...';
       return;
     }
@@ -185,4 +181,3 @@ export class CupboardComponent implements OnInit {
     }
   }
 }
-
