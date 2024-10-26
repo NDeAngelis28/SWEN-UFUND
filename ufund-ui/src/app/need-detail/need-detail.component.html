@@ -5,4 +5,64 @@
   <div><span>Type: </span>{{ need.type }}</div>
   <div><span>Description: </span>{{ need.description }}</div>
 </div>
-<button (click)="goBack()">Go Back</button>
+<button
+  *ngIf="admin"
+  type="button"
+  (click)="showEditNeedModal()"
+  class="edit-need-button"
+>
+  Edit
+</button>
+<button (click)="goBack()" class="goback">Go Back</button>
+
+<div *ngIf="admin && showEditNeed" class="modal">
+  <div class="modal-content">
+    <h3>Edit {{ need?.name }}</h3>
+
+    <label for="need-cost">Need cost:</label>
+    <input
+      id="need-cost"
+      type="number"
+      #needCost
+      [value]="need?.cost"
+      min="0"
+      step="0.01"
+    />
+
+    <label for="need-quantity">Need quantity:</label>
+    <input
+      id="need-quantity"
+      type="number"
+      #needQuantity
+      [value]="need?.quantity"
+      min="1"
+      step="1"
+    />
+
+    <label for="need-type">Need type:</label>
+    <input id="need-type" #needType [value]="need?.type" />
+
+    <label for="need-desc">Need description:</label>
+    <input id="need-desc" #needDesc [value]="need?.description" />
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        (click)="
+          edit(
+            need?.name || '',
+            needCost.valueAsNumber,
+            needQuantity.valueAsNumber,
+            needType.value,
+            needDesc.value
+          )
+        "
+      >
+        Update
+      </button>
+      <button type="button" (click)="hideEditNeedModal()">Cancel</button>
+    </div>
+  </div>
+</div>

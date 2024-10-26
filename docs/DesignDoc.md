@@ -31,7 +31,7 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-[Sprint 4] The goal of this project is to create a way for a non-profit homeless shelter to fund their operations and supplies through donations.
+[Sprint 4] The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
 
 ### Glossary and Acronyms
 
@@ -41,6 +41,7 @@ Disclaimer: This summary is subject to change as the project progresses.
 | ---- | ----------- |
 | SPA  | Single Page |
 | UI   | User Interface |
+| ATP  | Acceptance Test Plan |
 
 ## Requirements
 
@@ -78,13 +79,11 @@ The application follows an MVVM (Model-View-ViewModel) architecture, with a REST
 The following Tiers/Layers model shows a high-level view of the webapp's architecture.
 **NOTE**: detailed diagrams are required in later sections of this document.
 
-> _**[Sprint 1]** (Augment this diagram with your **own** rendition and representations of sample system classes, placing them into the appropriate M/V/VM (orange rectangle) tier section. Focus on what is currently required to support **Sprint 1 - Demo requirements**. Make sure to describe your design choices in the corresponding _**Tier Section**_ and also in the _**OO Design Principles**_ section below.)_
-
-![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
+![The Tiers & Layers of the Architecture](architecture.png)
 
 The web application, is built using the Model–View–ViewModel (MVVM) architecture pattern.
 
-The Model stores the application data objects including any functionality to provide persistance.
+The Model stores the application data objects including any functionality to provide persistence.
 
 The View is the client-side SPA built with Angular utilizing HTML, CSS and TypeScript. The ViewModel provides RESTful APIs to the client (View) as well as any logic required to manipulate the data objects from the Model.
 
@@ -94,7 +93,10 @@ Both the ViewModel and Model are built using Java and Spring Framework. Details 
 
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
-> _Provide a summary of the application's user interface. Describe, from the user's perspective, the flow of the pages in the web application._
+The user opens the website and is met with a welcome message, the name of the site/non-profit, and a login button. The user can log in with an existing username or sign up with a new one. The user can also log in as 'admin if 
+they are a manager of the site. After logging in, the user can browse the needs cupboard, which displays the items needed by the non-profit currently. The user (if HELPER) can click on these items to see details about them, as well as to add a certain
+amount of them to their funding basket, indicated by the + sign next to the need cards. After adding items, the user can browse their funding basket, which will display all of the items and the amounts of them that they added to their funding basket. The user
+can check out their basket - effectively donating the items to the non-profit. After they are done, the user can log out. If the user is an admin, they cannot add items to their funding basket but the cards they should see look the same. Everything on the website is very clean and intuitive, and should flow easily for a first time user. 
 
 ### View Tier
 
@@ -132,11 +134,14 @@ This section describes the web interface flow; this is how the user views and in
 
 ### Model Tier
 
-- CupboardFileDAO - The Peristence class for the Needs Cupboard
+- CupboardFileDAO - The Persistence class for the Needs Cupboard
+- UserFileDAO - The Persistence class for the active users and their funding baskets
 
-> _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
+> _**[3 & 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
 > Tier above._
+
+This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier. 
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -144,9 +149,6 @@ This section describes the web interface flow; this is how the user views and in
 > ![Replace with your Model Tier class diagram 1, etc.](model-placeholder.png)
 
 ## OO Design Principles
-
-> _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
-> Some OO Principles we have considered in support of our design and implementation of the first Sprint are:
 
 - Controller - We use the Controller principle by having controller classes that act as seperators between the service layer and the HTTP requests.
 - Single Responsibility - We use the Single Responsibility principle by having the controller methods each handle a single HTTP requests, and this theme is repeated in all our classes.
@@ -175,11 +177,13 @@ This section describes the web interface flow; this is how the user views and in
 
 ### Acceptance Testing
 
-> _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
+> _**[Sprint 4]** Report on the number of user stories that have passed all their
 > acceptance criteria tests, the number that have some acceptance
 > criteria tests failing, and the number of user stories that
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
+
+All user stories developed so far have passed all of the acceptance criteria. The only stories to not have been developed are the 10% enhancement stories, currently in the product backlog. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
@@ -188,8 +192,10 @@ This section describes the web interface flow; this is how the user views and in
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
 
-> _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
+> _**[Sprint 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+
+All files have at least 96% testing coverage. The lines that are not tested are actually unable to be tested, as there is no way to test for them failiing. 
 
 ## Ongoing Rationale
 
