@@ -17,9 +17,9 @@
 
 <div *ngIf="admin && showEditNeed" class="modal">
   <div class="modal-content">
-    <h3>Edit {{ need?.name }}</h3>
+    <h3>Edit {{ need?.name | uppercase }}</h3>
 
-    <label for="need-cost">Need cost:</label>
+    <label for="need-cost">Cost:</label>
     <input
       id="need-cost"
       type="number"
@@ -29,7 +29,7 @@
       step="0.01"
     />
 
-    <label for="need-quantity">Need quantity:</label>
+    <label for="need-quantity">Quantity:</label>
     <input
       id="need-quantity"
       type="number"
@@ -39,10 +39,10 @@
       step="1"
     />
 
-    <label for="need-type">Need type:</label>
+    <label for="need-type">Type:</label>
     <input id="need-type" #needType [value]="need?.type" />
 
-    <label for="need-desc">Need description:</label>
+    <label for="need-desc">Description:</label>
     <input id="need-desc" #needDesc [value]="need?.description" />
 
     <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
