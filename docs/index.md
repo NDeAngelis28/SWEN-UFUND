@@ -13,6 +13,6 @@ Welcome to the U-FUND Homeless Shelter Project!
 
 Click above for details of the U-FUND Homeless Shelter design documentation.
 
-## [Setup Guide](SetupGuide)
+## [Setup Guide](README.md)
 
 Click above for details about how to setup your development environment to work on this project.
