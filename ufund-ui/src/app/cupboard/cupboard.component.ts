@@ -130,10 +130,11 @@ export class CupboardComponent implements OnInit {
         needDesc.style.border = '';
       }
     }
-    if (errors && !nameTaken) {
-      this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
+    
+    if (nameTaken) {
       return;
-    } else if (nameTaken) {
+    } else if (errors) {
+      this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
       return;
     }
 
