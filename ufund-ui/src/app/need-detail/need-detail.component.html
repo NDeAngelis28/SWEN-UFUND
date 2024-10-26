@@ -1,20 +1,23 @@
-<div *ngIf="need">
-  <h2>{{ need.name | uppercase }} Details</h2>
-  <div><span>Cost: </span>{{ need.cost }}</div>
-  <div><span>Quantity Needed: </span>{{ need.quantity }}</div>
-  <div><span>Type: </span>{{ need.type }}</div>
-  <div><span>Description: </span>{{ need.description }}</div>
+<div class="outer-container">
+  <div class="details-container">
+    <div *ngIf="need">
+      <h2>{{ need.name | uppercase }} Details</h2>
+      <div><span>Cost: </span>{{ need.cost }}</div>
+      <div><span>Quantity Needed: </span>{{ need.quantity }}</div>
+      <div><span>Type: </span>{{ need.type }}</div>
+      <div><span>Description: </span>{{ need.description }}</div>
+    </div>
+    <button
+      *ngIf="admin"
+      type="button"
+      (click)="showEditNeedModal()"
+      class="edit-need-button"
+    >
+      Edit
+    </button>
+  </div>
+  <button (click)="goBack()" class="goback">Go Back</button>
 </div>
-<button
-  *ngIf="admin"
-  type="button"
-  (click)="showEditNeedModal()"
-  class="edit-need-button"
->
-  Edit
-</button>
-<button (click)="goBack()" class="goback">Go Back</button>
-
 <div *ngIf="admin && showEditNeed" class="modal">
   <div class="modal-content">
     <h3>Edit {{ need?.name | uppercase }}</h3>
