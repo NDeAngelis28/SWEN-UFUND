@@ -62,9 +62,7 @@ To run tests on all the tiers in isolation do this:
 
 1. Tester, first obtain the Acceptance Test plan
 2. IP address of target machine running the app
-3. Execute **curl.exe GET http://localhost:8080/cupboard/need/"name"**
-4. ...
-5. ...
+3. Run the program. (Start API and open UI)
 
 ## License
 
