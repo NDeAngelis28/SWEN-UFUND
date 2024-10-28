@@ -1,6 +1,12 @@
 <div class="login-container" *ngIf="!loggedIn">
   <label for="username">Log In Or Sign Up</label>
-  <input type="text" id="username" #username placeholder="enter username" />
+  <input
+    type="text"
+    id="username"
+    #username
+    autocomplete="off"
+    placeholder="enter username"
+  />
 
   <div class="button-container">
     <button type="button" class="user-button" (click)="logIn(username.value)">

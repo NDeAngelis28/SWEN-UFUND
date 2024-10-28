@@ -174,9 +174,7 @@ public class UserService {
             // Check If a need no longer exists in cupboard, if so delete it from the basket
             // and return bad request
             if (need == null) {
-                if (!userDAO.deleteNeed(needName)) {
-                    return HttpStatus.BAD_REQUEST;
-                }
+                userDAO.deleteNeed(needName);
                 return HttpStatus.CONFLICT;
                 // Check if if basket quantity is more than cupboard quantity, if so update
                 // basket to max and return bad request
