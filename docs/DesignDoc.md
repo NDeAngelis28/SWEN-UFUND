@@ -211,7 +211,7 @@ The only stories to not have been developed are the 10% enhancement stories, cur
 Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage.
 
 ![Code Coverage at End of Sprint 2](code-coverage.png)
-This image shows the code coverage of our API at the current moment. We 0 missed instructions and 0 missed branches in our API classes. The only class that has missing code coverage is the UfundApiApplication class's main method, which simply contains the SpringApplication.run() method call. As this is not our part of our teams developed code and we are unsure how to test it, we are calling this 100% code coverage.
+This image shows the code coverage of our API at the current moment. We 0 missed instructions and 0 missed branches in our API classes.
 
 ## Ongoing Rationale
 
