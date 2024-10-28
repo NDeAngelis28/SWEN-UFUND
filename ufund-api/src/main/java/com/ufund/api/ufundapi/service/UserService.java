@@ -124,6 +124,10 @@ public class UserService {
             if (need != null) {
                 Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
                         need.getDescription());
+                if (wantedQuantity > need.getQuantity()) {
+                    userDAO.updateBasketNeedAmount(need);
+                    copy.setQuantity(need.getQuantity());
+                }
                 basketNeedList.add(copy);
             }
         }
