@@ -1,25 +1,28 @@
-<div *ngIf="need">
-  <h2>{{ need.name | uppercase }} Details</h2>
-  <div><span>Cost: </span>{{ need.cost }}</div>
-  <div><span>Quantity Needed: </span>{{ need.quantity }}</div>
-  <div><span>Type: </span>{{ need.type }}</div>
-  <div><span>Description: </span>{{ need.description }}</div>
+<div class="outer-container">
+  <div class="details-container">
+    <div *ngIf="need">
+      <h2>{{ need.name | uppercase }} Details</h2>
+      <div><span>Cost: </span>{{ need.cost }}</div>
+      <div><span>Quantity Needed: </span>{{ need.quantity }}</div>
+      <div><span>Type: </span>{{ need.type }}</div>
+      <div><span>Description: </span>{{ need.description }}</div>
+    </div>
+    <button
+      *ngIf="admin"
+      type="button"
+      (click)="showEditNeedModal()"
+      class="edit-need-button"
+    >
+      Edit
+    </button>
+  </div>
+  <button (click)="goBack()" class="goback">Go Back</button>
 </div>
-<button
-  *ngIf="admin"
-  type="button"
-  (click)="showEditNeedModal()"
-  class="edit-need-button"
->
-  Edit
-</button>
-<button (click)="goBack()" class="goback">Go Back</button>
-
 <div *ngIf="admin && showEditNeed" class="modal">
   <div class="modal-content">
-    <h3>Edit {{ need?.name }}</h3>
+    <h3>Edit {{ need?.name | uppercase }}</h3>
 
-    <label for="need-cost">Need cost:</label>
+    <label for="need-cost">Cost:</label>
     <input
       id="need-cost"
       type="number"
@@ -29,7 +32,7 @@
       step="0.01"
     />
 
-    <label for="need-quantity">Need quantity:</label>
+    <label for="need-quantity">Quantity:</label>
     <input
       id="need-quantity"
       type="number"
@@ -39,10 +42,10 @@
       step="1"
     />
 
-    <label for="need-type">Need type:</label>
+    <label for="need-type">Type:</label>
     <input id="need-type" #needType [value]="need?.type" />
 
-    <label for="need-desc">Need description:</label>
+    <label for="need-desc">Description:</label>
     <input id="need-desc" #needDesc [value]="need?.description" />
 
     <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>

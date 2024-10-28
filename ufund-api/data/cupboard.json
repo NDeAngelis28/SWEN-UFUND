@@ -1,30 +1,43 @@
-[
-  {
-    "name": "bacon",
-    "cost": 1.0,
-    "quantity": 25,
-    "type": "Food",
-    "description": "Tasty"
-  },
-  {
-    "name": "Baby Oil",
-    "cost": 19.99,
-    "quantity": 1000,
-    "type": "Bedding",
-    "description": "Important"
-  },
-  {
-    "name": "book",
-    "cost": 1.0,
-    "quantity": 2,
-    "type": "Knowledge",
-    "description": "Learning textbook"
-  },
-  {
-    "name": "Cereal",
-    "cost": 5.0,
-    "quantity": 10,
-    "type": "Food",
-    "description": "Breakfast"
-  }
-]
+[ {
+  "name" : "Soup",
+  "cost" : 10.99,
+  "quantity" : 20,
+  "type" : "Food",
+  "description" : "Clam Chowder Soup"
+}, {
+  "name" : "Winter Jacket",
+  "cost" : 39.99,
+  "quantity" : 15,
+  "type" : "Clothes",
+  "description" : "Warm jackets for the snow"
+}, {
+  "name" : "Baby Oil",
+  "cost" : 19.99,
+  "quantity" : 500,
+  "type" : "Hygiene",
+  "description" : "For the skin"
+}, {
+  "name" : "Oreos",
+  "cost" : 5.99,
+  "quantity" : 30,
+  "type" : "Food",
+  "description" : "Double Stuffed"
+}, {
+  "name" : "Cereal",
+  "cost" : 5.0,
+  "quantity" : 10,
+  "type" : "Food",
+  "description" : "Captain Crunch for breakfast"
+}, {
+  "name" : "Socks",
+  "cost" : 4.99,
+  "quantity" : 25,
+  "type" : "Clothes",
+  "description" : "5 pair pack of socks"
+}, {
+  "name" : "Soap",
+  "cost" : 7.4,
+  "quantity" : 100,
+  "type" : "Hygiene",
+  "description" : "Lavender scented"
+} ]

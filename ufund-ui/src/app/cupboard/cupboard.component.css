@@ -19,7 +19,13 @@ h2 {
   font-size: 2em;
   color: #333;
   margin-bottom: 20px;
-  width: 100%; /* Span full width */
+  width: 100%;
+}
+
+h3 {
+  font-size: 1.75em;
+  color: #0056b3;
+  font-weight: bold;
 }
 
 .create-need-container input,

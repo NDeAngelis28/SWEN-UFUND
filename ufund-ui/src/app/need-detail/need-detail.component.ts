@@ -67,20 +67,67 @@ export class NeedDetailComponent implements OnInit {
     description: String
   ): void {
     name = name.trim();
+    var errors: boolean = false;
 
-    if (
-      isNaN(cost) ||
-      cost <= 0 ||
-      quantity <= 0 ||
-      !type.trim() ||
-      !description.trim()
-    ) {
-      this.errorMessage = 'Please fill out all fields correctly.';
+    if (!name) {
+      return;
+    }
+
+    const needCost = document.getElementById('need-cost');
+    if (isNaN(cost) || cost <= 0) {
+      if (needCost) {
+        needCost.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needCost) {
+        needCost.style.border = '';
+      }
+    }
+
+    const needQuan = document.getElementById('need-quantity');
+    if (quantity <= 0 || isNaN(quantity)) {
+      if (needQuan) {
+        needQuan.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needQuan) {
+        needQuan.style.border = '';
+      }
+    }
+
+    const needType = document.getElementById('need-type');
+    if (!type.trim()) {
+      if (needType) {
+        needType.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needType) {
+        needType.style.border = '';
+      }
+    }
+
+    const needDesc = document.getElementById('need-desc');
+    if (!description) {
+      if (needDesc) {
+        needDesc.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needDesc) {
+        needDesc.style.border = '';
+      }
+    }
+
+    if (errors) {
+      this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
       return;
     }
 
     this.errorMessage = '';
-
+    cost = Number(cost.toFixed(2));
     this.needService
       .updateNeed({ name, cost, quantity, type, description } as Need)
       .subscribe((updatedNeed) => {

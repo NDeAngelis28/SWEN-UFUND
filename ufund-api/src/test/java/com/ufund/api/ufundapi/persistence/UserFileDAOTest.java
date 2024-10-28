@@ -72,6 +72,10 @@ public class UserFileDAOTest {
         boolean result = userFileDAO.logIn("NotARealUsername");
         assertFalse(result);
         assertNull(userFileDAO.user);
+        User[] userArray = new User[0];
+        when(mockObjectMapper.readValue(new File("data/users.json"), User[].class)).thenReturn(userArray);
+        boolean result2 = userFileDAO.logIn(user1.getUsername());
+        assertTrue(result2);
     }
 
     @Test

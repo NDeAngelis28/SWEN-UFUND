@@ -62,20 +62,78 @@ export class CupboardComponent implements OnInit {
     description: String
   ): void {
     name = name.trim();
+    var errors: boolean = false;
+    var nameTaken: boolean = true;
 
-    if (this.cupboard.find((need) => need.name == name)) {
-      this.errorMessage = 'This need name already exists...';
-      return;
-    }
     // Ensure all fields are filled
-    if (
-      !name ||
-      isNaN(cost) ||
-      cost <= 0 ||
-      quantity <= 0 ||
-      !type.trim() ||
-      !description.trim()
-    ) {
+
+    const needName = document.getElementById('need-name');
+    nameTaken = (this.cupboard.find((need) => need.name == name) != null);
+    if (!name || nameTaken) {
+      if (nameTaken) {
+        this.errorMessage = 'This need name already exists...';
+      }
+      if (needName) {
+        needName.style.border = '1px solid red';
+      }
+      errors = true;
+    }  else {
+      if (needName) {
+        needName.style.border = '';
+      }
+    }
+
+    const needCost = document.getElementById('need-cost');
+    if (isNaN(cost) || cost <= 0) {
+      if (needCost) {
+        needCost.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needCost) {
+        needCost.style.border = '';
+      }
+    }
+
+    const needQuan = document.getElementById('need-quantity');
+    if (quantity <= 0 || isNaN(quantity)) {
+      if (needQuan) {
+        needQuan.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needQuan) {
+        needQuan.style.border = '';
+      }
+    }
+
+    const needType = document.getElementById('need-type');
+    if (!type.trim()) {
+      if (needType) {
+        needType.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needType) {
+        needType.style.border = '';
+      }
+    }
+
+    const needDesc = document.getElementById('need-desc');
+    if (!description) {
+      if (needDesc) {
+        needDesc.style.border = '1px solid red';
+      }
+      errors = true;
+    } else {
+      if (needDesc) {
+        needDesc.style.border = '';
+      }
+    }
+    
+    if (nameTaken) {
+      return;
+    } else if (errors) {
       this.errorMessage = 'Please fill out all fields correctly.'; // Set error message
       return;
     }
