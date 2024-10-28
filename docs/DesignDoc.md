@@ -149,8 +149,8 @@ This tier contains the actual methods to handle the requests. When the HTTP requ
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
->
-> ![Replace with your Model Tier class diagram 1, etc.](model-placeholder.png)
+
+![UML Class Diagram](uml-diagram.png)
 
 ## OO Design Principles
 
@@ -167,9 +167,11 @@ _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in y
 
 Some key design principles in our design so far are Dependecy Injection and Low Coupling.
 
-Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, testability, and reduces the need to change a class if a class injected into changes.
+Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, testability, and reduces the need to change a class if a class injected into changes. The dependency's can be seen in the UML diagram below.
 
-Low Coupling is used in our design in multiple ways. One major place that the Low Coupling principle is used is in the connection between the UserService class and the UserFileDAO class and similarly, the CupboardService and CupboardFileDAO classes. The UserService class has all of the UserFileDAO's implementation and functions abstracted away by the interface UserDAO, which is what UserService actually interacts with. Because of this, UserService has no reliance on the internal details of UserFileDAO, and cannot even access them, as it only calls methods from the UserDAO interface. The Low Coupling principle is used at other levels in our project, but this is the most clear and direct implementation of it. The use of this principle increases the testability and reusability of the code, and most importantly, means that if the implementation of the UserFileDAO class is altered or otherwise changes, it makes no impact on the UserService class.
+Low Coupling is used in our design in multiple ways. One major place that the Low Coupling principle is used is in the connection between the UserService class and the UserFileDAO class and similarly, the CupboardService and CupboardFileDAO classes. The UserService class has all of the UserFileDAO's implementation and functions abstracted away by the interface UserDAO, which is what UserService actually interacts with. Because of this, UserService has no reliance on the internal details of UserFileDAO, and cannot even access them, as it only calls methods from the UserDAO interface. The Low Coupling principle is used at other levels in our project, but this is the most clear and direct implementation of it. The use of this principle increases the testability and reusability of the code, and most importantly, means that if the implementation of the UserFileDAO class is altered or otherwise changes, it makes no impact on the UserService class. The low coupling & loose coupling can be seen through the UML diagram below, where the Service classes interact with the FileDAO classes through the DAO interfaces.
+
+![UML Class Diagram](uml-diagram.png)
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
