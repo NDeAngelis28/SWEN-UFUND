@@ -31,7 +31,9 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-[Sprint 4] The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
+> _**[Sprint 4]**_
+
+The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
 
 ### Glossary and Acronyms
 
@@ -51,7 +53,8 @@ Users can sign-up/log-in and log out to save their data and unlock functionality
 
 ### Definition of MVP
 
-\_[update for Sprint 4]
+> _**[update for Sprint 4]**_
+
 The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
@@ -68,7 +71,9 @@ This section describes the application domain.
 
 ![Domain Model](domain-model.png)
 
-[Sprint 4] The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
+> _**[Sprint 4]**_
+
+The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
 
 ## Architecture and Design
 
@@ -208,5 +213,7 @@ Our original goal was 90-95% coverage for the code, and we smashed that goal by 
 ## Ongoing Rationale
 
 > _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**major**_ team decisions or design milestones/changes and corresponding justification._
-> (2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
-> (2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
+
+(2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
+
+(2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
