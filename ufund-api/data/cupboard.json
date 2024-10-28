@@ -1,43 +1,43 @@
 [ {
-  "name" : "bacon",
-  "cost" : 1.0,
-  "quantity" : 24,
+  "name" : "Soup",
+  "cost" : 10.99,
+  "quantity" : 20,
   "type" : "Food",
-  "description" : "Tasty"
+  "description" : "Clam Chowder Soup"
 }, {
-  "name" : "Onions",
-  "cost" : 1.0,
-  "quantity" : 100,
-  "type" : "Food",
-  "description" : "MMMMM"
+  "name" : "Winter Jacket",
+  "cost" : 39.99,
+  "quantity" : 15,
+  "type" : "Clothes",
+  "description" : "Warm jackets for the snow"
 }, {
   "name" : "Baby Oil",
   "cost" : 19.99,
-  "quantity" : 985,
-  "type" : "Bedding",
-  "description" : "Important"
+  "quantity" : 500,
+  "type" : "Hygiene",
+  "description" : "For the skin"
 }, {
   "name" : "Oreos",
-  "cost" : 1.0,
-  "quantity" : 100,
+  "cost" : 5.99,
+  "quantity" : 30,
   "type" : "Food",
-  "description" : "MMMMM"
+  "description" : "Double Stuffed"
 }, {
   "name" : "Cereal",
   "cost" : 5.0,
   "quantity" : 10,
   "type" : "Food",
-  "description" : "Breakfast"
+  "description" : "Captain Crunch for breakfast"
 }, {
-  "name" : "Bostions",
-  "cost" : 1.0,
-  "quantity" : 100,
-  "type" : "Food",
-  "description" : "MMMMM"
+  "name" : "Socks",
+  "cost" : 4.99,
+  "quantity" : 25,
+  "type" : "Clothes",
+  "description" : "5 pair pack of socks"
 }, {
-  "name" : "Doritos",
-  "cost" : 1.0,
+  "name" : "Soap",
+  "cost" : 7.4,
   "quantity" : 100,
-  "type" : "Food",
-  "description" : "MMMMM"
+  "type" : "Hygiene",
+  "description" : "Lavender scented"
 } ]

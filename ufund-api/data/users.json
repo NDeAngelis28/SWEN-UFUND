@@ -1,23 +1,15 @@
 [ {
   "username" : "Alex",
-  "basket" : {
-    "Soup" : 5,
-    "book" : 2
-  }
+  "basket" : { }
 }, {
   "username" : "colin",
-  "basket" : {
-    "Soup" : 1
-  }
+  "basket" : { }
 }, {
   "username" : "admin",
   "basket" : { }
 }, {
   "username" : "Billy Joel",
-  "basket" : {
-    "bacon" : 20,
-    "book" : 2
-  }
+  "basket" : { }
 }, {
   "username" : "travis",
   "basket" : { }
