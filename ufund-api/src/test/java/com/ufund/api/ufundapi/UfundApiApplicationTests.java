@@ -10,4 +10,8 @@ class UfundApiApplicationTests {
 	void contextLoads() {
 	}
 
+	@Test
+	void main() {
+		UfundApiApplication.main(new String[] {});
+	}
 }

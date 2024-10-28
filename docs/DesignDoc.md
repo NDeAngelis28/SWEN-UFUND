@@ -21,26 +21,28 @@ geometry: margin=1in
 ## Executive Summary
 
 This project created a u-fund style website for a non-profit organization. In our
-case, a homeless shelter. Users can log into the website as helpers or admin. 
-Helpers can pick 'needs' from the cupboard and quantities of the needs that they 
-would like to add to their 'funding basket', to purchase later, effectively 
+case, a homeless shelter. Users can log into the website as helpers or admin.
+Helpers can pick 'needs' from the cupboard and quantities of the needs that they
+would like to add to their 'funding basket', to purchase later, effectively
 donating to the non-profit. Admins can update the cupboard
 full of needs for helpers to buy. They can add new needs, remove needs, or
-edit current needs. 
+edit current needs.
 Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-[Sprint 4] The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
+> _**[Sprint 4]**_
+
+The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
 
 ### Glossary and Acronyms
 
 > _**[Sprint 4]** Provide a table of terms and acronyms._
 
-| Term | Definition  |
-| ---- | ----------- |
-| SPA  | Single Page |
-| UI   | User Interface |
+| Term | Definition           |
+| ---- | -------------------- |
+| SPA  | Single Page          |
+| UI   | User Interface       |
 | ATP  | Acceptance Test Plan |
 
 ## Requirements
@@ -51,7 +53,8 @@ Users can sign-up/log-in and log out to save their data and unlock functionality
 
 ### Definition of MVP
 
-_[update for Sprint 4]
+> _**[update for Sprint 4]**_
+
 The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
@@ -68,7 +71,9 @@ This section describes the application domain.
 
 ![Domain Model](domain-model.png)
 
-[Sprint 4] The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
+> _**[Sprint 4]**_
+
+The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
 
 ## Architecture and Design
 
@@ -93,10 +98,7 @@ Both the ViewModel and Model are built using Java and Spring Framework. Details 
 
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
-The user opens the website and is met with a welcome message, the name of the site/non-profit, and a login button. The user can log in with an existing username or sign up with a new one. The user can also log in as 'admin if 
-they are a manager of the site. After logging in, the user can browse the needs cupboard, which displays the items needed by the non-profit currently. The user (if HELPER) can click on these items to see details about them, as well as to add a certain
-amount of them to their funding basket, indicated by the + sign next to the need cards. After adding items, the user can browse their funding basket, which will display all of the items and the amounts of them that they added to their funding basket. The user
-can check out their basket - effectively donating the items to the non-profit. After they are done, the user can log out. If the user is an admin, they cannot add items to their funding basket but the cards they should see look the same. Everything on the website is very clean and intuitive, and should flow easily for a first time user. 
+The user opens the website and is met with a welcome message, the name of the site/non-profit, and a login button. The user can log in with an existing username or sign up with a new one. The user can also log in as 'admin' if they are a Manager of the site. After logging in, the user can browse the needs cupboard, which displays the items needed by the non-profit currently. The user can click on these items to see details about them. If the user is a Manager, they can edit the need in the need details page, changing the requested quantity, cost, description, etc. Helpers can add a certain amount of a need to their funding basket from the cupboard page, indicated by the + sign next to the need cards. After adding items, the user can browse their funding basket, which will display all of the items and the amounts of them that they added to their funding basket. The user can check out their basket - effectively donating the items to the non-profit. After they are done, the user can log out. If the user is an admin, they cannot add items to their funding basket but the cards they should see look the same. Everything on the website is very clean and intuitive, and should flow easily for a first time user.
 
 ### View Tier
 
@@ -122,6 +124,8 @@ can check out their basket - effectively donating the items to the non-profit. A
 
 - CupboardController - The RestAPI Controller class for the Needs Cupboard
 - CupboardService - The Service class for the Needs Cupboard
+- UserController - The RestAPI Controller class for the User Funding Basket and other User actions
+- UserService - The Service class for the User Funding Basket and other User functions
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -141,7 +145,7 @@ can check out their basket - effectively donating the items to the non-profit. A
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier. 
+This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -154,10 +158,18 @@ This tier contains the actual methods to handle the requests. When the HTTP requ
 - Single Responsibility - We use the Single Responsibility principle by having the controller methods each handle a single HTTP requests, and this theme is repeated in all our classes.
 - Dependency Injection - We use the Dependency Injection principle by having the cupboardDAO and cupboardService classes injected into the classes where they are involved.
 - Information Expert - We use the Information Expert principle by having only the DAO classes have access to the data file where information is stored.
-- Low Coupling - We use the Low Coupling principle by seperating the file access methods into many methods that all do a single thing.
-- Law Demeter - We use the Law of Demeter principle by including avoiding multi layered .get()'s, and by having a service layer between the controller and the fileDAO layer.
+- Low Coupling - We use the Low Coupling principle by using injection of classes such as the UserService class into the UserController class, where the implementation of the service class can be altered, but the controller can remain the same, as it only calls method names to be done, not actually interacting with any of the UserService inner workings.
+- Law Demeter - We use the Law of Demeter principle by including avoiding multi-layered .get()'s, and by having a service layer between the controller and the fileDAO layer.
 
-  > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
+### Key OO Design Principles
+
+_**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
+
+Some key design principles in our design so far are Dependecy Injection and Low Coupling.
+
+Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, testability, and reduces the need to change a class if a class injected into changes.
+
+Low Coupling is used in our design in multiple ways. One major place that the Low Coupling principle is used is in the connection between the UserService class and the UserFileDAO class and similarly, the CupboardService and CupboardFileDAO classes. The UserService class has all of the UserFileDAO's implementation and functions abstracted away by the interface UserDAO, which is what UserService actually interacts with. Because of this, UserService has no reliance on the internal details of UserFileDAO, and cannot even access them, as it only calls methods from the UserDAO interface. The Low Coupling principle is used at other levels in our project, but this is the most clear and direct implementation of it. The use of this principle increases the testability and reusability of the code, and most importantly, means that if the implementation of the UserFileDAO class is altered or otherwise changes, it makes no impact on the UserService class.
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
@@ -183,7 +195,8 @@ This tier contains the actual methods to handle the requests. When the HTTP requ
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
-All user stories developed so far have passed all of the acceptance criteria. The only stories to not have been developed are the 10% enhancement stories, currently in the product backlog. There are no concerns at this time.
+All user stories developed so far have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria.
+The only stories to not have been developed are the 10% enhancement stories, currently in the product backlog. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
@@ -195,9 +208,15 @@ All user stories developed so far have passed all of the acceptance criteria. Th
 > _**[Sprint 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 
-All files have at least 96% testing coverage. The lines that are not tested are actually unable to be tested, as there is no way to test for them failiing. 
+Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage.
+
+![Code Coverage at End of Sprint 2](code-coverage.png)
+This image shows the code coverage of our API at the current moment. We 0 missed instructions and 0 missed branches in our API classes.
 
 ## Ongoing Rationale
 
 > _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**major**_ team decisions or design milestones/changes and corresponding justification._
-> (2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
+
+(2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
+
+(2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
