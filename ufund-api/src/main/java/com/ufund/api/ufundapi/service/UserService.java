@@ -122,13 +122,12 @@ public class UserService {
             int wantedQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
             if (need != null) {
-                Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
+                Need copy = new Need(needName, need.getCost(), wantedQuantity, need.getType(),
                         need.getDescription());
-                if (wantedQuantity > need.getQuantity()) {
-                    userDAO.updateBasketNeedAmount(need);
-                    copy.setQuantity(need.getQuantity());
-                }
                 basketNeedList.add(copy);
+            } else {
+                Need tempNeed = new Need(needName, 0, wantedQuantity, "Removed", "We no longer need " + needName);
+                basketNeedList.add(tempNeed);
             }
         }
 
