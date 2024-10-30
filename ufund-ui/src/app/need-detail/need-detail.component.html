@@ -7,6 +7,15 @@
       <div><span>Type: </span>{{ need.type }}</div>
       <div><span>Description: </span>{{ need.description }}</div>
     </div>
+
+    <div *ngIf="!need">
+      <h2>Need Not Found</h2>
+      <div><span>Cost: </span> 0</div>
+      <div><span>Quantity Needed: </span> 0</div>
+      <div><span>Type: </span> Completed</div>
+      <div><span>Description: </span> We no longer need this item</div>
+    </div>
+
     <button
       *ngIf="admin"
       type="button"
