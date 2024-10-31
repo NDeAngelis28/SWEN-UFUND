@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { BasketService } from '../basket.service';
+import { Need } from '../need';
 
 @Component({
   selector: 'app-checkout',
@@ -8,7 +9,10 @@ import { BasketService } from '../basket.service';
 })
 export class CheckoutComponent implements OnInit {
   basketEmpty: boolean = true;
-
+  errorMessage: string = '';
+  showCheckout: boolean = false;
+  issues: boolean = false;
+  basket: Need[] = [];
   constructor(private basketService: BasketService) { }
 
   checkout() {
@@ -21,12 +25,21 @@ export class CheckoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.basketService.basketCount$.subscribe(count => {
-      if (count > 0) {
+    this.basketService.getBasket().subscribe((basket) => {
+      this.basket = basket;
+      if (this.basket.length > 0) {
         this.basketEmpty = false;
       } else {
         this.basketEmpty = true;
       }
     });
+  }
+
+  hideCheckoutModal(): void {
+    this.showCheckout = false;
+  }
+
+  showCheckoutModal(): void {
+    this.showCheckout = true;
   }
 }
