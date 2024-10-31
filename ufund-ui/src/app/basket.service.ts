@@ -13,8 +13,6 @@ import { User } from './user';
 export class BasketService {
   private notifySource = new Subject<void>();
   notify$ = this.notifySource.asObservable();
-  private basketCountSource = new BehaviorSubject<number>(0);
-  basketCount$ = this.basketCountSource.asObservable();
 
   private basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
@@ -24,15 +22,6 @@ export class BasketService {
 
   notifyBasket() {
     this.notifySource.next();
-  }
-
-  updateBasketCount(newCount: number): void {
-    this.basketCountSource.next(newCount);
-  }
-
-  // Get the current basket count
-  getCurrentBasketCount(): number {
-    return this.basketCountSource.getValue();
   }
 
   addNeedBasket(need: Need): Observable<Need> {
