@@ -1,5 +1,27 @@
 <div class="button-container" *ngIf="!basketEmpty">
-  <button type="button" class="checkout-button" (click)="checkout()">
+  <button type="button" class="checkout-button" (click)="showCheckoutModal()">
     Checkout Funding Basket
   </button>
+</div>
+
+<div *ngIf="showCheckout" class="modal">
+  <div class="modal-content">
+    <div *ngFor="let need of basket" class="item-detail">
+      <div class="item-box">
+        <h3 class="need-name">{{ need.quantity }} {{ need.name }}</h3>
+        <h3 class="need-price">
+          ${{ need.quantity * need.cost | number : "1.2-2" }}
+        </h3>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" (click)="checkout()" *ngIf="!issues">
+        Checkout
+      </button>
+      <!-- <button type="button" (click)="fix()" *ngIf="issues">Fix</button> -->
+      <button type="button" (click)="hideCheckoutModal()">Cancel</button>
+      <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+    </div>
+  </div>
 </div>
