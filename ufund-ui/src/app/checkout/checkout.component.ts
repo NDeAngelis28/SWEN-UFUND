@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { Need } from '../need';
 
@@ -13,7 +13,9 @@ export class CheckoutComponent implements OnInit {
   showCheckout: boolean = false;
   issues: boolean = false;
   basket: Need[] = [];
-  constructor(private basketService: BasketService) { }
+  total: number = 0;
+
+  constructor(private basketService: BasketService, private renderer: Renderer2) { }
 
   checkout() {
     this.basketService.checkout().subscribe((response) => {
@@ -32,6 +34,7 @@ export class CheckoutComponent implements OnInit {
       } else {
         this.basketEmpty = true;
       }
+      this.updateTotal();
     });
   }
 
@@ -39,7 +42,24 @@ export class CheckoutComponent implements OnInit {
     this.showCheckout = false;
   }
 
+  updateTotal() {
+    this.total = this.basket.reduce((acc, need) => acc + need.cost*need.quantity, 0);
+  }
+
+  fix() {
+    this.checkout();
+    this.updateTotal();
+  }
+
   showCheckoutModal(): void {
     this.showCheckout = true;
+
+    // this.basket.forEach(need => {
+    //   if (need.type === 'Completed') {
+    //     console.log('true! ' + need.name);
+    //     const element = this.renderer.selectRootElement(`#${need.name}`, true);
+    //     this.renderer.setStyle(element, 'backgroundColor', 'red');
+    //   }
+    // });
   }
 }
