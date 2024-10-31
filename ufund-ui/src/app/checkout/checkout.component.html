@@ -6,16 +6,26 @@
 
 <div *ngIf="showCheckout" class="modal">
   <div class="modal-content">
-    <div *ngFor="let need of basket" class="item-detail">
-      <div class="item-box">
-        <h3 class="need-name">{{ need.quantity }} {{ need.name }}</h3>
-        <h3 class="need-price">
-          ${{ need.quantity * need.cost | number : "1.2-2" }}
-        </h3>
+    <h2>Checkout</h2>
+    <div class="checkout-container">
+      <div
+        *ngFor="let need of basket"
+        class="item-detail"
+        [ngStyle]="{
+          'background-color': need.type == 'Removed' ? 'red' : 'lightblue'
+        }"
+      >
+        <div class="item-box">
+          <h3 class="need-name">{{ need.quantity }} {{ need.name }}</h3>
+          <h3 class="need-price">
+            ${{ need.quantity * need.cost | number : "1.2-2" }}
+          </h3>
+        </div>
       </div>
     </div>
 
     <div class="modal-actions">
+      <h3>Total: ${{ total | number : "1.2-2" }}</h3>
       <button type="button" (click)="checkout()" *ngIf="!issues">
         Checkout
       </button>
