@@ -26,15 +26,12 @@ export class FundingBasketComponent implements OnInit {
     this.basketService.getBasket().subscribe((basket) => {
       this.basket = basket;
       const basketCount = this.basket.length;
-      // Notify Checkout component to update
-      this.basketService.updateBasketCount(basketCount);
     });
   }
 
   removeFromBasket(need: Need): void {
     this.basket = this.basket.filter((h) => h !== need);
     this.basketService.removeFromBasket(need.name).subscribe();
-    const basketCount = this.basket.length;
-    this.basketService.updateBasketCount(basketCount);
+    // this.basketService.updateBasket(basket);
   }
 }
