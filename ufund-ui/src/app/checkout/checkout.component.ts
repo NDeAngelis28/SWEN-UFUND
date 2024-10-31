@@ -53,13 +53,5 @@ export class CheckoutComponent implements OnInit {
 
   showCheckoutModal(): void {
     this.showCheckout = true;
-
-    // this.basket.forEach(need => {
-    //   if (need.type === 'Completed') {
-    //     console.log('true! ' + need.name);
-    //     const element = this.renderer.selectRootElement(`#${need.name}`, true);
-    //     this.renderer.setStyle(element, 'backgroundColor', 'red');
-    //   }
-    // });
   }
 }
