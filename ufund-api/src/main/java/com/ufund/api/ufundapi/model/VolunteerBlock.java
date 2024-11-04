@@ -6,7 +6,7 @@ import java.util.Arrays;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * Represents a Need entity
+ * Represents a VolunteerBlock entity
  * 
  * @author Nick DeAngelis ndd7026
  */
