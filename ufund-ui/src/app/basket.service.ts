@@ -32,10 +32,11 @@ export class BasketService {
       .pipe(catchError(this.handleError<Need>('addNeedBasket')));
   }
 
-  editBasketNeed(need: Need): Observable<Need> {
-    const url = `${this.basketUrl}/need`;
-    return this.http.put<Need>(url, need, this.httpOptions)
-    .pipe(catchError(this.handleError<Need>('editBasketNeed')));
+  editBasketNeed(need: Need): Observable<User> {
+    const url = `${this.basketUrl}/edit`;
+
+    return this.http.put<User>(url, need, this.httpOptions)
+    .pipe(catchError(this.handleError<User>('editBasketNeed')));
   }
 
   logIn(username: String): Observable<User> {
