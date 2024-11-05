@@ -194,4 +194,17 @@ public class UserService {
         userDAO.clearBasket();
         return HttpStatus.OK;
     }
+
+    /**
+     * Edits the quantity of a need in the users funding basket
+     * 
+     * @param need the Need to edit
+     * 
+     * @return true if updated successfully, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean editBasketNeed(Need need) throws IOException {
+        return userDAO.editBasketNeed(need);
+    }
 }
