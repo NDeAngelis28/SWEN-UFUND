@@ -30,6 +30,7 @@ export class CheckoutComponent implements OnInit {
           this.basketService.notifyBasket();
       }
   );
+  this.showCheckout = false;
   }
 
   ngOnInit(): void {
