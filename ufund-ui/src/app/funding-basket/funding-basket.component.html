@@ -9,6 +9,14 @@
       </a>
       <button
         type="button"
+        class="editBasketNeed"
+        title="Edit Need in Basket"
+        (click)="showEditModal(need)"
+      >
+        Edit
+      </button>
+      <button
+        type="button"
         class="removeFromBasket"
         title="remove from basket"
         (click)="removeFromBasket(need)"
@@ -20,5 +28,36 @@
   <ng-template #emptyBasket>
     <p>Your funding basket is currently empty.</p>
   </ng-template>
+
+  <!-- Modal for adding to funding basket -->
+  <div *ngIf="selectedNeed" class="modal">
+    <div class="modal-content">
+      <h3>Edit Amount in Funding Basket</h3>
+      <p>How many units of {{ selectedNeed.name }} would you like to have?</p>
+      <div class="quantity-container">
+        <button type="button" class="step-button" (click)="increaseValue()">
+          +
+        </button>
+        <input
+          type="number"
+          [(ngModel)]="quantityToSet"
+          min="1"
+          step="1"
+          max="{{ selectedNeed.quantity }}"
+        />
+        <button type="button" class="step-button" (click)="decreaseValue()">
+          -
+        </button>
+      </div>
+      <p *ngIf="editErrorMessage" class="error-message">
+        {{ editErrorMessage }}
+      </p>
+      <button (click)="editBasketNeed(selectedNeed, quantityToSet)">
+        Confirm
+      </button>
+      <button (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+
   <app-checkout></app-checkout>
 </div>
