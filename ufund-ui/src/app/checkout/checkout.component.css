@@ -35,7 +35,7 @@ h3 {
   border-radius: 10px;
   width: 400px;
   text-align: center;
-  max-height: 550px;
+  max-height: 690px;
 }
 
 .modal input {
@@ -52,10 +52,6 @@ h3 {
   padding: 15px 25px;
 }
 
-.second {
-  background-color: orange;
-}
-
 .item-box {
   display: flex;
   justify-content: space-between;
@@ -64,7 +60,6 @@ h3 {
 }
 
 .item-detail {
-  background-color: skyblue;
   padding: 5px 15px 5px 15px;
   border-radius: 1.25em;
   margin-bottom: 8px;
@@ -73,7 +68,12 @@ h3 {
 .checkout-container {
   overflow-y: auto;
   overflow-x: hidden;
-  height: 300px;
+  height: 350px;
   border: 1.5px solid grey;
   padding: 5px;
+}
+
+.error-message {
+  margin-bottom: 20px;
+  color: red;
 }

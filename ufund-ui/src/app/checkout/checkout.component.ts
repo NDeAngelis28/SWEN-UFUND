@@ -1,6 +1,11 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { Need } from '../need';
+import { NeedService } from '../need.service';
+
+interface NeedWithFlag extends Need {
+  isError?: boolean;
+}
 
 @Component({
   selector: 'app-checkout',
@@ -9,13 +14,14 @@ import { Need } from '../need';
 })
 export class CheckoutComponent implements OnInit {
   basketEmpty: boolean = true;
+  tempNeed: Need | undefined;
   errorMessage: string = '';
   showCheckout: boolean = false;
   issues: boolean = false;
-  basket: Need[] = [];
+  basket: NeedWithFlag[] = [];
   total: number = 0;
 
-  constructor(private basketService: BasketService, private renderer: Renderer2) { }
+  constructor(private basketService: BasketService, private needService: NeedService) { }
 
   checkout() {
     this.basketService.checkout().subscribe((response) => {
@@ -46,12 +52,32 @@ export class CheckoutComponent implements OnInit {
     this.total = this.basket.reduce((acc, need) => acc + need.cost*need.quantity, 0);
   }
 
-  fix() {
-    this.checkout();
-    this.updateTotal();
-  }
 
   showCheckoutModal(): void {
     this.showCheckout = true;
+    this.errorMessage = '';
+    this.issues = false;
+
+    this.basket.forEach(need => {
+      this.tempNeed = undefined;
+
+      this.needService.getNeed(need.name).subscribe((cupboardNeed) => {
+        this.tempNeed = cupboardNeed;
+
+        if (need.type === 'Removed') {
+          this.errorMessage += `Error: ${need.name}" is no longer needed!\n`;
+          need.isError = true;
+          this.issues = true;
+        } else if (this.tempNeed) {
+          if (need.quantity > this.tempNeed.quantity) {
+            this.errorMessage += `Error: ${need.name}" only needs ${this.tempNeed.quantity}!\n`;
+            need.isError = true;
+            this.issues = true;
+          }
+        } else {
+          need.isError = false;
+        }
+      });
+    });
   }
 }
