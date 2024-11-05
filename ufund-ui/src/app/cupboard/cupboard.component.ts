@@ -19,7 +19,8 @@ export class CupboardComponent implements OnInit {
   admin: boolean = false; // Track if the user is an admin
   loggedIn: boolean = false;
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
-  errorMessage: string = ''; // Track error message
+  errorMessage: string = ''; // Track add error message for Admins
+  addErrorMessage: string = ''; // Error message for Helpers
   search_placeholder: string = 'Select a Way to Search';
 
   constructor(
@@ -168,11 +169,17 @@ export class CupboardComponent implements OnInit {
 
   // Show the quantity prompt for adding to the basket
   promptQuantity(need: Need): void {
+    this.addErrorMessage = '';
     this.selectedNeed = need;
     this.quantityToAdd = 1; // Reset quantity to 1
   }
 
   addBasket(need: Need, quantity: number): void {
+    if (quantity > need.quantity) {
+      this.addErrorMessage = "INVALID QUANTITY";
+      this.quantityToAdd = 1;
+      return;
+    }
     this.selectedNeed = null; // Hide modal
     var ogQuant = need.quantity;
     need.quantity = quantity; // Set the quantity to the user-specified value

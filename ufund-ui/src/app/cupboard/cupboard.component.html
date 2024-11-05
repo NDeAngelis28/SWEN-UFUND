@@ -99,7 +99,7 @@
         -
       </button>
     </div>
-
+    <p *ngIf="addErrorMessage" class="error-message">{{ addErrorMessage }}</p>
     <button (click)="addBasket(selectedNeed, quantityToAdd)">Confirm</button>
     <button (click)="cancel()">Cancel</button>
   </div>
