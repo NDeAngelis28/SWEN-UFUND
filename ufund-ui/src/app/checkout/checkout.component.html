@@ -17,7 +17,7 @@
       >
         <div class="item-box">
           <h3 class="need-name">{{ need.quantity }} {{ need.name }}</h3>
-          <h3 class="need-price" *ngIf="!need.isError">
+          <h3 class="need-price">
             ${{ need.quantity * need.cost | number : "1.2-2" }}
           </h3>
         </div>
