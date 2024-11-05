@@ -271,9 +271,9 @@ public class UserController {
      * <br>
      * ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
      */
-    @PutMapping("need")
+    @PutMapping("edit")
     public ResponseEntity<User> editBasketNeed(@RequestBody Need need) {
-        LOG.info("PUT /basket/need/" + need);
+        LOG.info("PUT /basket/edit " + need);
         try {
             if (userService.editBasketNeed(need)) {
                 return new ResponseEntity<>(HttpStatus.OK);

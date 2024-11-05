@@ -205,6 +205,11 @@ public class UserService {
      * @throws IOException if an issue with underlying storage
      */
     public boolean editBasketNeed(Need need) throws IOException {
-        return userDAO.editBasketNeed(need);
+        Need cupboardNeed = cupboardService.getNeed(need.getName());
+        if (need.getQuantity() > cupboardNeed.getQuantity()) {
+            return false;
+        } else {
+            return userDAO.editBasketNeed(need);
+        }
     }
 }
