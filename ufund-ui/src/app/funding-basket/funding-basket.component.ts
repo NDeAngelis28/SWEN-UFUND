@@ -54,9 +54,12 @@ export class FundingBasketComponent implements OnInit {
   }
 
   showEditModal(need: Need): void {
+    this.quantityToSet = need.quantity;
     this.needService.getNeed(need.name).subscribe((cupboardNeed) => {
-      if ((this.selectedNeed = cupboardNeed) == null) {
+      if (cupboardNeed == null) {
         this.selectedNeed = need;
+      } else {
+        this.selectedNeed = cupboardNeed;
       }
     });
   }
@@ -66,7 +69,7 @@ export class FundingBasketComponent implements OnInit {
   }
 
   removeFromBasket(need: Need): void {
-    this.basket = this.basket.filter((h) => h !== need);
+    this.basket = this.basket.filter((h) => h.name !== need.name);
     this.basketService.removeFromBasket(need.name).subscribe();
   }
 
@@ -74,7 +77,9 @@ export class FundingBasketComponent implements OnInit {
     if (this.selectedNeed == null) {
       return;
     }
-    if (this.quantityToSet < this.selectedNeed.quantity) {
+    if (this.quantityToSet < 0) {
+      this.quantityToSet = 0;
+    } else if (this.quantityToSet < this.selectedNeed.quantity) {
       this.quantityToSet++;
     } else {
       this.quantityToSet = this.selectedNeed.quantity;
