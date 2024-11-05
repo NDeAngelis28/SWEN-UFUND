@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 /**
@@ -41,7 +40,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    public VolunteerBlockFileDAO(@Value("${volnteer.file}") String filename, ObjectMapper objMapper) throws IOException {
+    public VolunteerBlockFileDAO(@Value("${volunteer.file}") String filename, ObjectMapper objMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objMapper;
         load(); // loads blocks from file

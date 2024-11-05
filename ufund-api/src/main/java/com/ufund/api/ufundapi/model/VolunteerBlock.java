@@ -12,10 +12,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class VolunteerBlock {
     // Package private for tests
-    static final String STRING_FORMAT = "Need [name=%s, cost=%f, quantity=%d, type=%s, description=%s]";
+    static final String STRING_FORMAT = "VolunteerBlock [date=%d, startTime=%d, maxVols=%d, signedUp=%s]";
 
     @JsonProperty("date")
-    private Date date;
+    private int date;
     @JsonProperty("startTime")
     private int startTime;
     @JsonProperty("maxVols")
@@ -26,10 +26,10 @@ public class VolunteerBlock {
     /**
      * Create a volunteer block with the given parameters
      * 
-     * @param date        The name of the need
-     * @param time        The cost of the need
-     * @param maxVols     The quantity of the need
-     * @param signedUp    The type of the need
+     * @param date        The date of the block
+     * @param time        The time of the block
+     * @param maxVols     The max volunteers allowed for the block
+     * @param signedUp    The users signed up for the block
      * 
      *                    {@literal @}JsonProperty is used in serialization and
      *                    deserialization of the JSON object to the Java object in
@@ -37,7 +37,7 @@ public class VolunteerBlock {
      *                    object, the Java field gets the default Java value, i.e. 0
      *                    for int
      */
-    public VolunteerBlock(@JsonProperty("date") Date date, @JsonProperty("startTime") int startTime,
+    public VolunteerBlock(@JsonProperty("date") int date, @JsonProperty("startTime") int startTime,
             @JsonProperty("maxVols") int maxVols, @JsonProperty("signedUp") User[] signedUp){
         this.date = date;
         this.startTime = startTime;
@@ -50,7 +50,7 @@ public class VolunteerBlock {
      * 
      * @param date The date of the volunteer time
      */
-    public void setDate(Date date) {
+    public void setDate(int date) {
         this.date = date;
     }
 
@@ -59,7 +59,7 @@ public class VolunteerBlock {
      * 
      * @return The date of the block
      */
-    public Date getDate() {
+    public int getDate() {
         return date;
     }
 
@@ -77,7 +77,7 @@ public class VolunteerBlock {
      * 
      * @return The start time of the block
      */
-    public double getStartTime() {
+    public int getStartTime() {
         return startTime;
     }
 
@@ -132,7 +132,7 @@ public class VolunteerBlock {
         }
         if (obj instanceof VolunteerBlock) {
             VolunteerBlock nObj = (VolunteerBlock) obj;
-            return nObj.date.equals(this.date) && nObj.startTime == this.startTime && nObj.maxVols == this.maxVols
+            return nObj.date == this.date && nObj.startTime == this.startTime && nObj.maxVols == this.maxVols
                     && Arrays.equals(nObj.signedUp, this.signedUp);
         } else {
             return false;
