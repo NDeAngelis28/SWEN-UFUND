@@ -37,7 +37,15 @@ export class CheckoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.basketService.getBasket().subscribe((basket) => {
+    this.getBasket();
+
+    this.basketService.notifyCheckout$.subscribe(() => {
+      this.getBasket();
+    });
+  }
+
+  getBasket(): void {
+      this.basketService.getBasket().subscribe((basket) => {
       this.basket = basket;
       if (this.basket.length > 0) {
         this.basketEmpty = false;
@@ -72,17 +80,16 @@ export class CheckoutComponent implements OnInit {
           this.errorMessage += `Error: ${need.name}" is no longer needed!\n`;
           need.isError = true;
           this.issues = true;
-        } else if (this.tempNeed) {
-          if (need.quantity > this.tempNeed.quantity) {
-            this.errorMessage += `Error: ${need.name}" only needs ${this.tempNeed.quantity}!\n`;
-            need.isError = true;
-            this.issues = true;
-          }
+        } else if (this.tempNeed && need.quantity > this.tempNeed.quantity) {
+          this.errorMessage += `Error: ${need.name}" only needs ${this.tempNeed.quantity}!\n`;
+          need.isError = true;
+          this.issues = true;
         } else {
           need.isError = false;
         }
       });
     });
+    this.updateTotal();
   }
 
   editBasketNeed(need: Need, quantity: number): void {
@@ -90,21 +97,20 @@ export class CheckoutComponent implements OnInit {
       this.editErrorMessage = 'INVALID QUANTITY';
       return;
     } else if (quantity == 0) {
+      this.selectedNeed = null;
       this.removeFromBasket(need);
     } else {
       need.quantity = quantity;
-      this.basketService.editBasketNeed(need).subscribe(
-        response => {
+      this.basketService.editBasketNeed(need).subscribe((response) => {
           this.basketService.notifyBasket();
-        },
-        error => {
-          // Handle error response here
-          console.error('Error editing basket need:', error);
-        }
-      );
+          this.basketService.getBasket().subscribe((updatedBasket) => {
+            this.basket = updatedBasket; // Update basket locally
+            this.selectedNeed = null;
+            this.hideCheckoutModal();      
+            this.showCheckoutModal(); // Show updated modal after refresh  
+          });
+        });
       }
-    this.selectedNeed = null;
-    this.showCheckoutModal();
   }
 
   showEditModal(need: Need): void {
@@ -121,13 +127,18 @@ export class CheckoutComponent implements OnInit {
   }
 
   cancel(): void {
-    this.selectedNeed = null; // Hide modal without adding
+    this.selectedNeed = null; // Hide modal without editing quantity
     this.showCheckoutModal();
   }
 
   removeFromBasket(need: Need): void {
+    this.basketService.removeFromBasket(need.name).subscribe((response) =>
+    {
+      this.basketService.notifyBasket();
+    });
     this.basket = this.basket.filter((h) => h.name !== need.name);
-    this.basketService.removeFromBasket(need.name).subscribe();
+    this.hideCheckoutModal(); // Cycle the checkout modal to update error messages and coloration
+    this.showCheckoutModal();
   }
 
   increaseValue() {
