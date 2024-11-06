@@ -182,15 +182,18 @@ public class UserService {
                 return HttpStatus.BAD_REQUEST;
             }
         }
-
+        double total = 0;
         // If all needs still exist then check them out
         for (String needName : basket.keySet()) {
             int basketQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
 
             need.setQuantity(need.getQuantity() - basketQuantity);
+            total += (basketQuantity * need.getCost());
             cupboardService.updateNeed(need);
         }
+
+        donatorService.incrementDonationTotal(userDAO.getUser().getUsername(), total);
         userDAO.clearBasket();
         return HttpStatus.OK;
     }
