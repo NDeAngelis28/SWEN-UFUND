@@ -27,7 +27,7 @@ public class DonatorService {
     }
 
     /**
-     * Calls donatorDao to create and save a {@linkplain Donator donator}
+     * Calls donatorDao to get the donator of name ___ {@linkplain Donator donator}
      * 
      * @param donator {@linkplain Donator donator} object to be created and saved
      *
