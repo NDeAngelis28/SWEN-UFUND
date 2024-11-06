@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 /**
@@ -14,12 +15,23 @@ public interface VolunteerBlockDAO {
     /**
      * Creates and saves a {@linkplain VolunteerBlock}
      * 
-     * @param volunteerBlock {@linkplain VolunteerBlock volunteerBlock} block to be created and saved
+     * @param volunteerBlock {@linkplain VolunteerBlock volunteerBlock} block to be
+     *                       created and saved
      *
-     * @return new {@link VolunteerBlock volunteerBlock} if successful, null otherwise
+     * @return new {@link VolunteerBlock volunteerBlock} if successful, null
+     *         otherwise
      * 
      * @throws IOException if an issue with underlying storage
      */
     VolunteerBlock createBlock(VolunteerBlock volunteerBlock) throws IOException;
 
+    /**
+     * Removes sign up from a {@linkplain VolunteerBlock}
+     * 
+     * @param blockTimeKey the time and date of volunteer block to update
+     * @param user         the user to remove from the sign up
+     * @return true if successful, false otherwise
+     * @throws IOException if an issue with underlying storage
+     */
+    boolean removeVolunteerSignUp(int blockTimeKey, User user) throws IOException;
 }
