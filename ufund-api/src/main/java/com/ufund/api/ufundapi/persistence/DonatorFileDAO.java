@@ -4,6 +4,8 @@ import java.io.IOException;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -36,12 +38,12 @@ public class DonatorFileDAO implements DonatorDAO{
      * @throws IOException if an issue with underlying storage
      */
     public void load() throws IOException {
-        File file = new File(filename
-        );
-        if (file.exists()) {
-            donators = objectMapper.readValue(file, objectMapper.getTypeFactory().constructMapType(HashMap.class, String.class, Donator.class));
-        } else {
-            donators = new HashMap<>();
+        donators = new HashMap<>();
+
+        Donator[] donators = objectMapper.readValue(new File(filename), Donator[].class);
+        
+        for (Donator donator : donators) {
+            this.donators.put(donator.getName(), donator);
         }
     }
 
@@ -49,8 +51,11 @@ public class DonatorFileDAO implements DonatorDAO{
      * Save the donators to the file
      * @throws IOException if an issue with underlying storage
      */
-    private void save() throws IOException {
+    private boolean save() throws IOException {
+        Donator[] donators = getDonators();
+        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
         objectMapper.writeValue(new File(filename), donators);
+        return true;
     }
 
     /**
@@ -60,7 +65,10 @@ public class DonatorFileDAO implements DonatorDAO{
      */
     @Override
     public Donator[] getDonators() throws IOException {
-        return donators.values().toArray(new Donator[donators.size()]);
+        synchronized (donators) {
+            return donators.values().toArray(new Donator[donators.size()]);
+        }
+
     }
 
     /**
@@ -71,7 +79,9 @@ public class DonatorFileDAO implements DonatorDAO{
      */
     @Override
     public Donator getDonator(String name) throws IOException {
-        return donators.get(name);
+        synchronized (donators) {
+            return donators.get(name);
+        }
     }
     
     /**
