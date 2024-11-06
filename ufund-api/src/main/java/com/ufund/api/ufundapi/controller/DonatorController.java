@@ -22,6 +22,12 @@ public class DonatorController {
         this.donatorService = donatorService;
     }
 
+    /*
+     * Get a donator by name
+     * @param name The name of the donator
+     * @return The donator
+     * @throws IOException if an issue with underlying storage
+     */
     @GetMapping("donator/{name}")
     public ResponseEntity<Donator> getDonator(@PathVariable String name) {
         LOG.info("GET /donator?name=" + name);
@@ -38,7 +44,11 @@ public class DonatorController {
         }
     }
 
-
+    /*
+     * Get all donators
+     * @return The donators
+     * @throws IOException if an issue with underlying storage
+     */
     @GetMapping("")
     public ResponseEntity<Donator[]> getDonators() {
         LOG.info("GET /donator/all");
