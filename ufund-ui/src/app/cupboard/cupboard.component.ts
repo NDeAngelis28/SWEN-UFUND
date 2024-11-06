@@ -176,14 +176,19 @@ export class CupboardComponent implements OnInit {
 
   addBasket(need: Need, quantity: number): void {
     if (quantity > need.quantity) {
-      this.addErrorMessage = "INVALID QUANTITY";
+      this.addErrorMessage = "INVALID QUANTITY!";
       this.quantityToAdd = 1;
       return;
     }
-    this.selectedNeed = null; // Hide modal
     var ogQuant = need.quantity;
     need.quantity = quantity; // Set the quantity to the user-specified value
-    this.basketService.addNeedBasket(need).subscribe();
+    this.basketService.addNeedBasket(need).subscribe((result) => {
+      if (result == null) {
+        this.selectedNeed = null; // Hide modal
+      } else if (result.type === 'Failed') {
+        this.addErrorMessage = "This need is already in your basket!\nYou can edit quantity to fund in your basket!";
+      }
+    });
     need.quantity = ogQuant;
   }
 
