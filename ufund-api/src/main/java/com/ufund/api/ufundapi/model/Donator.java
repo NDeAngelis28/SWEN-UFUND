@@ -1,5 +1,5 @@
 package com.ufund.api.ufundapi.model;
-// Colin Cannell
+// @Author Colin Cannell
 
 
 /*
@@ -51,7 +51,6 @@ public class Donator {
     public void setName(String name) {
         this.name = name;
     }
-
 
     @Override
     public String toString() {

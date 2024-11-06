@@ -9,7 +9,7 @@ import java.io.IOException;
 
 
 
-// Colin Cannell
+// @Author Colin Cannell
     
 /**
  * Service class for Donator
