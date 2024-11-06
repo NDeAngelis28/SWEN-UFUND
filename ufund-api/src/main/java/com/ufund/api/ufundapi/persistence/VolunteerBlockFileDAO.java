@@ -13,7 +13,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 /**
- * Implements functionality for JSON file-based persistance for Needs
+ * Implements functionality for JSON file-based persistance for VolunteerBoard
  * 
  * {@literal @}Component Spring annotation instantiates a single instance of
  * this class and injects the instance into other classes as needed
@@ -57,7 +57,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     private boolean load() throws IOException {
         blocksMap = new HashMap<>();
 
-        // Deserializes the JSON objects from the file to an array of needs
+        // Deserializes the JSON objects from the file to an array of blocks
         // readValue will throw an IOException if there is an issue reading or finding
         // the file
         VolunteerBlock[] blockArray = objectMapper.readValue(new File(filename), VolunteerBlock[].class);
