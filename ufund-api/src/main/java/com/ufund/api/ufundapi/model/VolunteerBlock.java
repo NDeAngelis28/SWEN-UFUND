@@ -117,6 +117,39 @@ public class VolunteerBlock {
     }
 
     /**
+     * Checks if a specific user is signed up for this block
+     * 
+     * @param username the username to check for
+     * 
+     * @return true if the username is signed up, false otherwise
+     */
+    public boolean isSignedUp(String username) {
+        for (User vol : signedUp) {
+            if (vol.getUsername() == username) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Removes a volunteer from the volunteer block
+     * 
+     * @param username the user to remove from sign up
+     */
+    public void removeVolunteerSignUp(String username) {
+        User[] copy = new User[signedUp.length - 1];
+
+        int i = 0;
+        for (User vol : signedUp) {
+            if (vol.getUsername() != username) {
+                copy[i] = vol;
+                i++;
+            }
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

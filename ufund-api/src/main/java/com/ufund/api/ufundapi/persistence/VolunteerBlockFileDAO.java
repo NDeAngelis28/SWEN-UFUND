@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.persistence;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -13,7 +14,7 @@ import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 /**
- * Implements functionality for JSON file-based persistance for Needs
+ * Implements functionality for JSON file-based persistance for VolunteerBoard
  * 
  * {@literal @}Component Spring annotation instantiates a single instance of
  * this class and injects the instance into other classes as needed
@@ -23,7 +24,7 @@ import com.ufund.api.ufundapi.model.VolunteerBlock;
 @Component
 public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     // Local cache of block objects, to avoid reading from file each time
-    ArrayList<VolunteerBlock> blocks;
+    HashMap<Integer, VolunteerBlock> blocksMap; // date-time integer for key
 
     // Provides conversion between Need objects and JSON text format
     private ObjectMapper objectMapper;
@@ -55,7 +56,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      * @throws IOException when file cannot be accessed or read from
      */
     private boolean load() throws IOException {
-        blocks = new ArrayList<VolunteerBlock>();
+        blocksMap = new HashMap<>();
 
         // Deserializes the JSON objects from the file to an array of blocks
         // readValue will throw an IOException if there is an issue reading or finding
@@ -63,7 +64,9 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
         VolunteerBlock[] blockArray = objectMapper.readValue(new File(filename), VolunteerBlock[].class);
 
         for (VolunteerBlock block : blockArray) {
-            blocks.add(block);
+            // create an ID format YYYYMMDDTT
+            int id = block.getDate() * 100 + block.getStartTime();
+            blocksMap.put(id, block); // put it in the hash map
         }
         return true;
     }
@@ -95,13 +98,14 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      * @return The array of {@link VolunteerBlock blocks}. May be empty
      */
     private VolunteerBlock[] getBlocksArray() {
-        VolunteerBlock[] blockArray = new VolunteerBlock[blocks.size()];
+        ArrayList<VolunteerBlock> blockArrayList = new ArrayList<>();
 
-        int counter = 0;
-        for (VolunteerBlock block : blocks) {
-            blockArray[counter++] = block;
+        for (VolunteerBlock block : blocksMap.values()) {
+            blockArrayList.add(block);
         }
 
+        VolunteerBlock[] blockArray = new VolunteerBlock[blockArrayList.size()];
+        blockArrayList.toArray(blockArray);
         return blockArray;
     }
 
@@ -110,11 +114,11 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      */
     @Override
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
-        synchronized (blocks) {
-            if (blocks.contains(block)) {
+        synchronized (blocksMap) {
+            if (blocksMap.containsKey(block.getDate() * 100 + block.getStartTime())) {
                 return null;
             }
-            blocks.add(block);
+            blocksMap.put(block.getDate() * 100 + block.getStartTime(), block);
             save(); // May throw IOException
             return block;
         }
@@ -122,9 +126,9 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
 
     @Override
     public boolean removeVolunteerSignUp(int blockTimeKey, User user) throws IOException {
-        synchronized (blocks) {
-            if (blocks.containsKey(blockTimeKey)) {
-                VolunteerBlock block = blocks.get(blockTimeKey);
+        synchronized (blocksMap) {
+            if (blocksMap.containsKey(blockTimeKey)) {
+                VolunteerBlock block = blocksMap.get(blockTimeKey);
                 if (!block.isSignedUp(user.getUsername())) {
                     return false;
                 }
