@@ -2,7 +2,6 @@ package com.ufund.api.ufundapi.persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Donator;
-import com.ufund.api.ufundapi.persistence.DonatorFileDAO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -39,9 +38,9 @@ class DonatorFileDAOTest {
         // Arrange
         HashMap<String, Donator> mockDonators = new HashMap<>();
         mockDonators.put("Alice", new Donator("Alice", 100.0));
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-            .thenReturn(mockDonators);
-
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenReturn(mockDonators);
 
         // Act
         Donator[] donators = donatorFileDAO.getDonators();
@@ -57,8 +56,9 @@ class DonatorFileDAOTest {
         // Arrange
         HashMap<String, Donator> mockDonators = new HashMap<>();
         mockDonators.put("Alice", new Donator("Alice", 100.0));
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-            .thenReturn(mockDonators);
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenReturn(mockDonators);
         donatorFileDAO.load();
 
         // Act
@@ -73,9 +73,10 @@ class DonatorFileDAOTest {
     @Test
     void testGetDonator_NonExistingDonator() throws IOException {
         // Arrange
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-            .thenReturn(new HashMap<>());
-            
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenReturn(new HashMap<>());
+
         donatorFileDAO.load();
 
         // Act
@@ -89,8 +90,9 @@ class DonatorFileDAOTest {
     void testUpdateDonator_NewDonator() throws IOException {
         // Arrange
         HashMap<String, Donator> mockDonators = new HashMap<>();
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-            .thenReturn(mockDonators);
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenReturn(mockDonators);
         doNothing().when(mockObjectMapper).writeValue(any(File.class), any());
 
         // Act
@@ -110,8 +112,9 @@ class DonatorFileDAOTest {
         HashMap<String, Donator> mockDonators = new HashMap<>();
         Donator existingDonator = new Donator("Alice", 100.0);
         mockDonators.put("Alice", existingDonator);
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-            .thenReturn(mockDonators);
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenReturn(mockDonators);
         doNothing().when(mockObjectMapper).writeValue(any(File.class), any());
         donatorFileDAO.load();
 
@@ -129,8 +132,9 @@ class DonatorFileDAOTest {
     @Test
     void testLoad_FileNotFound() throws IOException {
         // Arrange
-        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {})))
-        .thenThrow(new IOException("File not found"));
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<HashMap<String, Donator>>() {
+        })))
+                .thenThrow(new IOException("File not found"));
         // Act & Assert
         assertThrows(IOException.class, () -> donatorFileDAO.load());
     }
