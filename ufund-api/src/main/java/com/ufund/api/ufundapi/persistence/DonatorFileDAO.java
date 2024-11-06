@@ -1,4 +1,5 @@
 package com.ufund.api.ufundapi.persistence;
+
 import com.ufund.api.ufundapi.model.Donator;
 import java.io.IOException;
 import org.springframework.stereotype.Component;
@@ -7,24 +8,23 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
 import java.io.File;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 // Colin Cannell
-
 
 /**
  * Donator Data Access Object
  */
 @Component
-public class DonatorFileDAO implements DonatorDAO{
+public class DonatorFileDAO implements DonatorDAO {
     HashMap<String, Donator> donators;
     private ObjectMapper objectMapper;
     private String filename;
 
     /**
      * Constructor for DonatorFileDAO
-     * @param filename The name of the file
+     * 
+     * @param filename  The name of the file
      * @param objMapper The {@link ObjectMapper object mapper}
      */
     public DonatorFileDAO(@Value("${donator.file}") String filename, ObjectMapper objMapper) throws IOException {
@@ -35,13 +35,14 @@ public class DonatorFileDAO implements DonatorDAO{
 
     /*
      * Load the donators from the file
+     * 
      * @throws IOException if an issue with underlying storage
      */
     public void load() throws IOException {
         donators = new HashMap<>();
 
         Donator[] donators = objectMapper.readValue(new File(filename), Donator[].class);
-        
+
         for (Donator donator : donators) {
             this.donators.put(donator.getName(), donator);
         }
@@ -49,6 +50,7 @@ public class DonatorFileDAO implements DonatorDAO{
 
     /*
      * Save the donators to the file
+     * 
      * @throws IOException if an issue with underlying storage
      */
     private boolean save() throws IOException {
@@ -60,6 +62,7 @@ public class DonatorFileDAO implements DonatorDAO{
 
     /**
      * Get the donators
+     * 
      * @return The donators
      * @throws IOException if an issue with underlying storage
      */
@@ -73,6 +76,7 @@ public class DonatorFileDAO implements DonatorDAO{
 
     /**
      * Get a donator
+     * 
      * @param name The name of the donator
      * @return The donator
      * @throws IOException if an issue with underlying storage
@@ -83,10 +87,11 @@ public class DonatorFileDAO implements DonatorDAO{
             return donators.get(name);
         }
     }
-    
+
     /**
      * Update a donator
-     * @param name The name of the donator
+     * 
+     * @param name     The name of the donator
      * @param donation The donation amount
      * @throws IOException if an issue with underlying storage
      */
@@ -96,10 +101,11 @@ public class DonatorFileDAO implements DonatorDAO{
             Donator donator = donators.get(name);
             if (donator == null) {
                 donator = new Donator(name, donation);
+                donators.put(name, donator);
             } else {
                 donator.setDonations(donator.getDonations() + donation);
+                donators.replace(name, donator);
             }
-            donators.put(name, donator);
             save();
         }
     }

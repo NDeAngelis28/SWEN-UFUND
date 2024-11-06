@@ -1,16 +1,13 @@
 
 package com.ufund.api.ufundapi.service;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import com.ufund.api.ufundapi.persistence.DonatorDAO;
 import com.ufund.api.ufundapi.model.Donator;
 import java.io.IOException;
 
-
-
 // @Author Colin Cannell
-    
+
 /**
  * Service class for Donator
  */
@@ -20,6 +17,7 @@ public class DonatorService {
 
     /**
      * Constructor for DonatorService
+     * 
      * @param donatorDao The {@link DonatorDAO Donator Data Access Object}
      */
     public DonatorService(DonatorDAO donatorDao) {
