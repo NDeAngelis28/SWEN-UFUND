@@ -21,11 +21,7 @@ public class Donator {
     }
 
     public void setDonations(Double donations) {
-        if (this.donations != 0) {
-            this.donations += donations;
-        }else{
-            this.donations = donations;
-        }
+        this.donations = donations;
     }
 
     public void setName(String name) {
@@ -37,8 +33,8 @@ public class Donator {
         return String.format(STRING_FORMAT, name, donations);
     }
 
-    public void setDonations(String donations) {
-        this.donations = Double.parseDouble(donations);
+
+    public void updateDonator(String name, Double donations) {
     }
 
 }

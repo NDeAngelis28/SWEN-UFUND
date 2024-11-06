@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.controller;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import java.util.logging.Logger;
 import java.util.logging.Level;
@@ -22,7 +23,7 @@ public class DonatorController {
     }
 
     @GetMapping("donator/{name}")
-    public ResponseEntity<Donator> getDonator(@RequestParam String name) {
+    public ResponseEntity<Donator> getDonator(@PathVariable String name) {
         LOG.info("GET /donator?name=" + name);
         try {
             Donator donator = donatorService.getDonator(name);
@@ -38,7 +39,7 @@ public class DonatorController {
     }
 
 
-    @GetMapping("all")
+    @GetMapping("")
     public ResponseEntity<Donator[]> getDonators() {
         LOG.info("GET /donator/all");
         try {

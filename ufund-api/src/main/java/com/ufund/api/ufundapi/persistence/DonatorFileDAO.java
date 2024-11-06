@@ -44,4 +44,16 @@ public class DonatorFileDAO implements DonatorDAO{
     public Donator getDonator(String name) throws IOException {
         return donators.get(name);
     }
+    
+    @Override
+    public void updateDonator(String name, Double donation) throws IOException {
+        Donator donator = donators.get(name);
+        if (donator == null) {
+            donator = new Donator(name, donation);
+        } else {
+            donator.setDonations(donator.getDonations() + donation);
+        }
+        donators.put(name, donator);
+        save();
+    }
 }

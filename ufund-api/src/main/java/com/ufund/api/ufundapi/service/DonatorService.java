@@ -23,4 +23,8 @@ public class DonatorService {
     public Donator[] getDonators() throws IOException {
         return donatorDao.getDonators();
     }
+
+    public void updateDonator(String name, Double donations) throws IOException {
+        donatorDao.updateDonator(name, donations);
+    }
 }
