@@ -16,40 +16,11 @@ public class DonatorService {
         this.donatorDao = donatorDao;
     }
 
-    public HttpStatus updateDonator(Donator donator) throws IOException {
-        if (donatorDao.updateDonator(donator) != null) {
-            return HttpStatus.OK;
-        } else {
-            return HttpStatus.CONFLICT;
-        }
-        
-    }
-
     public Donator getDonator(String name) throws IOException {
         return donatorDao.getDonator(name);
     }
 
     public Donator[] getDonators() throws IOException {
         return donatorDao.getDonators();
-    }
-
-    public HttpStatus createDonator(Donator donator) throws IOException {
-        if (donatorDao.createDonator(donator) != null) {
-            return HttpStatus.OK;
-        } else {
-            return HttpStatus.CONFLICT;
-        }
-    }
-
-    public HttpStatus deleteDonator(Donator donator) throws IOException {
-        if (donatorDao.deleteDonator(donator) != null) {
-            return HttpStatus.OK;
-        } else {
-            return HttpStatus.CONFLICT;
-        }
-    }
-
-    public Donator[] findDonators(String containsText) throws IOException {
-        return donatorDao.findDonators(containsText);
     }
 }

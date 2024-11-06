@@ -41,49 +41,7 @@ public class DonatorFileDAO implements DonatorDAO{
     }
 
     @Override
-    public Donator[] findDonators(String containsText) throws IOException {
-        ArrayList<Donator> matches = new ArrayList<>();
-        for (Donator donator : donators.values()) {
-            if (donator.getName().contains(containsText)) {
-                matches.add(donator);
-            }
-        }
-        return matches.toArray(new Donator[matches.size()]);
-    }
-
-    @Override
     public Donator getDonator(String name) throws IOException {
         return donators.get(name);
     }
-
-    @Override
-    public Donator createDonator(Donator donator) throws IOException {
-        if (donators.containsKey(donator.getName())) {
-            return null;
-        }
-        donators.put(donator.getName(), donator);
-        save();
-        return donator;
-    }
-
-    @Override
-    public Donator updateDonator(Donator donator) throws IOException {
-        if (!donators.containsKey(donator.getName())) {
-            return null;
-        }
-        donators.put(donator.getName(), donator);
-        save();
-        return donator;
-    }
-
-    @Override
-    public Donator deleteDonator(Donator donator) throws IOException {
-        if (!donators.containsKey(donator.getName())) {
-            return null;
-        }
-        donators.remove(donator.getName());
-        save();
-        return donator;
-    }
-
 }

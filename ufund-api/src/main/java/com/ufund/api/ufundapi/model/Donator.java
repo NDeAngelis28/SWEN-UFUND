@@ -1,8 +1,11 @@
 package com.ufund.api.ufundapi.model;
 
+
 public class Donator {
     String name;
     Double donations;
+    static final String STRING_FORMAT = "Need [name=%s, dontions=%d]";
+
 
     public Donator(String name, Double donations) {
         this.name = name;
@@ -31,10 +34,7 @@ public class Donator {
 
     @Override
     public String toString() {
-        return "Donator{" +
-                "name='" + name + '\'' +
-                ", donations=" + donations +
-                '}';
+        return String.format(STRING_FORMAT, name, donations);
     }
 
     public void setDonations(String donations) {
