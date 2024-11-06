@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
@@ -27,7 +27,7 @@ export class CheckoutComponent implements OnInit {
   constructor(private basketService: BasketService, private needService: NeedService) { }
 
   checkout() {
-    this.basketService.checkout().subscribe((response) => {
+    this.basketService.checkout().subscribe(() => {
           this.basketEmpty = true;
           // Notify Funding Basket component to update
           this.basketService.notifyBasket();
@@ -64,7 +64,6 @@ export class CheckoutComponent implements OnInit {
     this.total = this.basket.reduce((acc, need) => acc + need.cost*need.quantity, 0);
   }
 
-
   showCheckoutModal(): void {
     this.showCheckout = true;
     this.errorMessage = '';
@@ -77,11 +76,11 @@ export class CheckoutComponent implements OnInit {
         this.tempNeed = cupboardNeed;
 
         if (need.type === 'Removed') {
-          this.errorMessage += `Error: ${need.name}" is no longer needed!\n`;
+          this.errorMessage += `Error: '${need.name}' is no longer needed!\n`;
           need.isError = true;
           this.issues = true;
         } else if (this.tempNeed && need.quantity > this.tempNeed.quantity) {
-          this.errorMessage += `Error: ${need.name}" only needs ${this.tempNeed.quantity}!\n`;
+          this.errorMessage += `Error: '${need.name}' only needs ${this.tempNeed.quantity}!\n`;
           need.isError = true;
           this.issues = true;
         } else {
@@ -101,10 +100,10 @@ export class CheckoutComponent implements OnInit {
       this.removeFromBasket(need);
     } else {
       need.quantity = quantity;
-      this.basketService.editBasketNeed(need).subscribe((response) => {
+      this.basketService.editBasketNeed(need).subscribe(() => {
           this.basketService.notifyBasket();
           this.basketService.getBasket().subscribe((updatedBasket) => {
-            this.basket = updatedBasket; // Update basket locally
+            this.basket = updatedBasket;
             this.selectedNeed = null;
             this.hideCheckoutModal();      
             this.showCheckoutModal(); // Show updated modal after refresh  
@@ -132,7 +131,7 @@ export class CheckoutComponent implements OnInit {
   }
 
   removeFromBasket(need: Need): void {
-    this.basketService.removeFromBasket(need.name).subscribe((response) =>
+    this.basketService.removeFromBasket(need.name).subscribe(() =>
     {
       this.basketService.notifyBasket();
     });
