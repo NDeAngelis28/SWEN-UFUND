@@ -22,6 +22,7 @@ import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 public class VolunteerServiceTest {
     private VolunteerService volService;
     private VolunteerBlockDAO mockVolDAO;
+    private UserService mockUserServ;
 
     /**
      * Before each test, create a new volService object and inject a mock
@@ -30,7 +31,8 @@ public class VolunteerServiceTest {
     @BeforeEach
     public void setupCupboardController() {
         mockVolDAO = mock(VolunteerBlockDAO.class);
-        volService = new VolunteerService(mockVolDAO);
+        mockUserServ = mock(UserService.class);
+        volService = new VolunteerService(mockVolDAO, mockUserServ);
     }
 
     @Test
