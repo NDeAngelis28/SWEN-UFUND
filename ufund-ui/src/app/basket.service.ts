@@ -32,10 +32,16 @@ export class BasketService {
 
   addNeedBasket(need: Need): Observable<Need> {
     const url = `${this.basketUrl}/need`;
-
+    const failedNeed: Need = {
+      name: 'Failed',
+      cost: 0,
+      quantity: 0,
+      type: 'Failed',
+      description: 'Failed'
+    };
     return this.http
       .post<Need>(url, need, this.httpOptions)
-      .pipe(catchError(this.handleError<Need>('addNeedBasket')));
+      .pipe(catchError(this.handleError<Need>('addNeedBasket', failedNeed)));
   }
 
   editBasketNeed(need: Need): Observable<User> {
