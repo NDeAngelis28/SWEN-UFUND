@@ -43,6 +43,7 @@ export class FundingBasketComponent implements OnInit {
       this.basketService.editBasketNeed(need).subscribe(
         response => {
           this.basketService.notifyBasket();
+          this.basketService.notifyCheckout();
         },
         error => {
           // Handle error response here
@@ -69,8 +70,11 @@ export class FundingBasketComponent implements OnInit {
   }
 
   removeFromBasket(need: Need): void {
+    this.basketService.removeFromBasket(need.name).subscribe((response) => {
+      this.basketService.notifyBasket();
+      this.basketService.notifyCheckout();  
+    });
     this.basket = this.basket.filter((h) => h.name !== need.name);
-    this.basketService.removeFromBasket(need.name).subscribe();
   }
 
   increaseValue() {
