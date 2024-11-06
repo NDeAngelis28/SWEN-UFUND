@@ -128,12 +128,16 @@ public class VolunteerBlockTest {
         int maxVols = 5;
         User[] signedUp = new User[maxVols]; // Initialize as an empty array of appropriate size
 
+        User newUser1 = new User("hey man", new HashMap<String, Integer>());
+        User newUser2 = new User("TesterMan", new HashMap<String, Integer>());
+        User[] diffSignedUp = { newUser1, newUser2 };
         // Create VolunteerBlock instances for testing equality and differences
         VolunteerBlock block1 = new VolunteerBlock(date, startTime, maxVols, signedUp);
         VolunteerBlock block2 = new VolunteerBlock(date, startTime, maxVols, signedUp);
         VolunteerBlock blockDifferentDate = new VolunteerBlock(20241106, startTime, maxVols, signedUp);
         VolunteerBlock blockDifferentStartTime = new VolunteerBlock(date, 16, maxVols, signedUp);
         VolunteerBlock blockDifferentMaxVols = new VolunteerBlock(date, startTime, 10, signedUp);
+        VolunteerBlock blockDifferentVolunteers = new VolunteerBlock(date, startTime, maxVols, diffSignedUp);
 
         // Testing equality and inequality
         assertFalse(block1.equals(null)); // Check against null
@@ -142,6 +146,7 @@ public class VolunteerBlockTest {
         assertFalse(block1.equals(blockDifferentDate)); // Different date
         assertFalse(block1.equals(blockDifferentStartTime)); // Different start time
         assertFalse(block1.equals(blockDifferentMaxVols)); // Different max volunteers
+        assertFalse(block1.equals(blockDifferentVolunteers)); // Different volunteers
     }
 
 }
