@@ -90,5 +90,10 @@ public class DonatorFileDAO implements DonatorDAO{
         }
         donators.put(name, donator);
         save();
+
+        synchronized (donators) {
+            donators = new HashMap<>();
+            updateDonator(name, donation);
+        }
     }
 }
