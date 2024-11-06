@@ -10,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 

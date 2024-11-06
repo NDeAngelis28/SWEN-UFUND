@@ -3,7 +3,6 @@ package com.ufund.api.ufundapi.persistence;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -40,14 +39,16 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    public VolunteerBlockFileDAO(@Value("${volunteer.file}") String filename, ObjectMapper objMapper) throws IOException {
+    public VolunteerBlockFileDAO(@Value("${volunteer.file}") String filename, ObjectMapper objMapper)
+            throws IOException {
         this.filename = filename;
         this.objectMapper = objMapper;
         load(); // loads blocks from file
     }
 
     /**
-     * Loads {@linkplain VolunteerBlock blocks} from the JSON file into the ArrayList
+     * Loads {@linkplain VolunteerBlock blocks} from the JSON file into the
+     * ArrayList
      *
      * @return true if the file was successfully read
      * @throws IOException when file cannot be accessed or read from
@@ -67,7 +68,8 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     }
 
     /**
-     * Saves the {@linkplain VolunteerBlock} from the ArrayList into the file as an array
+     * Saves the {@linkplain VolunteerBlock} from the ArrayList into the file as an
+     * array
      * of JSON objects
      * 
      * @return true if the {@link VolunteerBlock blocks} were successfully written
@@ -108,7 +110,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     @Override
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
         synchronized (blocks) {
-            if (blocks.contains(block)){
+            if (blocks.contains(block)) {
                 return null;
             }
             blocks.add(block);

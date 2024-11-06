@@ -1,6 +1,5 @@
 package com.ufund.api.ufundapi.model;
 
-import java.sql.Date;
 import java.util.Arrays;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -26,19 +25,19 @@ public class VolunteerBlock {
     /**
      * Create a volunteer block with the given parameters
      * 
-     * @param date        The date of the block
-     * @param time        The time of the block
-     * @param maxVols     The max volunteers allowed for the block
-     * @param signedUp    The users signed up for the block
+     * @param date     The date of the block
+     * @param time     The time of the block
+     * @param maxVols  The max volunteers allowed for the block
+     * @param signedUp The users signed up for the block
      * 
-     *                    {@literal @}JsonProperty is used in serialization and
-     *                    deserialization of the JSON object to the Java object in
-     *                    mapping the fields. If a field is not provided in the JSON
-     *                    object, the Java field gets the default Java value, i.e. 0
-     *                    for int
+     *                 {@literal @}JsonProperty is used in serialization and
+     *                 deserialization of the JSON object to the Java object in
+     *                 mapping the fields. If a field is not provided in the JSON
+     *                 object, the Java field gets the default Java value, i.e. 0
+     *                 for int
      */
     public VolunteerBlock(@JsonProperty("date") int date, @JsonProperty("startTime") int startTime,
-            @JsonProperty("maxVols") int maxVols, @JsonProperty("signedUp") User[] signedUp){
+            @JsonProperty("maxVols") int maxVols, @JsonProperty("signedUp") User[] signedUp) {
         this.date = date;
         this.startTime = startTime;
         this.maxVols = maxVols;
@@ -55,7 +54,7 @@ public class VolunteerBlock {
     }
 
     /**
-     * Retrieves the date of the block time 
+     * Retrieves the date of the block time
      * 
      * @return The date of the block
      */
@@ -100,9 +99,9 @@ public class VolunteerBlock {
     }
 
     /**
-     * Sets the users signed up for the block 
+     * Sets the users signed up for the block
      * 
-     * @param signedUp The users signed up for the block 
+     * @param signedUp The users signed up for the block
      */
     public void setSignedUp(User[] signedUp) {
         this.signedUp = signedUp;
