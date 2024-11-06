@@ -35,7 +35,7 @@ public class DonatorFileDAO implements DonatorDAO{
      * Load the donators from the file
      * @throws IOException if an issue with underlying storage
      */
-    private void load() throws IOException {
+    public void load() throws IOException {
         File file = new File(filename
         );
         if (file.exists()) {
