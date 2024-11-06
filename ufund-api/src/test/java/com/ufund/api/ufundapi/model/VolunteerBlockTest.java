@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
+import java.util.HashMap;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = null;
+        User[] signedUp = new User[maxVols];
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
@@ -94,7 +95,7 @@ public class VolunteerBlockTest {
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
         // Create a new user to add
-        User newUser = new User("TesterMan", null);
+        User newUser = new User("TesterMan", new HashMap<String, Integer>());
 
         // add newUser
         signedUp[0] = newUser;
@@ -125,7 +126,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = new User[maxVols];  // Initialize as an empty array of appropriate size
+        User[] signedUp = new User[maxVols]; // Initialize as an empty array of appropriate size
 
         // Create VolunteerBlock instances for testing equality and differences
         VolunteerBlock block1 = new VolunteerBlock(date, startTime, maxVols, signedUp);
@@ -135,13 +136,12 @@ public class VolunteerBlockTest {
         VolunteerBlock blockDifferentMaxVols = new VolunteerBlock(date, startTime, 10, signedUp);
 
         // Testing equality and inequality
-        assertFalse(block1.equals(null));                 // Check against null
-        assertFalse(block1.equals(Integer.valueOf(0)));   // Check against a different type
-        assertTrue(block1.equals(block2));                // Same attributes
-        assertFalse(block1.equals(blockDifferentDate));   // Different date
+        assertFalse(block1.equals(null)); // Check against null
+        assertFalse(block1.equals(Integer.valueOf(0))); // Check against a different type
+        assertTrue(block1.equals(block2)); // Same attributes
+        assertFalse(block1.equals(blockDifferentDate)); // Different date
         assertFalse(block1.equals(blockDifferentStartTime)); // Different start time
-        assertFalse(block1.equals(blockDifferentMaxVols));   // Different max volunteers
-}
-
+        assertFalse(block1.equals(blockDifferentMaxVols)); // Different max volunteers
+    }
 
 }

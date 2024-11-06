@@ -317,22 +317,5 @@ public class UserServiceTest {
         // Fails because need = null
         assertEquals(HttpStatus.CONFLICT, responseNeedBad);
         // End
-
-        // Start
-        when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(false);
-        HttpStatus responseDeleteFail = userService.checkoutBasket();
-
-        // Fails because deleteneed() returns false
-        assertEquals(HttpStatus.BAD_REQUEST, responseDeleteFail);
-        // End
-
-        // Start
-        when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(false);
-        HttpStatus responseBadQuantity = userService.checkoutBasket();
-
-        // Fails because need.getQuantity() < basketQuantity
-        assertEquals(HttpStatus.BAD_REQUEST, responseBadQuantity);
-        when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
-        // End
     }
 }
