@@ -20,6 +20,9 @@ export class CheckoutComponent implements OnInit {
   issues: boolean = false;
   basket: NeedWithFlag[] = [];
   total: number = 0;
+  selectedNeed: Need | null = null; // Track the selected need for modal
+  quantityToSet: number = 1; // Track quantity to add
+  editErrorMessage: string = ''; // Error message for Helpers
 
   constructor(private basketService: BasketService, private needService: NeedService) { }
 
@@ -80,5 +83,80 @@ export class CheckoutComponent implements OnInit {
         }
       });
     });
+  }
+
+  editBasketNeed(need: Need, quantity: number): void {
+    if (quantity < 0 || quantity > need.quantity) {
+      this.editErrorMessage = 'INVALID QUANTITY';
+      return;
+    } else if (quantity == 0) {
+      this.removeFromBasket(need);
+    } else {
+      need.quantity = quantity;
+      this.basketService.editBasketNeed(need).subscribe(
+        response => {
+          this.basketService.notifyBasket();
+        },
+        error => {
+          // Handle error response here
+          console.error('Error editing basket need:', error);
+        }
+      );
+      }
+    this.selectedNeed = null;
+    this.showCheckoutModal();
+  }
+
+  showEditModal(need: Need): void {
+    this.selectedNeed = need;
+    this.hideCheckoutModal();
+    this.quantityToSet = need.quantity;
+    this.needService.getNeed(need.name).subscribe((cupboardNeed) => {
+      if (cupboardNeed == null) {
+        this.selectedNeed = need;
+      } else {
+        this.selectedNeed = cupboardNeed;
+      }
+    });
+  }
+
+  cancel(): void {
+    this.selectedNeed = null; // Hide modal without adding
+    this.showCheckoutModal();
+  }
+
+  removeFromBasket(need: Need): void {
+    this.basket = this.basket.filter((h) => h.name !== need.name);
+    this.basketService.removeFromBasket(need.name).subscribe();
+  }
+
+  increaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToSet < 0) {
+      this.quantityToSet = 0;
+    } else if (this.quantityToSet < this.selectedNeed.quantity) {
+      this.quantityToSet++;
+    } else {
+      this.quantityToSet = this.selectedNeed.quantity;
+    }
+    this.editErrorMessage = '';
+  }
+
+  decreaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToSet > 0) {
+      if (this.quantityToSet > this.selectedNeed.quantity) {
+        this.quantityToSet = this.selectedNeed.quantity;
+      } else {
+        this.quantityToSet--;
+      }
+    } else {
+      this.quantityToSet = 0;
+    }
+    this.editErrorMessage = '';
   }
 }
