@@ -36,7 +36,6 @@ export class FundingBasketComponent implements OnInit {
       this.editErrorMessage = 'INVALID QUANTITY';
       return;
     } else if (quantity == 0) {
-      console.log("ZERO NEW QUANS");
       this.removeFromBasket(need);
     } else {
       need.quantity = quantity;
