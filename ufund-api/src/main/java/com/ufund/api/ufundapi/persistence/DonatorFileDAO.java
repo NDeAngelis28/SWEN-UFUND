@@ -92,18 +92,15 @@ public class DonatorFileDAO implements DonatorDAO{
      */
     @Override
     public void updateDonator(String name, Double donation) throws IOException {
-        Donator donator = donators.get(name);
-        if (donator == null) {
-            donator = new Donator(name, donation);
-        } else {
-            donator.setDonations(donator.getDonations() + donation);
-        }
-        donators.put(name, donator);
-        save();
-
         synchronized (donators) {
-            donators = new HashMap<>();
-            updateDonator(name, donation);
+            Donator donator = donators.get(name);
+            if (donator == null) {
+                donator = new Donator(name, donation);
+            } else {
+                donator.setDonations(donator.getDonations() + donation);
+            }
+            donators.put(name, donator);
+            save();
         }
     }
 }
