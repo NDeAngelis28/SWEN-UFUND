@@ -12,7 +12,9 @@ import { User } from './user';
 })
 export class BasketService {
   private notifySource = new Subject<void>();
+  private notifyCheckoutSource = new Subject<void>();  
   notify$ = this.notifySource.asObservable();
+  notifyCheckout$ = this.notifyCheckoutSource.asObservable();
 
   private basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
@@ -22,6 +24,10 @@ export class BasketService {
 
   notifyBasket() {
     this.notifySource.next();
+  }
+
+  notifyCheckout() {
+    this.notifyCheckoutSource.next();
   }
 
   addNeedBasket(need: Need): Observable<Need> {
