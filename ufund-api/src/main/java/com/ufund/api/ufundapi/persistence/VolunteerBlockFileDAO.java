@@ -20,6 +20,7 @@ import com.ufund.api.ufundapi.model.VolunteerBlock;
  * this class and injects the instance into other classes as needed
  * 
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Travis Brown tmb5932
  */
 @Component
 public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
