@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.springframework.stereotype.Component;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 
@@ -57,6 +58,10 @@ public class VolunteerService {
      * @throws IOException if an issue with underlying storage
      */
     public boolean removeVolunteerSignUp(int blocktime) throws IOException {
-        return volunteerBlockDAO.removeVolunteerSignUp(blocktime, userService.getUser());
+        User user = userService.getUser();
+        if (user == null) {
+            return false;
+        }
+        return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user);
     }
 }
