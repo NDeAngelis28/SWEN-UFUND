@@ -1,16 +1,20 @@
 package com.ufund.api.ufundapi.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 
@@ -87,5 +91,43 @@ public class VolunteerServiceTest {
         assertNull(responseLowMax);
         assertNull(responseLowTime);
         assertNull(responseHighTime);
+    }
+
+    @Test
+    public void testRemoveVolunteerSignUp() throws IOException {
+        // Setup
+        int blocktime = 2024124020;
+        User user = new User("Travis", new HashMap<String, Integer>());
+        when(mockUserServ.getUser()).thenReturn(user);
+
+        when(mockVolDAO.removeVolunteerSignUp(blocktime, user)).thenReturn(true);
+
+        // Invoke
+        boolean response = volService.removeVolunteerSignUp(blocktime);
+
+        // Analyze
+        assertTrue(response);
+    }
+
+    @Test
+    public void testRemoveVolunteerSignUpFail() throws IOException {
+        // Setup
+        int blocktime = 2024124020;
+        User user = new User("Travis", new HashMap<String, Integer>());
+
+        when(mockUserServ.getUser()).thenReturn(null);
+
+        when(mockVolDAO.removeVolunteerSignUp(blocktime, user)).thenReturn(false);
+
+        // Invoke
+        boolean response = volService.removeVolunteerSignUp(blocktime);
+
+        // Analyze
+        assertFalse(response);
+
+        when(mockUserServ.getUser()).thenReturn(user);
+        boolean response2 = volService.removeVolunteerSignUp(blocktime);
+        assertFalse(response2);
+
     }
 }
