@@ -24,8 +24,7 @@ public class VolunteerService {
      * the Controller and the FileDAO.
      * 
      * @param volunteerBlockDAO The {@link volunteerBlockDAO Volunteer Board Data
-     *                          Access Object} to
-     *                          perform CRUD operations <br>
+     *                          Access Object} to perform CRUD operations <br>
      *                          This dependency is injected by the Spring Framework
      */
     public VolunteerService(VolunteerBlockDAO volunteerBlockDAO, UserService userService) {
