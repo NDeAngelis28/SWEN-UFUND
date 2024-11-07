@@ -4,7 +4,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import java.util.logging.Logger;
 import java.util.logging.Level;
 import org.springframework.http.ResponseEntity;
@@ -24,8 +23,11 @@ public class DonatorController {
 
     /*
      * Get a donator by name
+     * 
      * @param name The name of the donator
+     * 
      * @return The donator
+     * 
      * @throws IOException if an issue with underlying storage
      */
     @GetMapping("donator/{name}")
@@ -35,7 +37,7 @@ public class DonatorController {
             Donator donator = donatorService.getDonator(name);
             if (donator == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-            }else{
+            } else {
                 return new ResponseEntity<>(donator, HttpStatus.OK);
             }
         } catch (Exception e) {
@@ -46,7 +48,9 @@ public class DonatorController {
 
     /*
      * Get all donators
+     * 
      * @return The donators
+     * 
      * @throws IOException if an issue with underlying storage
      */
     @GetMapping("")
