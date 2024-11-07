@@ -7,6 +7,7 @@ import { NeedService } from '../need.service'; // Service to fetch need data
 import { BasketService } from '../basket.service';
 import { User } from '../user';
 
+
 @Component({
   selector: 'app-need-detail',
   templateUrl: './need-detail.component.html',
@@ -15,6 +16,7 @@ import { User } from '../user';
 export class NeedDetailComponent implements OnInit {
   need: Need | undefined;
   admin: boolean = false;
+  helper: boolean = false;
   showEditNeed: boolean = false; // Track if the edit Need modal should be visible
   errorMessage: String = '';
 
@@ -31,11 +33,14 @@ export class NeedDetailComponent implements OnInit {
       (user: User) => {
         if (user.username == 'admin') {
           this.admin = true;
+        } else {
+          this.helper = true;
         }
       },
       (error) => {
         console.error('Failed to fetch user:', error);
         this.admin = false;
+        this.helper = false;
       }
     );
   }
@@ -44,6 +49,7 @@ export class NeedDetailComponent implements OnInit {
     const name = this.route.snapshot.paramMap.get('name');
     if (name) {
       this.needService.getNeed(name).subscribe((need) => (this.need = need));
+      
     }
   }
 
@@ -55,8 +61,26 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = true;
   }
 
+  
+
   hideEditNeedModal(): void {
     this.showEditNeed = false;
+  }
+
+  addNeedToBasket(): void{
+    if(this.helper){
+      if(this.need){
+        this.basketService.addNeedBasket(this.need).subscribe(
+          (addedNeed) => {
+            console.log('Added Need to basket', addedNeed);
+          }, 
+          (error) =>{
+            console.error("Failed to add to basket", error);
+          }
+
+        )
+      }
+    }
   }
 
   edit(

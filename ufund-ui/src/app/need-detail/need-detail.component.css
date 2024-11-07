@@ -78,6 +78,22 @@ div {
   width: 100%;
   max-width: 150px;
 }
+.add-to-basket{
+  margin-top: 20px;
+  background-color: #007bff;
+  color: #fff;
+  padding: 15px;
+  border-radius: 0.5em;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 150px;
+
+}
 
 .edit-need-button:hover,
 .goback:hover {

@@ -15,7 +15,16 @@
     >
       Edit
     </button>
-  </div>
+
+    <button
+    *ngIf="helper"
+    type="button"
+    
+    (click)="addNeedToBasket()"
+    class="add-to-basket"
+    > Add To Basket
+  </button>
+    </div>
   <button (click)="goBack()" class="goback">Go Back</button>
 </div>
 <div *ngIf="admin && showEditNeed" class="modal">
