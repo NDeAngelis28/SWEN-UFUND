@@ -6,7 +6,10 @@
   "basket" : { }
 }, {
   "username" : "alex",
-  "basket" : { }
+  "basket" : {
+    "Winter Jacket" : 5,
+    "Soup" : 3
+  }
 }, {
   "username" : "n9urngorwngoi",
   "basket" : {
