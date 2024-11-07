@@ -5,6 +5,14 @@
   "username" : "colin",
   "basket" : { }
 }, {
+  "username" : "alex",
+  "basket" : { }
+}, {
+  "username" : "n9urngorwngoi",
+  "basket" : {
+    "Soup" : 1
+  }
+}, {
   "username" : "admin",
   "basket" : { }
 }, {
@@ -12,5 +20,8 @@
   "basket" : { }
 }, {
   "username" : "travis",
+  "basket" : { }
+}, {
+  "username" : "alrx",
   "basket" : { }
 } ]
