@@ -6,6 +6,8 @@ import java.util.logging.Logger;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,10 +34,9 @@ public class VolunteerBoardController {
     /**
      * Creates a REST API controller to reponds to requests
      * 
-     *                         
-     *                          The {@link VolunteerService volunteer service class} to
-     *                         link the DAO to perform CRUD operations <br>
-     *                        This dependency is injected by the Spring Framework
+     * @param volunteerService The {@link VolunteerService volunteer service class}
+     *                         to link the DAO to perform CRUD operations <br>
+     *                         This dependency is injected by the Spring Framework
      */
     public VolunteerBoardController(VolunteerService volunteerService) {
         this.volunteerService = volunteerService;
@@ -46,11 +47,11 @@ public class VolunteerBoardController {
      * 
      * @param block - The {@link VolunteerBlock block} to create
      * 
-     *         
-     * @return ResponseEntity with created {@link VolunteerBlock block} object and HTTP status
+     * @return ResponseEntity with created {@link VolunteerBlock block} object and
+     *         HTTP status
      *         of 201 (CREATED) <br>
-     *         
-     *         ResponseEntity with HTTP status of 409 (CONFLICT) if {@link VolunteerBlock 
+     *         ResponseEntity with HTTP status of 409 (CONFLICT) if
+     *         {@link VolunteerBlock
      *         block} object already exists<br>
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
      *         otherwise
@@ -69,5 +70,27 @@ public class VolunteerBoardController {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    @DeleteMapping("block/{blockTimeKey}")
+    public ResponseEntity<VolunteerBlock> removeVolunteerSignUp(@PathVariable String blockTimeKey) {
+        LOG.info("DELETE /volunteer/block/" + blockTimeKey);
+        int timeslot;
+        try {
+            timeslot = Integer.parseInt(blockTimeKey);
+        } catch (NumberFormatException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        try {
+            if (volunteerService.removeVolunteerSignUp(timeslot)) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
     }
 }

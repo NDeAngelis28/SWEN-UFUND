@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.springframework.stereotype.Component;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 
@@ -16,6 +17,7 @@ import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
 @Component
 public class VolunteerService {
     private VolunteerBlockDAO volunteerBlockDAO;
+    private UserService userService;
 
     /**
      * Constructor for the Volunteer Service Object. It is the intermediate between
@@ -25,7 +27,8 @@ public class VolunteerService {
      *                          Access Object} to perform CRUD operations <br>
      *                          This dependency is injected by the Spring Framework
      */
-    public VolunteerService(VolunteerBlockDAO volunteerBlockDAO) {
+    public VolunteerService(VolunteerBlockDAO volunteerBlockDAO, UserService userService) {
+        this.userService = userService;
         this.volunteerBlockDAO = volunteerBlockDAO;
     }
 
@@ -45,5 +48,23 @@ public class VolunteerService {
             return null;
         }
         return volunteerBlockDAO.createBlock(block);
+    }
+
+    /**
+     * Calls volunteerBlockDAO to remove a volunteer from a
+     * {@linkplain VolunteerBlock block}
+     * 
+     * @param block {@linkplain VolunteerBlock block} to remove volunteer from
+     *
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean removeVolunteerSignUp(int blocktime) throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return false;
+        }
+        return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user.getUsername());
     }
 }
