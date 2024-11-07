@@ -3,6 +3,9 @@ package com.ufund.api.ufundapi.model;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.Tag;
+
+@Tag("Model-tier")
 class DonatorTest {
 
     @Test
@@ -49,7 +52,8 @@ class DonatorTest {
     void testToString() {
         // Arrange
         Donator donator = new Donator("Alice", 100.0);
-        String expectedString = "Need [name=Alice, dontions=100]"; // Note the typo "dontions" matches the original STRING_FORMAT constant
+        Double donation = 100.00;
+        String expectedString = String.format("Need [name=%s, donations=%f]", "Alice", donation.doubleValue());
 
         // Act
         String result = donator.toString();

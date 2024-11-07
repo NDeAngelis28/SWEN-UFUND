@@ -270,6 +270,7 @@ public class UserServiceTest {
         basket.put(need2.getName(), need2.getQuantity());
         basket.put(need3.getName(), need3.getQuantity());
 
+        User bill = new User("Bill", new HashMap<String, Integer>());
         when(mockUserDAO.getBasket()).thenReturn(basket);
         when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
         when(mockCupboardService.getNeed(need2.getName())).thenReturn(need2);
@@ -277,6 +278,7 @@ public class UserServiceTest {
         when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(true);
         when(mockUserDAO.deleteNeed(need2.getName())).thenReturn(true);
         when(mockUserDAO.deleteNeed(need3.getName())).thenReturn(true);
+        when(mockUserDAO.getUser()).thenReturn(bill);
 
         HttpStatus response = userService.checkoutBasket();
 

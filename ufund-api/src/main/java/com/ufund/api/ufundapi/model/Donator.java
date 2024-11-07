@@ -10,7 +10,7 @@ import java.math.RoundingMode;
 public class Donator {
     String name;
     Double donations;
-    static final String STRING_FORMAT = "Need [name=%s, dontions=%d]";
+    static final String STRING_FORMAT = "Need [name=%s, donations=%f]";
 
     /*
      * Constructor for Donator
@@ -65,6 +65,6 @@ public class Donator {
 
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, name, donations);
+        return String.format(STRING_FORMAT, name, donations.doubleValue());
     }
 }
