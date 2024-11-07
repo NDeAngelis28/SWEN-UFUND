@@ -78,8 +78,7 @@ export class LoginComponent {
   }
 
   logOut() {
-    this.basketService.logOut().subscribe();
-    this.loggedIn = false;
+    this.basketService.logOut().subscribe((response) => {    this.loggedIn = false;    });
     this.appComponent.current_user = "Not logged in";
   }
 }

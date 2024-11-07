@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.persistence;
 
 import com.ufund.api.ufundapi.model.Donator;
 import java.io.IOException;
+
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -31,6 +31,7 @@ public class UserServiceTest {
     private UserService userService;
     private UserDAO mockUserDAO;
     private CupboardService mockCupboardService;
+    private DonatorService mockDonationService;
 
     /**
      * Before each test, create a new UserService object and inject a mock UserDAO
@@ -39,7 +40,8 @@ public class UserServiceTest {
     public void setupUserController() {
         mockUserDAO = mock(UserDAO.class);
         mockCupboardService = mock(CupboardService.class);
-        userService = new UserService(mockUserDAO, mockCupboardService);
+        mockDonationService = mock(DonatorService.class);
+        userService = new UserService(mockUserDAO, mockCupboardService, mockDonationService);
     }
 
     @Test
@@ -268,6 +270,7 @@ public class UserServiceTest {
         basket.put(need2.getName(), need2.getQuantity());
         basket.put(need3.getName(), need3.getQuantity());
 
+        User bill = new User("Bill", new HashMap<String, Integer>());
         when(mockUserDAO.getBasket()).thenReturn(basket);
         when(mockCupboardService.getNeed(need1.getName())).thenReturn(need1);
         when(mockCupboardService.getNeed(need2.getName())).thenReturn(need2);
@@ -275,6 +278,7 @@ public class UserServiceTest {
         when(mockUserDAO.deleteNeed(need1.getName())).thenReturn(true);
         when(mockUserDAO.deleteNeed(need2.getName())).thenReturn(true);
         when(mockUserDAO.deleteNeed(need3.getName())).thenReturn(true);
+        when(mockUserDAO.getUser()).thenReturn(bill);
 
         HttpStatus response = userService.checkoutBasket();
 
@@ -317,5 +321,60 @@ public class UserServiceTest {
         // Fails because need = null
         assertEquals(HttpStatus.CONFLICT, responseNeedBad);
         // End
+    }
+
+    @Test
+    public void testEditBasketNeedSuccess() throws IOException {
+        Need need = new Need("Dog Food", 9.99, 10, "Food", "Tasty");
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+        Need replaceNeed = new Need("Dog Food", 9.99, 2, "Food", "Tasty");
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need.getName(), need.getQuantity());
+        basket.put(need1.getName(), need1.getQuantity() - 5);
+        basket.put(need2.getName(), need2.getQuantity() - 199);
+        basket.put(need3.getName(), need3.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(replaceNeed.getName())).thenReturn(need);
+        when(mockUserDAO.editBasketNeed(replaceNeed)).thenReturn(true);
+        boolean response = userService.editBasketNeed(replaceNeed);
+        assertEquals(replaceNeed.getName(), need.getName());
+        assertTrue(replaceNeed.getQuantity() < need.getQuantity());
+        assertTrue(response);
+    }
+
+    @Test
+    public void testEditBasketNeedFail() throws IOException {
+        Need need = new Need("Dog Food", 9.99, 10, "Food", "Tasty");
+        Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
+        Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
+        Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
+        Need replaceNeed = new Need("Dog Food", 9.99, 12, "Food", "Tasty");
+
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put(need.getName(), need.getQuantity());
+        basket.put(need1.getName(), need1.getQuantity() - 5);
+        basket.put(need2.getName(), need2.getQuantity() - 199);
+        basket.put(need3.getName(), need3.getQuantity());
+
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockCupboardService.getNeed(replaceNeed.getName())).thenReturn(null);
+
+        boolean response1 = userService.editBasketNeed(replaceNeed);
+        assertFalse(response1);
+
+        basket.remove(need.getName());
+        when(mockUserDAO.getBasket()).thenReturn(basket);
+        when(mockUserDAO.editBasketNeed(replaceNeed)).thenReturn(false);
+        boolean response3 = userService.editBasketNeed(replaceNeed);
+        assertFalse(response3);
+
+        when(mockCupboardService.getNeed(replaceNeed.getName())).thenReturn(need);
+        boolean response2 = userService.editBasketNeed(replaceNeed);
+        assertFalse(response2);
+
     }
 }

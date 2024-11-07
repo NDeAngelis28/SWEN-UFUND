@@ -240,4 +240,29 @@ public class UserFileDAOTest {
         boolean result = userFileDAO.clearBasket();
         assertFalse(result);
     }
+
+    @Test
+    public void testEditBasketNeedPass() throws IOException {
+        userFileDAO.user = user1;
+        userFileDAO.basket = user1.getBasket();
+        Need soupReplace = new Need("Soup", 10, 15, "Food", "desc");
+
+        boolean result = userFileDAO.editBasketNeed(soupReplace);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testEditBasketNeedFail() throws IOException {
+        userFileDAO.user = null;
+        userFileDAO.basket = user1.getBasket();
+        Need soupReplace = new Need("Soup", 10, 15, "Food", "desc");
+
+        boolean result = userFileDAO.editBasketNeed(soupReplace);
+        assertFalse(result);
+
+        userFileDAO.user = user1;
+        userFileDAO.basket = user2.getBasket();
+        boolean result2 = userFileDAO.editBasketNeed(soupReplace);
+        assertFalse(result2);
+    }
 }

@@ -1,6 +1,7 @@
 package com.ufund.api.ufundapi.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -53,13 +54,38 @@ public class VolunteerServiceTest {
     public void testCreateBlockFailed() throws IOException {
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
+        VolunteerBlock blockLowMax = new VolunteerBlock(20241105, 15, 0, null);
+        VolunteerBlock blockLowTime = new VolunteerBlock(20241105, -5, 5, null);
+        VolunteerBlock blockHighTime = new VolunteerBlock(20241105, 30, 5, null);
 
+        // Start
         when(mockVolDAO.createBlock(block)).thenReturn(null);
-
         // Invoke
         VolunteerBlock response = volService.createBlock(block);
+        // End
+
+        // Start
+        when(mockVolDAO.createBlock(blockLowMax)).thenReturn(null);
+        // Invoke
+        VolunteerBlock responseLowMax = volService.createBlock(blockLowMax);
+        // End
+
+        // Start
+        when(mockVolDAO.createBlock(blockLowTime)).thenReturn(null);
+        // Invoke
+        VolunteerBlock responseLowTime = volService.createBlock(blockLowTime);
+        // End
+
+        // Start
+        when(mockVolDAO.createBlock(blockHighTime)).thenReturn(null);
+        // Invoke
+        VolunteerBlock responseHighTime = volService.createBlock(blockHighTime);
+        // End
 
         // Analyze
-        assertEquals(null, response);
+        assertNull(response);
+        assertNull(responseLowMax);
+        assertNull(responseLowTime);
+        assertNull(responseHighTime);
     }
 }

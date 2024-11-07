@@ -12,9 +12,9 @@ import { User } from './user';
 })
 export class BasketService {
   private notifySource = new Subject<void>();
+  private notifyCheckoutSource = new Subject<void>();  
   notify$ = this.notifySource.asObservable();
-  private basketCountSource = new BehaviorSubject<number>(0);
-  basketCount$ = this.basketCountSource.asObservable();
+  notifyCheckout$ = this.notifyCheckoutSource.asObservable();
 
   private basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
@@ -26,21 +26,29 @@ export class BasketService {
     this.notifySource.next();
   }
 
-  updateBasketCount(newCount: number): void {
-    this.basketCountSource.next(newCount);
-  }
-
-  // Get the current basket count
-  getCurrentBasketCount(): number {
-    return this.basketCountSource.getValue();
+  notifyCheckout() {
+    this.notifyCheckoutSource.next();
   }
 
   addNeedBasket(need: Need): Observable<Need> {
     const url = `${this.basketUrl}/need`;
-
+    const failedNeed: Need = {
+      name: 'Failed',
+      cost: 0,
+      quantity: 0,
+      type: 'Failed',
+      description: 'Failed'
+    };
     return this.http
       .post<Need>(url, need, this.httpOptions)
-      .pipe(catchError(this.handleError<Need>('addNeedBasket')));
+      .pipe(catchError(this.handleError<Need>('addNeedBasket', failedNeed)));
+  }
+
+  editBasketNeed(need: Need): Observable<User> {
+    const url = `${this.basketUrl}/edit`;
+
+    return this.http.put<User>(url, need, this.httpOptions)
+    .pipe(catchError(this.handleError<User>('editBasketNeed')));
   }
 
   logIn(username: String): Observable<User> {

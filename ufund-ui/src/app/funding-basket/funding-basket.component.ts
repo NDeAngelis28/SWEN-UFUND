@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Need } from '../need';
 import { BasketService } from '../basket.service';
+import { NeedService } from '../need.service';
 
 @Component({
   selector: 'app-basket',
@@ -10,8 +11,10 @@ import { BasketService } from '../basket.service';
 export class FundingBasketComponent implements OnInit {
   basket: Need[] = [];
   selectedNeed: Need | null = null; // Track the selected need for modal
+  quantityToSet: number = 1; // Track quantity to add
+  editErrorMessage: string = ''; // Error message for Helpers
 
-  constructor(private basketService: BasketService) {}
+  constructor(private basketService: BasketService, private needService: NeedService) {}
 
   ngOnInit(): void {
     this.getBasket();
@@ -25,16 +28,81 @@ export class FundingBasketComponent implements OnInit {
   getBasket(): void {
     this.basketService.getBasket().subscribe((basket) => {
       this.basket = basket;
-      const basketCount = this.basket.length;
-      // Notify Checkout component to update
-      this.basketService.updateBasketCount(basketCount);
     });
   }
 
+  editBasketNeed(need: Need, quantity: number): void {
+    if (quantity < 0 || quantity > need.quantity) {
+      this.editErrorMessage = 'INVALID QUANTITY';
+      return;
+    } else if (quantity == 0) {
+      this.removeFromBasket(need);
+    } else {
+      need.quantity = quantity;
+      this.basketService.editBasketNeed(need).subscribe(
+        response => {
+          this.basketService.notifyBasket();
+          this.basketService.notifyCheckout();
+        },
+        error => {
+          // Handle error response here
+          console.error('Error editing basket need:', error);
+        }
+      );
+      }
+    this.selectedNeed = null;
+  }
+
+  showEditModal(need: Need): void {
+    this.quantityToSet = need.quantity;
+    this.needService.getNeed(need.name).subscribe((cupboardNeed) => {
+      if (cupboardNeed == null) {
+        this.selectedNeed = need;
+      } else {
+        this.selectedNeed = cupboardNeed;
+      }
+    });
+  }
+
+  cancel(): void {
+    this.selectedNeed = null; // Hide modal without adding
+  }
+
   removeFromBasket(need: Need): void {
-    this.basket = this.basket.filter((h) => h !== need);
-    this.basketService.removeFromBasket(need.name).subscribe();
-    const basketCount = this.basket.length;
-    this.basketService.updateBasketCount(basketCount);
+    this.basketService.removeFromBasket(need.name).subscribe((response) => {
+      this.basketService.notifyBasket();
+      this.basketService.notifyCheckout();  
+    });
+    this.basket = this.basket.filter((h) => h.name !== need.name);
+  }
+
+  increaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToSet < 0) {
+      this.quantityToSet = 0;
+    } else if (this.quantityToSet < this.selectedNeed.quantity) {
+      this.quantityToSet++;
+    } else {
+      this.quantityToSet = this.selectedNeed.quantity;
+    }
+    this.editErrorMessage = '';
+  }
+
+  decreaseValue() {
+    if (this.selectedNeed == null) {
+      return;
+    }
+    if (this.quantityToSet > 0) {
+      if (this.quantityToSet > this.selectedNeed.quantity) {
+        this.quantityToSet = this.selectedNeed.quantity;
+      } else {
+        this.quantityToSet--;
+      }
+    } else {
+      this.quantityToSet = 0;
+    }
+    this.editErrorMessage = '';
   }
 }

@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.controller;
 import com.ufund.api.ufundapi.model.Donator;
 import com.ufund.api.ufundapi.service.DonatorService;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -15,6 +16,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@Tag("Controller-tier")
 class DonatorControllerTest {
 
     private MockMvc mockMvc;
@@ -39,7 +41,7 @@ class DonatorControllerTest {
         when(donatorService.getDonator(name)).thenReturn(donator);
 
         // Act & Assert
-        mockMvc.perform(get("/donator/donator/{name}", name)
+        mockMvc.perform(get("/donator/{name}", name)
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value(name))
@@ -55,7 +57,7 @@ class DonatorControllerTest {
         when(donatorService.getDonator(name)).thenReturn(null);
 
         // Act & Assert
-        mockMvc.perform(get("/donator/donator/{name}", name)
+        mockMvc.perform(get("/donator/{name}", name)
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNotFound());
 
@@ -69,7 +71,7 @@ class DonatorControllerTest {
         when(donatorService.getDonator(name)).thenThrow(new RuntimeException("Internal error"));
 
         // Act & Assert
-        mockMvc.perform(get("/donator/donator/{name}", name)
+        mockMvc.perform(get("/donator/{name}", name)
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isInternalServerError());
 

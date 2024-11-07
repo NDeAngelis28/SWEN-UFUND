@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.service;
 import com.ufund.api.ufundapi.persistence.DonatorDAO;
 import com.ufund.api.ufundapi.model.Donator;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -13,7 +14,7 @@ import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-
+@Tag("Service-tier")
 class DonatorServiceTest {
 
     @Mock
@@ -61,8 +62,8 @@ class DonatorServiceTest {
     void testGetDonators_Success() throws IOException {
         // Arrange
         Donator[] expectedDonators = {
-            new Donator("Alice", 50.0),
-            new Donator("Bob", 75.0)
+                new Donator("Alice", 50.0),
+                new Donator("Bob", 75.0)
         };
         when(donatorDao.getDonators()).thenReturn(expectedDonators);
 
