@@ -21,6 +21,7 @@ import com.ufund.api.ufundapi.persistence.UserDAO;
 public class UserService {
     private UserDAO userDAO;
     private CupboardService cupboardService;
+    private DonatorService donatorService;
 
     /**
      * Constructor for the User Service Object. It is the intermediate between
@@ -30,9 +31,10 @@ public class UserService {
      *                perform CRUD operations <br>
      *                This dependency is injected by the Spring Framework
      */
-    public UserService(UserDAO userDAO, CupboardService cupboardService) {
+    public UserService(UserDAO userDAO, CupboardService cupboardService, DonatorService donatorService) {
         this.userDAO = userDAO;
         this.cupboardService = cupboardService;
+        this.donatorService = donatorService;
     }
 
     /**
@@ -193,7 +195,7 @@ public class UserService {
             cupboardService.updateNeed(need);
         }
 
-        donatorService.incrementDonationTotal(userDAO.getUser().getUsername(), total);
+        donatorService.updateDonator(userDAO.getUser().getUsername(), total);
         userDAO.clearBasket();
         return HttpStatus.OK;
     }

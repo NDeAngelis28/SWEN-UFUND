@@ -31,6 +31,7 @@ public class UserServiceTest {
     private UserService userService;
     private UserDAO mockUserDAO;
     private CupboardService mockCupboardService;
+    private DonatorService mockDonationService;
 
     /**
      * Before each test, create a new UserService object and inject a mock UserDAO
@@ -39,7 +40,8 @@ public class UserServiceTest {
     public void setupUserController() {
         mockUserDAO = mock(UserDAO.class);
         mockCupboardService = mock(CupboardService.class);
-        userService = new UserService(mockUserDAO, mockCupboardService);
+        mockDonationService = mock(DonatorService.class);
+        userService = new UserService(mockUserDAO, mockCupboardService, mockDonationService);
     }
 
     @Test
