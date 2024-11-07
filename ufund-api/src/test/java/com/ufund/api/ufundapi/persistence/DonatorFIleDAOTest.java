@@ -24,7 +24,7 @@ class DonatorFileDAOTest {
     @InjectMocks
     private DonatorFileDAO donatorFileDAO;
 
-    @Value("${donator.file}")
+    @Value("${donations.file}")
     private String filename;
 
     @BeforeEach

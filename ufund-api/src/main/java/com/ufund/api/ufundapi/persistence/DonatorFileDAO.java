@@ -27,7 +27,7 @@ public class DonatorFileDAO implements DonatorDAO {
      * @param filename  The name of the file
      * @param objMapper The {@link ObjectMapper object mapper}
      */
-    public DonatorFileDAO(@Value("${donator.file}") String filename, ObjectMapper objMapper) throws IOException {
+    public DonatorFileDAO(@Value("${donations.file}") String filename, ObjectMapper objMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objMapper;
         load();
