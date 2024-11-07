@@ -2,15 +2,19 @@ package com.ufund.api.ufundapi.persistence;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -76,5 +80,55 @@ public class VolunteerBlockFileDAOTest {
                 "Unexpected exception thrown");
 
         assertNull(result); // Expecting null as the event already exists
+    }
+
+    // Test for successful removal of a volunteer
+    @Test
+    public void testRemoveVolunteerSignUp() {
+        User user = new User("Travis", new HashMap<String, Integer>());
+
+        int date = 20241108;
+        int startTime = 12;
+        int maxVols = 3;
+        String[] signedUp = new String[1];
+        signedUp[0] = user.getUsername();
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        volFileDAO.blocksMap.put(date * 100 + startTime, newVolunteerBlock);
+        assertTrue(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
+        assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
+
+        boolean result = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user),
+                "Unexpected exception thrown");
+
+        assertTrue(result);
+        assertFalse(volFileDAO.blocksMap.get(date * 100 + startTime).isSignedUp(user.getUsername()));
+    }
+
+    // Test for failure when removing a volunteer
+    @Test
+    public void testRemoveVolunteerSignUpFail() {
+        User user = new User("Travis", new HashMap<String, Integer>());
+
+        int date = 20241108;
+        int startTime = 12;
+        int maxVols = 3;
+        String[] signedUp = { "bill", "cliff" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        volFileDAO.blocksMap.put(date * 100 + startTime, newVolunteerBlock);
+
+        assertFalse(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
+        assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
+
+        boolean result = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user),
+                "Unexpected exception thrown");
+
+        assertFalse(result);
+
+        boolean result2 = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime + 50, user),
+                "Unexpected exception thrown");
+
+        assertFalse(result2);
     }
 }
