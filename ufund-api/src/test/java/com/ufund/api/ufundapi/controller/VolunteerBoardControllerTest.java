@@ -83,7 +83,7 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testRemoveVolunteer() throws IOException { // createNeed may throw IOException
+    public void testRemoveVolunteer() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
@@ -97,7 +97,7 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testRemoveVolunteerFailed() throws IOException { // createNeed may throw IOException
+    public void testRemoveVolunteerFailed() throws IOException {
         // Setup
         String timefake = "2024201204sad";
 
@@ -115,12 +115,11 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testRemoveVolunteerHandleException() throws IOException { // createNeed may throw IOException
+    public void testRemoveVolunteerHandleException() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
 
-        // When createBlock is called on the Mock Vol Service, throw an IOException
         doThrow(new IOException()).when(mockVolService).removeVolunteerSignUp(timedate);
 
         // Invoke
