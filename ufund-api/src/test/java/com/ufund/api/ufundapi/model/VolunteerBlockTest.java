@@ -144,4 +144,15 @@ public class VolunteerBlockTest {
         assertFalse(block1.equals(blockDifferentVolunteers)); // Different volunteers
     }
 
+    @Test
+    public void testRemoveVolunteer() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp = { "bill", "cliff", "travis" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+
+        newVolunteerBlock.removeVolunteerSignUp("travis");
+    }
 }
