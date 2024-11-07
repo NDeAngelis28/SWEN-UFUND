@@ -305,4 +305,30 @@ public class UserControllerTest {
 
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
+
+    @Test
+    public void testEditBasketNeedSuccess() throws IOException {
+        Need need = new Need("Food", 10.1, 10, "Food", "description");
+        when(mockUserService.editBasketNeed(need)).thenReturn(true);
+
+        ResponseEntity<User> response = userController.editBasketNeed(need);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testEditBasketNeedFail() throws IOException {
+        Need need = new Need("Food", 10.1, 10, "Food", "description");
+        when(mockUserService.editBasketNeed(need)).thenReturn(false);
+
+        ResponseEntity<User> responseFail = userController.editBasketNeed(need);
+
+        assertEquals(HttpStatus.BAD_REQUEST, responseFail.getStatusCode());
+
+        when(mockUserService.editBasketNeed(need)).thenThrow(IOException.class);
+
+        ResponseEntity<User> responseError = userController.editBasketNeed(need);
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, responseError.getStatusCode());
+    }
 }
