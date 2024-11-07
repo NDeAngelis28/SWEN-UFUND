@@ -61,10 +61,7 @@ public class DonatorFileDAO implements DonatorDAO {
     }
 
     /**
-     * Get the donators
-     * 
-     * @return The donators
-     * @throws IOException if an issue with underlying storage
+     ** {@inheritDoc}
      */
     @Override
     public Donator[] getDonators() throws IOException {
@@ -75,11 +72,7 @@ public class DonatorFileDAO implements DonatorDAO {
     }
 
     /**
-     * Get a donator
-     * 
-     * @param name The name of the donator
-     * @return The donator
-     * @throws IOException if an issue with underlying storage
+     ** {@inheritDoc}
      */
     @Override
     public Donator getDonator(String name) throws IOException {
@@ -89,11 +82,7 @@ public class DonatorFileDAO implements DonatorDAO {
     }
 
     /**
-     * Update a donator
-     * 
-     * @param name     The name of the donator
-     * @param donation The donation amount
-     * @throws IOException if an issue with underlying storage
+     ** {@inheritDoc}
      */
     @Override
     public void updateDonator(String name, Double donation) throws IOException {
