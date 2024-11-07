@@ -1,6 +1,8 @@
 package com.ufund.api.ufundapi.model;
 // @Author Colin Cannell
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /*
  * Donator class
@@ -8,20 +10,25 @@ package com.ufund.api.ufundapi.model;
 public class Donator {
     String name;
     Double donations;
-    static final String STRING_FORMAT = "Need [name=%s, dontions=%d]";
+    static final String STRING_FORMAT = "Need [name=%s, donations=%f]";
 
     /*
      * Constructor for Donator
+     * 
      * @param name The name of the donator
+     * 
      * @param donations The amount of donations
      */
     public Donator(String name, Double donations) {
         this.name = name;
-        this.donations = donations;
+
+        BigDecimal roundedDono = new BigDecimal(donations).setScale(2, RoundingMode.HALF_UP);
+        this.donations = roundedDono.doubleValue();
     }
 
     /*
      * Get the name of the donator
+     * 
      * @return The name of the donator
      */
     public String getName() {
@@ -30,6 +37,7 @@ public class Donator {
 
     /*
      * Get the amount of donations
+     * 
      * @return The amount of donations
      */
     public Double getDonations() {
@@ -38,14 +46,17 @@ public class Donator {
 
     /*
      * Set the amount of donations
-     * @param donations The amount of donations
+     * 
+     * @param donations The amount donated
      */
     public void setDonations(Double donations) {
-        this.donations = donations;
+        BigDecimal roundedDono = new BigDecimal(donations).setScale(2, RoundingMode.HALF_UP);
+        this.donations = roundedDono.doubleValue();
     }
 
     /*
      * Set the name of the donator
+     * 
      * @param name The name of the donator
      */
     public void setName(String name) {
@@ -54,6 +65,6 @@ public class Donator {
 
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, name, donations);
+        return String.format(STRING_FORMAT, name, donations.doubleValue());
     }
 }

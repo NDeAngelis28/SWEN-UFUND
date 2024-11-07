@@ -30,9 +30,9 @@ public class DonatorController {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    @GetMapping("donator/{name}")
+    @GetMapping("{name}")
     public ResponseEntity<Donator> getDonator(@PathVariable String name) {
-        LOG.info("GET /donator?name=" + name);
+        LOG.info("GET /donator/" + name);
         try {
             Donator donator = donatorService.getDonator(name);
             if (donator == null) {
@@ -55,7 +55,7 @@ public class DonatorController {
      */
     @GetMapping("")
     public ResponseEntity<Donator[]> getDonators() {
-        LOG.info("GET /donator/all");
+        LOG.info("GET /donator");
         try {
             Donator[] donators = donatorService.getDonators();
             return new ResponseEntity<>(donators, HttpStatus.OK);

@@ -237,6 +237,17 @@ public class UserController {
         }
     }
 
+    /*
+     * Checks out all the {@linkplain Need needs} in the basket.
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     * ResponseEntity with HTTP status of 400 (BAD REQUEST) if the user is not
+     * signed in
+     * ResponseEntity with HTTP status 409 (CONFLICT) if the needs are no longer in
+     * the cupboard or invalid quantity<br>
+     * 
+     * ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
+     */
     @PutMapping("checkout")
     public ResponseEntity<User> checkoutBasket() {
         LOG.info("PUT /basket/checkout");
@@ -244,6 +255,31 @@ public class UserController {
             HttpStatus status = userService.checkoutBasket();
             return new ResponseEntity<>(status);
 
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /*
+     * Updates the amount of a {@linkplain Need need} in the basket.
+     *
+     * @param need - The {@link Need need} to update the value of.
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     * ResponseEntity with HTTP status of 404 (NOT FOUND) if the need does not exist
+     * <br>
+     * ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) otherwise
+     */
+    @PutMapping("edit")
+    public ResponseEntity<User> editBasketNeed(@RequestBody Need need) {
+        LOG.info("PUT /basket/edit " + need);
+        try {
+            if (userService.editBasketNeed(need)) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
