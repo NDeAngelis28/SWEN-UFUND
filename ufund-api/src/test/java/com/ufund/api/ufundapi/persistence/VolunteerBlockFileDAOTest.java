@@ -98,7 +98,8 @@ public class VolunteerBlockFileDAOTest {
         assertTrue(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
         assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
 
-        boolean result = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user),
+        boolean result = assertDoesNotThrow(
+                () -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user.getUsername()),
                 "Unexpected exception thrown");
 
         assertTrue(result);
@@ -121,12 +122,14 @@ public class VolunteerBlockFileDAOTest {
         assertFalse(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
         assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
 
-        boolean result = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user),
+        boolean result = assertDoesNotThrow(
+                () -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime, user.getUsername()),
                 "Unexpected exception thrown");
 
         assertFalse(result);
 
-        boolean result2 = assertDoesNotThrow(() -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime + 50, user),
+        boolean result2 = assertDoesNotThrow(
+                () -> volFileDAO.removeVolunteerSignUp(date * 100 + startTime + 50, user.getUsername()),
                 "Unexpected exception thrown");
 
         assertFalse(result2);

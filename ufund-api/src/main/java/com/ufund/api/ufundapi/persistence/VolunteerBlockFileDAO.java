@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 /**
@@ -126,14 +125,14 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     }
 
     @Override
-    public boolean removeVolunteerSignUp(int blockTimeKey, User user) throws IOException {
+    public boolean removeVolunteerSignUp(int blockTimeKey, String username) throws IOException {
         synchronized (blocksMap) {
             if (blocksMap.containsKey(blockTimeKey)) {
                 VolunteerBlock block = blocksMap.get(blockTimeKey);
-                if (!block.isSignedUp(user.getUsername())) {
+                if (!block.isSignedUp(username)) {
                     return false;
                 }
-                block.removeVolunteerSignUp(user.getUsername());
+                block.removeVolunteerSignUp(username);
             } else {
                 return false;
             }

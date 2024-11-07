@@ -66,6 +66,6 @@ public class VolunteerService {
         if (user == null) {
             return false;
         }
-        return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user);
+        return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user.getUsername());
     }
 }

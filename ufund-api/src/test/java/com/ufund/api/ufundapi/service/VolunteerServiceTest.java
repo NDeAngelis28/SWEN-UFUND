@@ -100,7 +100,7 @@ public class VolunteerServiceTest {
         User user = new User("Travis", new HashMap<String, Integer>());
         when(mockUserServ.getUser()).thenReturn(user);
 
-        when(mockVolDAO.removeVolunteerSignUp(blocktime, user)).thenReturn(true);
+        when(mockVolDAO.removeVolunteerSignUp(blocktime, user.getUsername())).thenReturn(true);
 
         // Invoke
         boolean response = volService.removeVolunteerSignUp(blocktime);
@@ -117,7 +117,7 @@ public class VolunteerServiceTest {
 
         when(mockUserServ.getUser()).thenReturn(null);
 
-        when(mockVolDAO.removeVolunteerSignUp(blocktime, user)).thenReturn(false);
+        when(mockVolDAO.removeVolunteerSignUp(blocktime, user.getUsername())).thenReturn(false);
 
         // Invoke
         boolean response = volService.removeVolunteerSignUp(blocktime);
