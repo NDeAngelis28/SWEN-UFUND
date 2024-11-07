@@ -1,7 +1,6 @@
 package com.ufund.api.ufundapi.model;
 // @Author Colin Cannell
 
-
 /*
  * Donator class
  */
@@ -12,7 +11,9 @@ public class Donator {
 
     /*
      * Constructor for Donator
+     * 
      * @param name The name of the donator
+     * 
      * @param donations The amount of donations
      */
     public Donator(String name, Double donations) {
@@ -22,6 +23,7 @@ public class Donator {
 
     /*
      * Get the name of the donator
+     * 
      * @return The name of the donator
      */
     public String getName() {
@@ -30,6 +32,7 @@ public class Donator {
 
     /*
      * Get the amount of donations
+     * 
      * @return The amount of donations
      */
     public Double getDonations() {
@@ -38,6 +41,7 @@ public class Donator {
 
     /*
      * Set the amount of donations
+     * 
      * @param donations The amount of donations
      */
     public void setDonations(Double donations) {
@@ -46,6 +50,7 @@ public class Donator {
 
     /*
      * Set the name of the donator
+     * 
      * @param name The name of the donator
      */
     public void setName(String name) {
