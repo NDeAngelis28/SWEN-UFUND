@@ -212,7 +212,9 @@ public class UserService {
     public boolean editBasketNeed(Need need) throws IOException {
         Need cupboardNeed = cupboardService.getNeed(need.getName());
         if (cupboardNeed == null && userDAO.getBasket().containsKey(need.getName())) {
-            userDAO.editBasketNeed(need);
+            return userDAO.editBasketNeed(need);
+        } else if (cupboardNeed == null) {
+            return false;
         }
         if (need.getQuantity() > cupboardNeed.getQuantity()) {
             return false;
