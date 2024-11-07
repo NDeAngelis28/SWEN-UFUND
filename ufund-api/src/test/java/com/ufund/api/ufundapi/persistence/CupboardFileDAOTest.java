@@ -32,7 +32,7 @@ public class CupboardFileDAOTest {
     ObjectMapper mockObjectMapper;
 
     @BeforeEach
-    public void setupHeroFileDAO() throws IOException {
+    public void setupCupboardFileDAO() throws IOException {
         mockObjectMapper = mock(ObjectMapper.class);
         testNeeds = new Need[3];
         testNeeds[0] = new Need("PetFood", 5, 1, "food", "description");
@@ -42,7 +42,7 @@ public class CupboardFileDAOTest {
         testNeeds[2] = new Need("Jacket", 20, 1, "clothing", "description");
 
         // When the object mapper is supposed to read from the file
-        // the mock object mapper will return the hero array above
+        // the mock object mapper will return the cupboard array above
         when(mockObjectMapper
                 .readValue(new File("doesnt_matter.txt"), Need[].class))
                 .thenReturn(testNeeds);
@@ -193,7 +193,7 @@ public class CupboardFileDAOTest {
         // exception was raised during JSON object deseerialization
         // into Java objects
         // When the Mock Object Mapper readValue method is called
-        // from the HeroFileDAO load method, an IOException is
+        // from the CupboardFileDAO load method, an IOException is
         // raised
         doThrow(new IOException())
                 .when(mockObjectMapper)
