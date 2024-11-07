@@ -40,6 +40,10 @@ public class VolunteerService {
      * @throws IOException if an issue with underlying storage
      */
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
+        // Catch invalid volunteer block details
+        if (block.getMaxVols() < 1 || block.getStartTime() < 0 || block.getStartTime() > 23) {
+            return null;
+        }
         return volunteerBlockDAO.createBlock(block);
     }
 }
