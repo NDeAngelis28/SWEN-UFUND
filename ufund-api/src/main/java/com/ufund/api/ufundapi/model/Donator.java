@@ -15,9 +15,7 @@ public class Donator {
     /*
      * Constructor for Donator
      * 
-     * 
      * @param name The name of the donator
-     * 
      * 
      * @param donations The amount of donations
      */
@@ -30,7 +28,6 @@ public class Donator {
 
     /*
      * Get the name of the donator
-     * 
      * 
      * @return The name of the donator
      */
