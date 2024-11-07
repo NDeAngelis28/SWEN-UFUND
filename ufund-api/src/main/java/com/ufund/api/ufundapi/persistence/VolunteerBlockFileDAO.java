@@ -19,11 +19,12 @@ import com.ufund.api.ufundapi.model.VolunteerBlock;
  * this class and injects the instance into other classes as needed
  * 
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Travis Brown tmb5932
  */
 @Component
 public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     // Local cache of block objects, to avoid reading from file each time
-    HashMap<Integer, VolunteerBlock> blocksMap; //date-time integer for key
+    HashMap<Integer, VolunteerBlock> blocksMap; // date-time integer for key
 
     // Provides conversion between Need objects and JSON text format
     private ObjectMapper objectMapper;
@@ -64,8 +65,8 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
 
         for (VolunteerBlock block : blockArray) {
             // create an ID format YYYYMMDDTT
-            int id = block.getDate()*100 + block.getStartTime();
-            blocksMap.put(id, block); //put it in the hash map
+            int id = block.getDate() * 100 + block.getStartTime();
+            blocksMap.put(id, block); // put it in the hash map
         }
         return true;
     }
@@ -114,10 +115,10 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     @Override
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
         synchronized (blocksMap) {
-            if (blocksMap.containsKey(block.getDate()*100 + block.getStartTime())) {
+            if (blocksMap.containsKey(block.getDate() * 100 + block.getStartTime())) {
                 return null;
             }
-            blocksMap.put(block.getDate()*100 + block.getStartTime(), block);
+            blocksMap.put(block.getDate() * 100 + block.getStartTime(), block);
             save(); // May throw IOException
             return block;
         }

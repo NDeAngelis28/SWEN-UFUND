@@ -21,6 +21,7 @@ import com.ufund.api.ufundapi.service.VolunteerService;
  * API method handler to the Spring framework
  * 
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Travis Brown tmb5932
  */
 @RestController
 @RequestMapping("volunteer")
@@ -31,8 +32,9 @@ public class VolunteerBoardController {
     /**
      * Creates a REST API controller to reponds to requests
      * 
-     * @param volunteerService The {@link VolunteerService volunteer service class} to
-     *                        link the DAO to perform CRUD operations <br>
+     *                         
+     *                          The {@link VolunteerService volunteer service class} to
+     *                         link the DAO to perform CRUD operations <br>
      *                        This dependency is injected by the Spring Framework
      */
     public VolunteerBoardController(VolunteerService volunteerService) {
@@ -44,8 +46,10 @@ public class VolunteerBoardController {
      * 
      * @param block - The {@link VolunteerBlock block} to create
      * 
+     *         
      * @return ResponseEntity with created {@link VolunteerBlock block} object and HTTP status
      *         of 201 (CREATED) <br>
+     *         
      *         ResponseEntity with HTTP status of 409 (CONFLICT) if {@link VolunteerBlock 
      *         block} object already exists<br>
      *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)

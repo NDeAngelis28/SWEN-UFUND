@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Represents a VolunteerBlock entity
  * 
  * @author Nick DeAngelis ndd7026
+ * @author Travis Brown tmb5932
  */
 public class VolunteerBlock {
     // Package private for tests
