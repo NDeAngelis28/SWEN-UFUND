@@ -6,7 +6,7 @@ import { Need } from '../need';
 import { NeedService } from '../need.service'; // Service to fetch need data
 import { BasketService } from '../basket.service';
 import { User } from '../user';
-import { showAddNeedModal} from '../cupboard.componet'
+
 
 
 @Component({
@@ -71,16 +71,7 @@ export class NeedDetailComponent implements OnInit {
   addNeedToBasket(): void{
     if(this.helper){
       if(this.need){
-        showAddNeedModal()(
-          (addedNeed) => {
-            
-            console.log('Added Need to basket', addedNeed);
-          }, 
-          (error) =>{
-            console.error("Failed to add to basket", error);
-          }
-
-        )
+        
       }
     }
   }

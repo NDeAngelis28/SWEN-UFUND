@@ -156,6 +156,7 @@ export class CupboardComponent implements OnInit {
     this.showAddNeed = true;
   }
 
+
   hideAddNeedModal(): void {
     this.showAddNeed = false;
   }
@@ -247,4 +248,5 @@ export class CupboardComponent implements OnInit {
       this.searchCupboard(); // Re-apply search filter based on updated button
     }
   }
+
 }
