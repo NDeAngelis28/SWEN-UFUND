@@ -26,7 +26,7 @@ public interface VolunteerBlockDAO {
      VolunteerBlock createBlock(VolunteerBlock volunteerBlock) throws IOException;
 
      /**
-      * Removes sign up from a {@linkplain VolunteerBlock}
+      * Removes sign up from a {@linkplain VolunteerBlock volunteer block}
       * 
       * @param blockTimeKey the time and date of volunteer block to update
       * @param username     the username to remove from the sign up
@@ -34,4 +34,13 @@ public interface VolunteerBlockDAO {
       * @throws IOException if an issue with underlying storage
       */
      boolean removeVolunteerSignUp(int blockTimeKey, String username) throws IOException;
+
+     /**
+      * Updates the information in a {@linkplain VolunteerBlock volunteer block}
+      *
+      * @param block the block's new information
+      * @return the updated block if successful, null otherwise
+      * @throws IOException if an issue with underlying storage
+      */
+     public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException;
 }
