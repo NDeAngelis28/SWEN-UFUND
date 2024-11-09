@@ -6,7 +6,7 @@ import { Need } from '../need';
 import { NeedService } from '../need.service'; // Service to fetch need data
 import { BasketService } from '../basket.service';
 import { User } from '../user';
-
+import { CupboardComponent } from '../cupboard/cupboard.component.service';
 
 
 @Component({
@@ -25,7 +25,8 @@ export class NeedDetailComponent implements OnInit {
     private route: ActivatedRoute, // To get the route parameter
     private needService: NeedService, // To fetch the need data
     private location: Location, // To navigate back
-    private basketService: BasketService
+    private basketService: BasketService,
+    private cupboardComponent : CupboardComponent
   ) {}
 
   ngOnInit(): void {
@@ -71,6 +72,9 @@ export class NeedDetailComponent implements OnInit {
   addNeedToBasket(): void{
     if(this.helper){
       if(this.need){
+       this.cupboardComponent.showAddNeed = true;
+       console.log("Test");
+       this.cupboardComponent.showAddNeedModal();
         
       }
     }
