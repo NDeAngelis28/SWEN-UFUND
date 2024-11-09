@@ -130,4 +130,32 @@ public class VolunteerServiceTest {
         assertFalse(response2);
 
     }
+
+    @Test
+    public void testUpdateVolunteerBlock() throws IOException {
+        // Setup
+        String[] signed = { "trav", "bill" };
+        VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signed);
+        when(mockVolDAO.updateVolunteerBlock(block)).thenReturn(block);
+
+        // Invoke
+        VolunteerBlock response = volService.updateVolunteerBlock(block);
+
+        // Analyze
+        assertEquals(block, response);
+    }
+
+    @Test
+    public void testUpdateVolunteerBlockFail() throws IOException {
+        // Setup
+        String[] signed = { "trav", "bill" };
+        VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signed);
+        when(mockVolDAO.updateVolunteerBlock(block)).thenReturn(null);
+
+        // Invoke
+        VolunteerBlock response = volService.updateVolunteerBlock(block);
+
+        // Analyze
+        assertNull(response);
+    }
 }
