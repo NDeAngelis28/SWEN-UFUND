@@ -44,7 +44,8 @@ public class VolunteerService {
      */
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
         // Catch invalid volunteer block details
-        if (block.getMaxVols() < 1 || block.getStartTime() < 0 || block.getStartTime() > 23) {
+        if (block.getMaxVols() < 1 || block.getMaxVols() < block.getSignedUp().length || block.getStartTime() < 0
+                || block.getStartTime() > 23) {
             return null;
         }
         return volunteerBlockDAO.createBlock(block);
