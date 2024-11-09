@@ -188,4 +188,70 @@ public class VolunteerBlockFileDAOTest {
         assertArrayEquals(str, result3.getSignedUp());
     }
 
+    // Test for successful addition of a volunteer
+    @Test
+    public void testVolunteerSignUp() {
+        User user = new User("Nick", new HashMap<String, Integer>());
+
+        int date = 20241108;
+        int startTime = 12;
+        int maxVols = 3;
+        String[] signedUp = new String[0];
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        volFileDAO.blocksMap.put(date * 100 + startTime, newVolunteerBlock);
+        assertFalse(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
+        assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
+
+        boolean result = assertDoesNotThrow(
+                () -> volFileDAO.volunteerSignUp(date * 100 + startTime, user.getUsername()),
+                "Unexpected exception thrown");
+
+        assertTrue(result);
+        assertTrue(volFileDAO.blocksMap.get(date * 100 + startTime).isSignedUp(user.getUsername()));
+    }
+
+    // Test for failure when adding a volunteer
+    @Test
+    public void testVolunteerSignUpFail() {
+        User user = new User("Nick", new HashMap<String, Integer>());
+
+        int date = 20241108;
+        int startTime = 12;
+        int maxVols = 2;
+        String[] signedUp = { "bill", "cliff" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        volFileDAO.blocksMap.put(date * 100 + startTime, newVolunteerBlock);
+
+        assertFalse(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
+        assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock));
+
+        boolean result = assertDoesNotThrow(
+                () -> volFileDAO.volunteerSignUp(date * 100 + startTime, user.getUsername()),
+                "Unexpected exception thrown");
+
+        assertFalse(result);
+
+        boolean result2 = assertDoesNotThrow(
+                () -> volFileDAO.volunteerSignUp(date * 100 + startTime + 50, user.getUsername()),
+                "Unexpected exception thrown");
+
+        assertFalse(result2);
+
+        signedUp[1] = "Nick";
+
+        VolunteerBlock newVolunteerBlock2 = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        volFileDAO.blocksMap.put(date * 100 + startTime, newVolunteerBlock2);
+
+        assertTrue(new VolunteerBlock(date, startTime, maxVols, signedUp).isSignedUp(user.getUsername()));
+        assertTrue(volFileDAO.blocksMap.containsValue(newVolunteerBlock2));
+
+        boolean result3 = assertDoesNotThrow(
+                () -> volFileDAO.volunteerSignUp(date * 100 + startTime, user.getUsername()),
+                "Unexpected exception thrown");
+
+        assertFalse(result3);
+    }
+
 }

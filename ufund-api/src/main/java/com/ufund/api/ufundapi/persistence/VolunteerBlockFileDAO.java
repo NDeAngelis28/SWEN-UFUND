@@ -179,7 +179,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
         synchronized (blocksMap) {
             if (blocksMap.containsKey(blockTimeKey)) {
                 VolunteerBlock block = blocksMap.get(blockTimeKey);
-                if (block.isSignedUp(username) || block.getMaxVols() >= block.getSignedUp().length) {
+                if (block.isSignedUp(username) || block.getMaxVols() <= block.getSignedUp().length) {
                     return false;
                 }
                 block.volunteerSignUp(username);
