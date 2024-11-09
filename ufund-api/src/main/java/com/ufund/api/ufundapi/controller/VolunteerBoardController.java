@@ -165,3 +165,4 @@ public class VolunteerBoardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+}
