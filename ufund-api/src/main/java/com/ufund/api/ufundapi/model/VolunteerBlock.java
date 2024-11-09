@@ -152,17 +152,21 @@ public class VolunteerBlock {
     }
 
     /**
-     * Signs up a volunteer to the block
-     * 
-     * @param username the user to sign up
-     */
-    public void volunteerSignUp(String username) {
-        String[] newSignedUp = new String[signedUp.length + 1];
+ * Signs up a volunteer to the block
+ *
+ * @param username the user to sign up
+ */
+public void volunteerSignUp(String username) {
+    String[] newSignedUp = new String[signedUp.length + 1];
 
-        int i = signedUp.length + 1;
-        newSignedUp[i] = username;
-        this.signedUp = newSignedUp;
+    for (int i = 0; i < signedUp.length; i++) {
+        newSignedUp[i] = signedUp[i];
     }
+
+    newSignedUp[signedUp.length] = username;
+    this.signedUp = newSignedUp;
+}
+
 
     /**
      * {@inheritDoc}
