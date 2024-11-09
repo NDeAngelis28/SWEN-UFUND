@@ -154,7 +154,7 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
                 return null;
             }
             VolunteerBlock oldBlock = blocksMap.get(timekey);
-            if (block.getMaxVols() >= oldBlock.getSignedUp().length) {
+            if (oldBlock.getSignedUp() == null || block.getMaxVols() >= oldBlock.getSignedUp().length) {
                 block.setSignedUp(oldBlock.getSignedUp());
             } else {
                 String[] signedUp = oldBlock.getSignedUp();
