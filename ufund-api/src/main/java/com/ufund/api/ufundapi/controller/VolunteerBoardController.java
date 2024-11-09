@@ -49,13 +49,11 @@ public class VolunteerBoardController {
      * @param block - The {@link VolunteerBlock block} to create
      * 
      * @return ResponseEntity with created {@link VolunteerBlock block} object and
-     *         HTTP status
-     *         of 201 (CREATED) <br>
+     *         HTTP status of 201 (CREATED) <br>
      *         ResponseEntity with HTTP status of 409 (CONFLICT) if
-     *         {@link VolunteerBlock
-     *         block} object already exists<br>
-     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR)
-     *         otherwise
+     *         {@link VolunteerBlock block} object already exists<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
      */
     @PostMapping("block")
     public ResponseEntity<VolunteerBlock> createBlock(@RequestBody VolunteerBlock block) {
@@ -73,6 +71,19 @@ public class VolunteerBoardController {
         }
     }
 
+    /**
+     * Deletes a signed up volunteer from a {@linkplain VolunteerBlock block}
+     * 
+     * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer
+     *                     block} to remove the signed up volunteer from.
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if
+     *         {@link VolunteerBlock block} object doesn't exist, the active user
+     *         is not signed up for it, or no active user<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
     @DeleteMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> removeVolunteerSignUp(@PathVariable String blockTimeKey) {
         LOG.info("DELETE /volunteer/block/" + blockTimeKey);
@@ -94,6 +105,17 @@ public class VolunteerBoardController {
         }
     }
 
+    /**
+     * Updates a specific {@linkplain VolunteerBlock Volunteer Block's} information
+     * 
+     * @param block the volunteer block's new information (with same date/time)
+     * @return ResponseEntity with updated {@link VolunteerBlock block} object and
+     *         HTTP status of 200 (OK) if successful<br>
+     *         ResponseEntity with HTTP status of 404 (NOT FOUND) if
+     *         {@link VolunteerBlock block} object does not exist<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
     @PutMapping("block")
     public ResponseEntity<VolunteerBlock> updateVolunteerBlock(@RequestBody VolunteerBlock block) {
         LOG.info("PUT /volunteer/block " + block);

@@ -69,6 +69,13 @@ public class VolunteerService {
         return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user.getUsername());
     }
 
+    /**
+     * Updates the information of a {@linkplain VolunteerBlock volunteer block}
+     * 
+     * @param block the volunteer blocks new information
+     * @return the updated block if successful, null otherwise
+     * @throws IOException if an issue with underlying storage
+     */
     public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
         return volunteerBlockDAO.updateVolunteerBlock(block);
     }
