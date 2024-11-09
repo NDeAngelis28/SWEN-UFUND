@@ -170,4 +170,23 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
             return block;
         }
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean volunteerSignUp(int blockTimeKey, String username) throws IOException {
+        synchronized (blocksMap) {
+            if (blocksMap.containsKey(blockTimeKey)) {
+                VolunteerBlock block = blocksMap.get(blockTimeKey);
+                if (block.isSignedUp(username)) {
+                    return false;
+                }
+                block.volunteerSignUp(username);
+            } else {
+                return false;
+            }
+            return save();
+        }
+    }
 }

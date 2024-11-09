@@ -43,4 +43,15 @@ public interface VolunteerBlockDAO {
       * @throws IOException if an issue with underlying storage
       */
      public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException;
+
+     /**
+      * Rsigns up a user for a {@linkplain VolunteerBlock volunteer block}
+      * 
+      * @param blockTimeKey the time and date of volunteer block to update
+      * @param username     the username to sign up with
+      * @return true if successful, false otherwise
+      * @throws IOException if an issue with underlying storage
+      */
+      boolean volunteerSignUp(int blockTimeKey, String username) throws IOException;
+
 }
