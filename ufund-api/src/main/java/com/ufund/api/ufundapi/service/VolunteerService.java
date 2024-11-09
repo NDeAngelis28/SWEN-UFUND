@@ -67,4 +67,8 @@ public class VolunteerService {
         }
         return volunteerBlockDAO.removeVolunteerSignUp(blocktime, user.getUsername());
     }
+
+    public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
+        return volunteerBlockDAO.updateVolunteerBlock(block);
+    }
 }
