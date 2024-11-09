@@ -124,6 +124,9 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
         }
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public boolean removeVolunteerSignUp(int blockTimeKey, String username) throws IOException {
         synchronized (blocksMap) {
@@ -137,6 +140,34 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
                 return false;
             }
             return save();
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
+        int timekey = block.getDate() * 100 + block.getStartTime();
+        synchronized (blocksMap) {
+            if (!blocksMap.containsKey(timekey)) {
+                return null;
+            }
+            VolunteerBlock oldBlock = blocksMap.get(timekey);
+            if (oldBlock.getSignedUp() == null || block.getMaxVols() >= oldBlock.getSignedUp().length) {
+                block.setSignedUp(oldBlock.getSignedUp());
+            } else {
+                String[] signedUp = oldBlock.getSignedUp();
+                int length = oldBlock.getSignedUp().length - 1;
+                int i = 0;
+                while (block.getMaxVols() < oldBlock.getSignedUp().length) {
+                    oldBlock.removeVolunteerSignUp(signedUp[length - (i++)]);
+                }
+                block.setSignedUp(oldBlock.getSignedUp());
+            }
+            blocksMap.replace(timekey, block);
+            save();
+            return block;
         }
     }
 }

@@ -1,8 +1,10 @@
 package com.ufund.api.ufundapi.persistence;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,13 +15,13 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ufund.api.ufundapi.model.User;
-import com.ufund.api.ufundapi.model.VolunteerBlock;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.User;
+import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 @Tag("Persistence-tier")
 public class VolunteerBlockFileDAOTest {
@@ -35,9 +37,9 @@ public class VolunteerBlockFileDAOTest {
         // Initialize test blocks with date, startTime, maxVols, signedUp array, and
         // description
         testBlocks = new VolunteerBlock[3];
-        testBlocks[0] = new VolunteerBlock(20241105, 15, 5, new String[5]);
-        testBlocks[1] = new VolunteerBlock(20241106, 10, 4, new String[4]);
-        testBlocks[2] = new VolunteerBlock(20241107, 20, 2, new String[2]);
+        testBlocks[0] = new VolunteerBlock(20241105, 15, 5, new String[0]);
+        testBlocks[1] = new VolunteerBlock(20241106, 10, 4, new String[0]);
+        testBlocks[2] = new VolunteerBlock(20241107, 20, 2, new String[0]);
 
         // Set up the mock to return test blocks when reading from file
         when(mockObjectMapper.readValue(new File("doesnt_matter.txt"), VolunteerBlock[].class))
@@ -134,4 +136,56 @@ public class VolunteerBlockFileDAOTest {
 
         assertFalse(result2);
     }
+
+    @Test
+    public void testUpdateVolunteerBlock() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 2;
+        String[] signedUp = new String[maxVols];
+
+        VolunteerBlock volBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+
+        assertTrue(volFileDAO.blocksMap.containsKey(date * 100 + startTime));
+        assertNotEquals(volFileDAO.blocksMap.get(date * 100 + startTime), volBlock);
+        VolunteerBlock result = assertDoesNotThrow(() -> volFileDAO.updateVolunteerBlock(volBlock),
+                "Unexpected exception thrown");
+
+        assertNotNull(result);
+        assertEquals(volBlock, result);
+        assertEquals(volFileDAO.blocksMap.get(date * 100 + startTime), volBlock);
+    }
+
+    @Test
+    public void testUpdateVolunteerBlockFail() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp = new String[0];
+
+        VolunteerBlock volBlock = new VolunteerBlock(date + 10, startTime + 2, maxVols, signedUp);
+        VolunteerBlock volBlockNullSigned = new VolunteerBlock(20022012, 02, maxVols, null);
+
+        String[] signedUp2 = { "Bill", "travis", "steve" };
+        VolunteerBlock volBlockGoodVols = new VolunteerBlock(20022012, 10, 6, signedUp2);
+        VolunteerBlock volBlockLowMaxVols = new VolunteerBlock(20022012, 10, 2, null);
+
+        volFileDAO.blocksMap.put(2002201202, volBlockNullSigned);
+        volFileDAO.blocksMap.put(2002201210, volBlockGoodVols);
+
+        assertArrayEquals(signedUp2, volFileDAO.blocksMap.get(2002201210).getSignedUp());
+        VolunteerBlock result = assertDoesNotThrow(() -> volFileDAO.updateVolunteerBlock(volBlock),
+                "Unexpected exception thrown");
+        VolunteerBlock result2 = assertDoesNotThrow(() -> volFileDAO.updateVolunteerBlock(volBlockNullSigned),
+                "Unexpected exception thrown");
+        VolunteerBlock result3 = assertDoesNotThrow(() -> volFileDAO.updateVolunteerBlock(volBlockLowMaxVols),
+                "Unexpected exception thrown");
+
+        String[] str = { "Bill", "travis" };
+        assertNull(result);
+        assertEquals(volBlockNullSigned, result2);
+        assertEquals(volBlockLowMaxVols, result3);
+        assertArrayEquals(str, result3.getSignedUp());
+    }
+
 }

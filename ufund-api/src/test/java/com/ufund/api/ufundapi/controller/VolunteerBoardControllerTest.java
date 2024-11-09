@@ -128,4 +128,51 @@ public class VolunteerBoardControllerTest {
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
+
+    @Test
+    public void testUpdateVolunteerBlock() throws IOException {
+        // Setup
+        String[] signedUp = { "Travis", "bill", "carl" };
+        VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signedUp);
+
+        when(mockVolService.updateVolunteerBlock(block)).thenReturn(block);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(block, response.getBody());
+    }
+
+    @Test
+    public void testUpdateVolunteerBlockFailed() throws IOException { // createNeed may throw IOException
+        // Setup
+        String[] signedUp = { "Travis", "bill", "carl" };
+        VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signedUp);
+
+        when(mockVolService.updateVolunteerBlock(block)).thenReturn(null);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+
+        // Analyze
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
+    public void testUpdateVolunteerBlockHandleException() throws IOException { // createNeed may throw IOException
+        // Setup
+        VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
+
+        // When createBlock is called on the Mock Vol Service, throw an IOException
+        doThrow(new IOException()).when(mockVolService).updateVolunteerBlock(block);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
 }
