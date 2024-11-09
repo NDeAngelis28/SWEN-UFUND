@@ -20,6 +20,7 @@
     *ngIf="helper"
     type="button"
     class="add-to-basket"
+    (click)="showAddNeedModal()"
     > Add To Basket
   </button>
   
@@ -75,5 +76,32 @@
       </button>
       <button type="button" (click)="hideEditNeedModal()">Cancel</button>
     </div>
+  </div>
+</div>
+
+<!-- Modal for adding to funding basket -->
+<div *ngIf="showAddNeed" class="addModal">
+  <div class="modal-content">
+    <h3>Add {{ need?.name | uppercase }} to funding basket</h3>
+    <p>How many units of  would you like to add?</p>
+    <div class="quantity-container">
+      <button type="button" class="step-button" (click)="increaseValue()">
+        +
+      </button>
+      <input
+        type="number"
+        [(ngModel)]="quantityToAdd"
+        min="1"
+        step="1"
+
+      />
+      
+      <button type="button" class="step-button" (click)="decreaseValue()">
+        -
+      </button>
+    </div>
+
+    <button (click)="addNeedToBasket(quantityToAdd)">Confirm</button>
+    <button (click)="hideAddNeedModal()">Cancel</button>
   </div>
 </div>

@@ -19,6 +19,9 @@ export class NeedDetailComponent implements OnInit {
   helper: boolean = false;
   showEditNeed: boolean = false; // Track if the edit Need modal should be visible
   errorMessage: String = '';
+  showAddNeed: boolean  = false;
+  quantityToAdd: number = 1;
+  maxToAdd: number = 0;
 
   constructor(
     private route: ActivatedRoute, // To get the route parameter
@@ -50,7 +53,6 @@ export class NeedDetailComponent implements OnInit {
     const name = this.route.snapshot.paramMap.get('name');
     if (name) {
       this.needService.getNeed(name).subscribe((need) => (this.need = need));
-      
     }
   }
 
@@ -62,18 +64,59 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = true;
   }
 
-  
-
   hideEditNeedModal(): void {
     this.showEditNeed = false;
   }
 
-  addNeedToBasket(): void{
-    if(this.helper){
-      if(this.need){
-      }
+
+  showAddNeedModal(): void {
+    this.showAddNeed = true;
+
+  }
+
+  hideAddNeedModal(): void {
+    this.showAddNeed = false;
+  }
+  increaseValue() {
+    if (this.need == null) {
+      return;
+    }
+    if (this.quantityToAdd < this.need.quantity) {
+      this.quantityToAdd++;
+    } else {
+      this.quantityToAdd = this.need.quantity;
     }
   }
+  
+  decreaseValue(): void{
+    if (this.need == null) {
+      return;
+    }
+    if (this.quantityToAdd > 1) {
+      if (this.quantityToAdd > this.need.quantity) {
+        this.quantityToAdd = this.need.quantity;
+      } else {
+        this.quantityToAdd--;
+      }
+    } else {
+      this.quantityToAdd = 1;
+    }
+  }
+
+
+  
+
+  addNeedToBasket(quantityToAdd: number): void {
+    if(this.helper && this.need){
+        var ogQuant = this.need.quantity;
+        this.need.quantity = quantityToAdd; // Set the quantity to the user-specified value
+        this.basketService.addNeedBasket(this.need).subscribe();
+        this.need.quantity = ogQuant;
+        this.hideAddNeedModal();
+    }
+  }
+  
+
 
   edit(
     name: string,
