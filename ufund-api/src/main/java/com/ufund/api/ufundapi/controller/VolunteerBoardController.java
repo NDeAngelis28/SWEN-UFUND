@@ -131,4 +131,37 @@ public class VolunteerBoardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-}
+
+    /**
+     * Signs up a volunteer to a {@linkplain VolunteerBlock block}
+     * 
+     * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer
+     *                     block} to remove the signed up volunteer from.
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if
+     *         {@link VolunteerBlock block} object doesn't exist, the active user
+     *         is already signed up for it, or no active user<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
+    @PostMapping("block/{blockTimeKey}")
+    public ResponseEntity<VolunteerBlock> volunteerSignUp(@PathVariable String blockTimeKey) {
+        LOG.info("DELETE /volunteer/block/" + blockTimeKey);
+        int timeslot;
+        try {
+            timeslot = Integer.parseInt(blockTimeKey);
+        } catch (NumberFormatException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        try {
+            if (volunteerService.volunteerSignUp(timeslot)) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
