@@ -94,6 +94,7 @@ div {
   max-width: 150px;
 
 }
+.add-to-basket:hover,
 
 .edit-need-button:hover,
 .goback:hover {
@@ -102,16 +103,21 @@ div {
 }
 
 .add-to-basket:hover,
+
 .goback:hover {
   background-color: #0056b3;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
-
+ 
+.add-to-basket:active,
 .edit-need-button:active,
 .goback:active {
   transform: scale(0.98);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
+
+
+
 
 .error-message {
   color: red;
