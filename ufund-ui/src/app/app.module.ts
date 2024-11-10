@@ -12,6 +12,7 @@ import { NeedSearchComponent } from './need-search/need-search.component';
 import { LoginComponent } from './login/login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
+import { TopDonatorComponent } from './top-donator/top-donator.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { FundingBasketComponent } from './funding-basket/funding-basket.componen
     NeedSearchComponent,
     LoginComponent,
     CheckoutComponent,
-    FundingBasketComponent
+    FundingBasketComponent,
+    TopDonatorComponent
   ],
   imports: [
     BrowserModule,
