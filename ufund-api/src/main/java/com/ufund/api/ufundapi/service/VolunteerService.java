@@ -79,7 +79,33 @@ public class VolunteerService {
         return volunteerBlockDAO.updateVolunteerBlock(block);
     }
 
+    /**
+     * Returns all {@linkplain VolunteerBlock volunteer blocks}
+     *
+     * @return the array of volunteerblock, may be empty array
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
     public VolunteerBlock[] getAllVolunteerBlocks() throws IOException {
         return volunteerBlockDAO.getAllVolunteerBlocks();
     }
+
+    /**
+     * Calls volunteerBlockDAO to sign up a volunteer to a
+     * {@linkplain VolunteerBlock block}
+     * 
+     * @param block {@linkplain VolunteerBlock block} to add volunteer to
+     *
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean volunteerSignUp(int blocktime) throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return false;
+        }
+        return volunteerBlockDAO.volunteerSignUp(blocktime, user.getUsername());
+    }
+
 }

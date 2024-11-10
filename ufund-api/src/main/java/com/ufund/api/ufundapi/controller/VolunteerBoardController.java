@@ -133,12 +133,54 @@ public class VolunteerBoardController {
         }
     }
 
+    /**
+     * Retrieves all {@linkplain VolunteerBlock volunteer blocks}
+     * 
+     * @return ResponseEntity with array of all volunteer blocks and HTTP status of
+     *         200 (OK) if successful (may be empty array) <br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
     @GetMapping("blocks")
     public ResponseEntity<VolunteerBlock[]> getAllVolunteerBlocks() {
         LOG.info("GET /volunteer/blocks");
         try {
             VolunteerBlock[] blocks = volunteerService.getAllVolunteerBlocks();
             return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
+     * Signs up a volunteer to a {@linkplain VolunteerBlock block}
+     * 
+     * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer
+     *                     block} to sign up to
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if
+     *         {@link VolunteerBlock block} object doesn't exist, the active user
+     *         is already signed up for it, or no active user<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
+    @PostMapping("block/{blockTimeKey}")
+    public ResponseEntity<VolunteerBlock> volunteerSignUp(@PathVariable String blockTimeKey) {
+        LOG.info("POST /volunteer/block/" + blockTimeKey);
+        int timeslot;
+        try {
+            timeslot = Integer.parseInt(blockTimeKey);
+        } catch (NumberFormatException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        try {
+            if (volunteerService.volunteerSignUp(timeslot)) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
