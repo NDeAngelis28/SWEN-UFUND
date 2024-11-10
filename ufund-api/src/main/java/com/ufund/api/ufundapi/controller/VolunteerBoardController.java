@@ -136,7 +136,7 @@ public class VolunteerBoardController {
      * Signs up a volunteer to a {@linkplain VolunteerBlock block}
      * 
      * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer
-     *                     block} to remove the signed up volunteer from.
+     *                     block} to sign up to
      * 
      * @return ResponseEntity with HTTP status of 200 (OK) if successful <br>
      *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if
@@ -147,7 +147,7 @@ public class VolunteerBoardController {
      */
     @PostMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> volunteerSignUp(@PathVariable String blockTimeKey) {
-        LOG.info("DELETE /volunteer/block/" + blockTimeKey);
+        LOG.info("POST /volunteer/block/" + blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
