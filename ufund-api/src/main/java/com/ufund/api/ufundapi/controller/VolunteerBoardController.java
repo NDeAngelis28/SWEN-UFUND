@@ -154,6 +154,42 @@ public class VolunteerBoardController {
     }
 
     /**
+     * Retrieves all volunteers signed up for a {@linkplain VolunteerBlock block}
+     * 
+     * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer
+     *                     block} to get volunteers from
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful with String
+     *         array of the volunteers usernames <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if the
+     *         {@link VolunteerBlock volunteer block} doesn't exist<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     */
+    @GetMapping("block/{blockTimeKey}")
+    public ResponseEntity<String[]> getVolunteersFromBlock(@PathVariable String blockTimeKey) {
+        LOG.info("Get /volunteer/block/" + blockTimeKey);
+        int timeslot;
+        try {
+            timeslot = Integer.parseInt(blockTimeKey);
+        } catch (NumberFormatException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        try {
+            String[] volunteers = volunteerService.getVolunteersFromBlock(timeslot);
+            if (volunteers != null) {
+                return new ResponseEntity<String[]>(volunteers, HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+    }
+
+    /**
      * Signs up a volunteer to a {@linkplain VolunteerBlock block}
      * 
      * @param blockTimeKey - The timekey of the {@link VolunteerBlock volunteer

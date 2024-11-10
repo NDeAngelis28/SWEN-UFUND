@@ -91,6 +91,19 @@ public class VolunteerService {
     }
 
     /**
+     * Returns all volunteers signed up for a specific {@linkplain VolunteerBlock
+     * volunteer block}
+     *
+     * @return the array of user usernames (may be empty) if successful, null if the
+     *         volunteerblock does not exist
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public String[] getVolunteersFromBlock(int timekey) throws IOException {
+        return volunteerBlockDAO.getVolunteersFromBlock(timekey);
+    }
+
+    /**
      * Calls volunteerBlockDAO to sign up a volunteer to a
      * {@linkplain VolunteerBlock block}
      * 

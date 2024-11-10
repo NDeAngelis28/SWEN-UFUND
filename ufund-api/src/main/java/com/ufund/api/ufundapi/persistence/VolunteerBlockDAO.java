@@ -62,4 +62,14 @@ public interface VolunteerBlockDAO {
       */
      boolean volunteerSignUp(int blockTimeKey, String username) throws IOException;
 
+     /**
+      * Retrieves volunteers from given {@linkplain VolunteerBlock volunteer block}
+      * timekey
+      *
+      * @param timekey the timekey to a specific {@linkplain VolunteerBlock volunteer
+      *                block}
+      * @return the array of usernames who are signed up for the block if it exists,
+      *         null otherwise
+      */
+     public String[] getVolunteersFromBlock(int timekey);
 }
