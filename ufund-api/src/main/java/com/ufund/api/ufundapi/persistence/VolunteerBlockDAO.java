@@ -43,4 +43,12 @@ public interface VolunteerBlockDAO {
       * @throws IOException if an issue with underlying storage
       */
      public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException;
+
+     /**
+      * Retrieves all {@linkplain VolunteerBlock volunteer blocks}
+      * 
+      * @return Array of all volunteer blocks, empty array if no volunteers
+      * @throws IOException if an issue with underlying storage
+      */
+     public VolunteerBlock[] getAllVolunteerBlocks() throws IOException;
 }

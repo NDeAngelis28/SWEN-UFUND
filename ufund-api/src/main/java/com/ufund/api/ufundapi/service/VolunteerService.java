@@ -78,4 +78,8 @@ public class VolunteerService {
     public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
         return volunteerBlockDAO.updateVolunteerBlock(block);
     }
+
+    public VolunteerBlock[] getAllVolunteerBlocks() throws IOException {
+        return volunteerBlockDAO.getAllVolunteerBlocks();
+    }
 }

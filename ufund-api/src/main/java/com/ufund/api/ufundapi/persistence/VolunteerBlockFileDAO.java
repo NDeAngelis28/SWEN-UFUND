@@ -170,4 +170,11 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
             return block;
         }
     }
+
+    @Override
+    public VolunteerBlock[] getAllVolunteerBlocks() {
+        synchronized (blocksMap) {
+            return getBlocksArray();
+        }
+    }
 }
