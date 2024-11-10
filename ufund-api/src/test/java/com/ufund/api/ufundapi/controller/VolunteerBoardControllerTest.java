@@ -175,4 +175,51 @@ public class VolunteerBoardControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
+    @Test
+    public void testAddVolunteer() throws IOException {
+        // Setup
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+        when(mockVolService.volunteerSignUp(timedate)).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timestr);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testAddVolunteerFailed() throws IOException {
+        // Setup
+        String timefake = "2024201204sad";
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timefake);
+
+        // Analyze
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+        when(mockVolService.volunteerSignUp(timedate)).thenReturn(false);
+        ResponseEntity<VolunteerBlock> response2 = VolBoardController.volunteerSignUp(timestr);
+        assertEquals(HttpStatus.BAD_REQUEST, response2.getStatusCode());
+    }
+
+    @Test
+    public void testAddVolunteerHandleException() throws IOException {
+        // Setup
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+
+        doThrow(new IOException()).when(mockVolService).volunteerSignUp(timedate);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timestr);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
 }

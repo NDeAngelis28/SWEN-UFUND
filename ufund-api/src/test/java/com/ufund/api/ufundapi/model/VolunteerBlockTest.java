@@ -155,4 +155,16 @@ public class VolunteerBlockTest {
 
         newVolunteerBlock.removeVolunteerSignUp("travis");
     }
+
+    @Test
+    public void testAddVolunteer() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp = { "bill", "cliff" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+
+        newVolunteerBlock.volunteerSignUp("travis");
+    }
 }

@@ -78,4 +78,23 @@ public class VolunteerService {
     public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
         return volunteerBlockDAO.updateVolunteerBlock(block);
     }
+
+    /**
+     * Calls volunteerBlockDAO to sign up a volunteer to a
+     * {@linkplain VolunteerBlock block}
+     * 
+     * @param block {@linkplain VolunteerBlock block} to add volunteer to
+     *
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean volunteerSignUp(int blocktime) throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return false;
+        }
+        return volunteerBlockDAO.volunteerSignUp(blocktime, user.getUsername());
+    }
+
 }

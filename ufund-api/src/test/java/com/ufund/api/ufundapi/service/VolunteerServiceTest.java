@@ -158,4 +158,42 @@ public class VolunteerServiceTest {
         // Analyze
         assertNull(response);
     }
+
+    @Test
+    public void testVolunteerSignUp() throws IOException {
+        // Setup
+        int blocktime = 2024124020;
+        User user = new User("Nick", new HashMap<String, Integer>());
+        when(mockUserServ.getUser()).thenReturn(user);
+
+        when(mockVolDAO.volunteerSignUp(blocktime, user.getUsername())).thenReturn(true);
+
+        // Invoke
+        boolean response = volService.volunteerSignUp(blocktime);
+
+        // Analyze
+        assertTrue(response);
+    }
+
+    @Test
+    public void testVolunteerSignUpFail() throws IOException {
+        // Setup
+        int blocktime = 2024124020;
+        User user = new User("Nick", new HashMap<String, Integer>());
+
+        when(mockUserServ.getUser()).thenReturn(null);
+
+        when(mockVolDAO.volunteerSignUp(blocktime, user.getUsername())).thenReturn(false);
+
+        // Invoke
+        boolean response = volService.volunteerSignUp(blocktime);
+
+        // Analyze
+        assertFalse(response);
+
+        when(mockUserServ.getUser()).thenReturn(user);
+        boolean response2 = volService.removeVolunteerSignUp(blocktime);
+        assertFalse(response2);
+
+    }
 }
