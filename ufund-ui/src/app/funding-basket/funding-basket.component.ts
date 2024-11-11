@@ -32,7 +32,9 @@ export class FundingBasketComponent implements OnInit {
   }
 
   editBasketNeed(need: Need, quantity: number): void {
-    if (quantity < 0 || quantity > need.quantity) {
+    const quantityStr = this.quantityToSet?.toString();
+    
+    if (!quantityStr || !/^\d+$/.test(quantityStr) || quantity > need.quantity) {
       this.editErrorMessage = 'INVALID QUANTITY';
       return;
     } else if (quantity == 0) {

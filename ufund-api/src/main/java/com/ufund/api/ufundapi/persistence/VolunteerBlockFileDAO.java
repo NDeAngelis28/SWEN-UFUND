@@ -175,6 +175,34 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
      ** {@inheritDoc}
      */
     @Override
+    public VolunteerBlock[] getAllVolunteerBlocks() {
+        synchronized (blocksMap) {
+            return getBlocksArray();
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public String[] getVolunteersFromBlock(int timekey) {
+        synchronized (blocksMap) {
+            if (!blocksMap.containsKey(timekey)) {
+                return null;
+            }
+            String[] volunteers = blocksMap.get(timekey).getSignedUp();
+            if (volunteers == null) {
+                return new String[0];
+            } else {
+                return volunteers;
+            }
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
     public boolean volunteerSignUp(int blockTimeKey, String username) throws IOException {
         synchronized (blocksMap) {
             if (blocksMap.containsKey(blockTimeKey)) {
@@ -188,5 +216,19 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
             }
             return save();
         }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public VolunteerBlock[] getUserBlocks(String username) {
+        ArrayList<VolunteerBlock> list = new ArrayList<>();
+        for (VolunteerBlock block : blocksMap.values()) {
+            if (block.isSignedUp(username)) {
+                list.add(block);
+            }
+        }
+        return list.toArray(new VolunteerBlock[list.size()]);
     }
 }

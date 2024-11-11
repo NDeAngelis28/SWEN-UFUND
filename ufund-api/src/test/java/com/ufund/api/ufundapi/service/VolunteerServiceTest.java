@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.service;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -194,6 +195,65 @@ public class VolunteerServiceTest {
         when(mockUserServ.getUser()).thenReturn(user);
         boolean response2 = volService.removeVolunteerSignUp(blocktime);
         assertFalse(response2);
+    }
 
+    @Test
+    public void testGetVolunteersFromBlock() throws IOException {
+        // Setup
+        String[] signed = { "trav", "bill" };
+        int timekey = 2024101902;
+        when(mockVolDAO.getVolunteersFromBlock(timekey)).thenReturn(signed);
+
+        // Invoke
+        String[] response = volService.getVolunteersFromBlock(timekey);
+
+        // Analyze
+        assertArrayEquals(signed, response);
+
+        when(mockVolDAO.getVolunteersFromBlock(timekey)).thenReturn(null);
+
+        // Invoke
+        String[] response2 = volService.getVolunteersFromBlock(timekey);
+
+        // Analyze
+        assertNull(response2);
+    }
+
+    @Test
+    public void testGetAllVolunteerBlocks() throws IOException {
+        VolunteerBlock[] blocks = new VolunteerBlock[2];
+        blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[0]);
+        blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[0]);
+        when(mockVolDAO.getAllVolunteerBlocks()).thenReturn(blocks);
+
+        // Invoke
+        VolunteerBlock[] response = volService.getAllVolunteerBlocks();
+
+        // Analyze
+        assertArrayEquals(blocks, response);
+    }
+
+    @Test
+    public void testGetUserBlocks() throws IOException {
+        VolunteerBlock[] blocks = new VolunteerBlock[2];
+        blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
+        blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
+        when(mockUserServ.getUser()).thenReturn(new User("travis", new HashMap<String, Integer>()));
+        when(mockVolDAO.getUserBlocks("travis")).thenReturn(blocks);
+
+        VolunteerBlock[] res = volService.getUserBlocks();
+        assertArrayEquals(blocks, res);
+    }
+
+    @Test
+    public void testGetUserBlocksFails() throws IOException {
+        VolunteerBlock[] blocks = new VolunteerBlock[2];
+        blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
+        blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
+        when(mockUserServ.getUser()).thenReturn(null);
+        when(mockVolDAO.getUserBlocks("travis")).thenReturn(blocks);
+
+        VolunteerBlock[] res = volService.getUserBlocks();
+        assertNull(res);
     }
 }
