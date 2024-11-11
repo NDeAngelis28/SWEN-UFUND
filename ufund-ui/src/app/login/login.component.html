@@ -35,19 +35,25 @@
   </div>
 
   <div class="info-container">
-    <h2>Upcoming Volunteered Blocks</h2>
+    <h2>Signed Up Volunteer Blocks</h2>
     <p *ngIf="!loggedIn">
       Please login to view the times you have volunteered for.
     </p>
     <div *ngIf="loggedIn">
-      <div *ngFor="let block of volunteerBlocks">
-        <a
-          class="block-box"
-          routerLink="/volunteer/{{ block.date * 100 + block.startTime }}"
-        >
-          {{ block.date }} at {{ block.startTime }}
-        </a>
-      </div>
+      <h4>You currently volunteering</h4>
+      <a
+        *ngFor="let block of volunteerBlocks"
+        class="block-box"
+        routerLink="/volunteer/{{ block.date * 100 + block.startTime }}"
+      >
+        <div class="block-content">
+          <span>{{ formatDate(block.date) }}</span>
+          <span>{{ formatTime(block.startTime) }}</span>
+        </div>
+      </a>
+      <p *ngIf="volunteerBlocks.length == 0">
+        You are not signed up for any blocks
+      </p>
     </div>
   </div>
 </div>

@@ -18,6 +18,7 @@ h3 {
 .user-info-container {
   display: flex;
   justify-content: space-around;
+  gap: 20px;
 }
 
 .login-container {
@@ -114,4 +115,26 @@ input[type="text"]:focus {
   color: red;
   font-size: 18px;
   text-align: center;
+}
+
+.block-box {
+  display: block; /* Makes the entire box clickable */
+  text-decoration: none; /* Removes underline from links */
+  background-color: red;
+  color: white; /* Ensures text is readable on red background */
+  border-radius: 1.25em;
+  padding: 10px;
+  margin-bottom: 8px;
+  text-align: center;
+  transition: background-color 0.3s ease; /* Smooth transition effect for hover */
+}
+
+.block-box:hover {
+  background-color: darkred; /* Changes background color on hover */
+}
+
+.block-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

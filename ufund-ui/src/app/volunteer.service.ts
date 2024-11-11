@@ -16,8 +16,8 @@ export class VolunteerService {
 
   constructor(private http: HttpClient) { }
 
-  getUsersBlocks(username: string): Observable<VolunteerBlock[]> {
-    const url = `${this.volunteerURL}/${username}`;
+  getUsersBlocks(): Observable<VolunteerBlock[]> {
+    const url = `${this.volunteerURL}`;
 
     return this.http
       .get<VolunteerBlock[]>(url, this.httpOptions)
@@ -41,5 +41,4 @@ export class VolunteerService {
         return of(result as T);
       };
     }
-  
 }
