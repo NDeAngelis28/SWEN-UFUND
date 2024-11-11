@@ -176,7 +176,7 @@ export class CupboardComponent implements OnInit {
   addBasket(need: Need, quantity: number): void {
     const quantityStr = this.quantityToAdd?.toString();
     
-    if (!quantityStr || !/^\d+$/.test(quantityStr) || quantity > need.quantity) {
+    if (!quantityStr || !/^\d+$/.test(quantityStr) || quantity > need.quantity || quantity <= 0) {
       this.addErrorMessage = "INVALID QUANTITY!";
       this.quantityToAdd = 1;
       return;
