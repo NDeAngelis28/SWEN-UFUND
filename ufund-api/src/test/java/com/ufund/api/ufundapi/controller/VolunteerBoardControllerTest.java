@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.controller;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
@@ -217,6 +218,90 @@ public class VolunteerBoardControllerTest {
 
         // Invoke
         ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timestr);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetAllVolunteerBlocks() throws IOException {
+        // Setup
+        VolunteerBlock[] blockArray = new VolunteerBlock[2];
+        blockArray[0] = new VolunteerBlock(20241019, 10, 2, new String[0]);
+        blockArray[1] = new VolunteerBlock(20241029, 9, 5, new String[0]);
+        when(mockVolService.getAllVolunteerBlocks()).thenReturn(blockArray);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getAllVolunteerBlocks();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertArrayEquals(blockArray, response.getBody());
+    }
+
+    @Test
+    public void testGetAllVolunteerBlocksHandleException() throws IOException {
+        // Setup
+        VolunteerBlock[] blockArray = new VolunteerBlock[2];
+        blockArray[0] = new VolunteerBlock(20241019, 10, 2, new String[0]);
+        blockArray[1] = new VolunteerBlock(20241029, 9, 5, new String[0]);
+
+        doThrow(new IOException()).when(mockVolService).getAllVolunteerBlocks();
+
+        // Invoke
+        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getAllVolunteerBlocks();
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetVolunteersFromBlock() throws IOException {
+        // Setup
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+        String[] output = new String[2];
+        output[0] = "travis";
+        output[1] = "bill";
+        when(mockVolService.getVolunteersFromBlock(timedate)).thenReturn(output);
+
+        // Invoke
+        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timestr);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertArrayEquals(output, response.getBody());
+    }
+
+    @Test
+    public void testGetVolunteersFromBlockFailed() throws IOException {
+        // Setup
+        String timefake = "2024201204sad";
+
+        // Invoke
+        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timefake);
+
+        // Analyze
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+        when(mockVolService.getVolunteersFromBlock(timedate)).thenReturn(null);
+
+        ResponseEntity<String[]> response2 = VolBoardController.getVolunteersFromBlock(timestr);
+        assertEquals(HttpStatus.BAD_REQUEST, response2.getStatusCode());
+    }
+
+    @Test
+    public void testGetVolunteersFromBlockHandleException() throws IOException {
+        // Setup
+        String timestr = "2024201204";
+        int timedate = Integer.parseInt(timestr);
+
+        doThrow(new IOException()).when(mockVolService).getVolunteersFromBlock(timedate);
+
+        // Invoke
+        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timestr);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
