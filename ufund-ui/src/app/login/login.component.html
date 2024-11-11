@@ -44,7 +44,7 @@
       <a
         *ngFor="let block of volunteerBlocks"
         class="block-box"
-        routerLink="/volunteer/{{ block.date * 100 + block.startTime }}"
+        routerLink="/volunteer"
       >
         <div class="block-content">
           <span>{{ formatDate(block.date) }}</span>
