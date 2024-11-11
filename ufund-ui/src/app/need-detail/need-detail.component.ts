@@ -67,7 +67,6 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
-
   showAddNeedModal(): void {
     this.showAddNeed = true;
   }
