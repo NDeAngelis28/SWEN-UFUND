@@ -218,6 +218,9 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
         }
     }
 
+    /**
+     ** {@inheritDoc}
+     */
     @Override
     public VolunteerBlock[] getUserBlocks(String username) {
         ArrayList<VolunteerBlock> list = new ArrayList<>();
