@@ -81,5 +81,5 @@ public interface VolunteerBlockDAO {
        * @return the array of usernames who are signed up for the block if it exists,
        *         null otherwise
        */
-      public String[] getVolunteersFromBlock(int timekey);
+      String[] getVolunteersFromBlock(int timekey);
 }
