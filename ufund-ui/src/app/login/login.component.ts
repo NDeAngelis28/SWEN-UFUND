@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { User } from '../user';
 import { AppComponent } from '../app.component';
-
+import { VolunteerBlock } from '../volunteer-block';
+import { VolunteerService } from '../volunteer.service';
 
 @Component({
   selector: 'app-login',
@@ -13,9 +14,10 @@ export class LoginComponent {
   loggedIn: boolean = false;
   errorMessage: string = "";
   donationAmt: number = 0;
+  volunteerBlocks: VolunteerBlock[] = [];
 
   constructor(private appComponent: AppComponent,
-    private basketService: BasketService) { }
+    private basketService: BasketService, private volunteerService: VolunteerService) { }
 
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
@@ -23,6 +25,7 @@ export class LoginComponent {
         if (user) { // if user retrieved
           this.loggedIn = true;
           this.updateDonationAmt(user.username);
+          this.volunteerService.getUsersBlocks(user.username).subscribe((blocks) => { this.volunteerBlocks = blocks;});
         }
       },
       error => {
@@ -41,6 +44,7 @@ export class LoginComponent {
         this.errorMessage = "";
         this.appComponent.current_user = username;
         this.updateDonationAmt(username);
+        this.volunteerService.getUsersBlocks(username).subscribe((blocks) => { this.volunteerBlocks = blocks;});
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors

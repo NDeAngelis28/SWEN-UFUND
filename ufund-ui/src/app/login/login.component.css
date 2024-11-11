@@ -4,10 +4,20 @@ h2 {
   font-size: 28px;
   font-weight: bold;
   color: #333;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
   display: block;
   text-align: center;
   width: 100%;
+}
+
+h3 {
+  font-size: 26px;
+  font-weight: 550;
+}
+
+.user-info-container {
+  display: flex;
+  justify-content: space-around;
 }
 
 .login-container {
@@ -21,6 +31,21 @@ h2 {
   padding: 30px 50px;
   width: 100%;
   max-width: 450px;
+  min-width: 400px;
+  margin: 0 auto;
+  min-height: 200px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.info-container {
+  border-radius: 1.5em;
+  text-align: center;
+  background-color: lightblue;
+  padding: 30px 50px;
+  width: 100%;
+  max-width: 450px;
+  min-width: 400px;
   margin: 0 auto;
   min-height: 200px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
