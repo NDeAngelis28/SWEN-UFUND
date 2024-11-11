@@ -102,9 +102,6 @@ export class NeedDetailComponent implements OnInit {
     }
   }
 
-
-  
-
   addNeedToBasket(quantityToAdd: number): void {
     if(this.helper && this.need){
         var ogQuant = this.need.quantity;
@@ -116,8 +113,6 @@ export class NeedDetailComponent implements OnInit {
     }
   }
   
-
-
   edit(
     name: string,
     cost: number,
