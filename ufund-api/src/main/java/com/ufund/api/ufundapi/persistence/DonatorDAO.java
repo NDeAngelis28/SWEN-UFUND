@@ -30,4 +30,11 @@ public interface DonatorDAO {
      * @throws IOException if an issue with underlying storage
      */
     public void updateDonator(String name, Double donations) throws IOException;
+
+    /**
+     * Gets the total cost of all the donations made to the non-profit
+     * 
+     * @return the double; total amount of donated money to the organization
+    */
+    double getTotalDonationAmount();
 }
