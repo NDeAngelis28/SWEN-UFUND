@@ -19,12 +19,8 @@ export class VolunteerBlockService {
     constructor(private http: HttpClient) {}
     
     getVolunteerTimes(): Observable<VolunteerBlock[]> {
-        console.log(`Requesting: ${this.volunteerBlockUrl}`);
-        return this.http.get<VolunteerBlock[]>(`${this.volunteerBlockUrl}/blocks`)
-            .pipe(
-                tap(data => console.log('Data:', data)),
-                catchError(this.handleError<VolunteerBlock[]>('getVolunteerTimes', []))
-            );
+        return this.http.get<VolunteerBlock[]>(`${this.volunteerBlockUrl}/blocks}`)
+            .pipe(catchError(this.handleError<VolunteerBlock[]>('getVolunteerTimes', [])));
     }
 
     addVolunteerBlock(volunteerBlock: VolunteerBlock): Observable<VolunteerBlock> {
