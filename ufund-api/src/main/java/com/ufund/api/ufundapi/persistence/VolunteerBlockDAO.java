@@ -82,4 +82,6 @@ public interface VolunteerBlockDAO {
        *         null otherwise
        */
       String[] getVolunteersFromBlock(int timekey);
+
+      boolean delete(int id) throws IOException;
 }

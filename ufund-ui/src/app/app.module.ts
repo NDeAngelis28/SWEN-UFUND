@@ -19,8 +19,8 @@ import { VolunteerComponent } from './volunteer/volunteer.component';
     CupboardComponent,
     NeedDetailComponent,
     DashboardComponent,
-    LoginComponent,
     CheckoutComponent,
+    LoginComponent,
     FundingBasketComponent,
     VolunteerComponent
   ],

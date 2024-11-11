@@ -24,6 +24,36 @@ export class VolunteerService {
       .pipe(catchError(this.handleError<VolunteerBlock[]>('Get User Blocks')));
   }
 
+  getAllBlocks(): Observable<VolunteerBlock[]> {
+    const url = `${this.volunteerURL}/blocks`;
+    console.log(url);
+
+    return this.http
+      .get<VolunteerBlock[]>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<VolunteerBlock[]>('Get All Blocks')));
+  }
+
+  delete(date:number, time:number){
+    const url = `${this.volunteerURL}/delete`;
+
+    return this.http.delete<VolunteerBlock>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<VolunteerBlock>('delete block')));
+  }
+
+  add(block:VolunteerBlock){
+    const url = `${this.volunteerURL}/block`;
+
+    return this.http.post<VolunteerBlock>(url, block, this.httpOptions)
+      .pipe(catchError(this.handleError<VolunteerBlock>('add block')));
+  }
+
+  signUp(block:VolunteerBlock){
+    const url = `${this.volunteerURL}/block/${block.date*100+block.startTime}`;
+
+    return this.http.post<VolunteerBlock>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<VolunteerBlock>('add block')));
+  }
+
   
 
   /**
