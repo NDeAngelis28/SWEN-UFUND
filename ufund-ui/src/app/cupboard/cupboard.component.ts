@@ -157,7 +157,6 @@ export class CupboardComponent implements OnInit {
     this.showAddNeed = true;
   }
 
-
   hideAddNeedModal(): void {
     this.showAddNeed = false;
   }
