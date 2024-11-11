@@ -8,6 +8,8 @@ import { BasketService } from '../basket.service';
 import { User } from '../user';
 
 
+
+
 @Component({
   selector: 'app-need-detail',
   templateUrl: './need-detail.component.html',
@@ -56,7 +58,7 @@ export class NeedDetailComponent implements OnInit {
     }
   }
 
-  goBack(): void {
+  goBack(): void{
     this.location.back();
   }
 
@@ -71,10 +73,10 @@ export class NeedDetailComponent implements OnInit {
 
   showAddNeedModal(): void {
     this.showAddNeed = true;
-
   }
 
   hideAddNeedModal(): void {
+    console.log("hideAddNeed");
     this.showAddNeed = false;
   }
   increaseValue() {
@@ -113,6 +115,7 @@ export class NeedDetailComponent implements OnInit {
         this.basketService.addNeedBasket(this.need).subscribe();
         this.need.quantity = ogQuant;
         this.hideAddNeedModal();
+        this.goBack();
     }
   }
   
