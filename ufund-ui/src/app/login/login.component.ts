@@ -12,6 +12,7 @@ import { AppComponent } from '../app.component';
 export class LoginComponent {
   loggedIn: boolean = false;
   errorMessage: string = "";
+  donationAmt: number = 0;
 
   constructor(private appComponent: AppComponent,
     private basketService: BasketService) { }
@@ -21,6 +22,7 @@ export class LoginComponent {
       (user: User) => {
         if (user) { // if user retrieved
           this.loggedIn = true;
+          this.updateDonationAmt(user.username);
         }
       },
       error => {
@@ -38,6 +40,7 @@ export class LoginComponent {
         this.loggedIn = true;
         this.errorMessage = "";
         this.appComponent.current_user = username;
+        this.updateDonationAmt(username);
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -63,6 +66,7 @@ export class LoginComponent {
         this.loggedIn = true;
         this.errorMessage = "";
         this.appComponent.current_user = username;
+        this.donationAmt = 0;
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -77,8 +81,14 @@ export class LoginComponent {
       });
   }
 
+  updateDonationAmt(username: String) {
+    // this.donationService.getDonator(username).subscribe(
+    //   (donator) => {this.donationAmt = donator.donations;}
+    // )
+  }
+
   logOut() {
-    this.basketService.logOut().subscribe((response) => {    this.loggedIn = false;    });
+    this.basketService.logOut().subscribe(() => {    this.loggedIn = false;    });
     this.appComponent.current_user = "Not logged in";
   }
 }

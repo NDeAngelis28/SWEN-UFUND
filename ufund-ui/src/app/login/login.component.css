@@ -1,7 +1,13 @@
 /* LogInComponent's private CSS styles */
 
 h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
   text-align: center;
+  width: 100%;
 }
 
 .login-container {
@@ -10,6 +16,7 @@ h2 {
   align-items: center;
   border-radius: 1.5em;
   justify-content: center;
+  text-align: center;
   background-color: lightblue;
   padding: 30px 50px;
   width: 100%;

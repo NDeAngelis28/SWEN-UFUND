@@ -25,3 +25,17 @@
   <label>Log Out</label>
   <button type="button" class="user-button" (click)="logOut()">Log Out</button>
 </div>
+
+<div class="login-container">
+  <h2>Total Donated</h2>
+  <p *ngIf="!loggedIn">Please login to view your total donation amount.</p>
+  <p *ngIf="loggedIn">You have donated a total of ${{ donationAmt }}</p>
+</div>
+
+<div class="login-container">
+  <h2>Upcoming Volunteered Blocks</h2>
+  <p *ngIf="!loggedIn">
+    Please login to view the times you have volunteered for.
+  </p>
+  <p *ngIf="loggedIn">VOLUNTEER BLOCKS SIGNED UP FOR</p>
+</div>
