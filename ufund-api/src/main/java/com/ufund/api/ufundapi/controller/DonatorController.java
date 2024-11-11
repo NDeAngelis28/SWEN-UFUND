@@ -64,4 +64,23 @@ public class DonatorController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    /**
+     * Get total $ amount of donations
+     * 
+     * @return double; amount of donations
+     * 
+     * @throws IOException if an error with storage
+     */
+    @GetMapping("total")
+    public ResponseEntity<Double> getTotalDonationAmount(){
+        LOG.info("GET /donator/total");
+        try {
+            Double total = donatorService.getTotalDonationAmount();
+            return new ResponseEntity<Double>(total, HttpStatus.OK);
+        } catch (Exception e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
