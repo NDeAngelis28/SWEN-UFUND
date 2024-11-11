@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
+import { Observable, Subject, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { Need } from './need';

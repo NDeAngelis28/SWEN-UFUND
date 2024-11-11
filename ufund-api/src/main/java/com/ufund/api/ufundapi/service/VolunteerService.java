@@ -97,4 +97,10 @@ public class VolunteerService {
         return volunteerBlockDAO.volunteerSignUp(blocktime, user.getUsername());
     }
 
+    public VolunteerBlock[] getUserBlocks(String username) throws IOException {
+        if (!userService.getUser().getUsername().equals(username)) {
+            return null;
+        }
+        return volunteerBlockDAO.getUserBlocks(username);
+    }
 }

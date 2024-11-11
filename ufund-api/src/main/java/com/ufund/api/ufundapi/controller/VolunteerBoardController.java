@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -157,6 +158,22 @@ public class VolunteerBoardController {
         try {
             if (volunteerService.volunteerSignUp(timeslot)) {
                 return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("{username}")
+    public ResponseEntity<VolunteerBlock[]> getUserBlocks(@PathVariable String username) {
+        LOG.info("POST /volunteer/" + username);
+        try {
+            VolunteerBlock[] blocks = volunteerService.getUserBlocks(username);
+            if (blocks != null) {
+                return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
