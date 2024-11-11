@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
-import java.util.HashMap;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -23,7 +22,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = new User[maxVols];
+        String[] signedUp = new String[maxVols];
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
@@ -39,7 +38,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = null;
+        String[] signedUp = null;
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
@@ -55,7 +54,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = null;
+        String[] signedUp = null;
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
@@ -72,7 +71,7 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = null;
+        String[] signedUp = null;
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
@@ -91,20 +90,17 @@ public class VolunteerBlockTest {
         int maxVols = 5;
 
         // Initialize the signedUp array
-        User[] signedUp = new User[maxVols];
+        String[] signedUp = new String[maxVols];
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
-        // Create a new user to add
-        User newUser = new User("TesterMan", new HashMap<String, Integer>());
-
         // add newUser
-        signedUp[0] = newUser;
+        signedUp[0] = "TesterMan";
 
         // Update
         newVolunteerBlock.setSignedUp(signedUp);
 
         // Check if the newUser has been added to the signedUp array in VolunteerBlock
-        assertTrue(Arrays.asList(newVolunteerBlock.getSignedUp()).contains(newUser));
+        assertTrue(Arrays.asList(newVolunteerBlock.getSignedUp()).contains("TesterMan"));
     }
 
     // test to string
@@ -113,10 +109,11 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = null;
+        String[] signedUp = new String[2];
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
-        String expected = String.format(VolunteerBlock.STRING_FORMAT, date, startTime, maxVols, signedUp);
+        String expected = String.format(VolunteerBlock.STRING_FORMAT, date, startTime, maxVols,
+                Arrays.toString(signedUp));
 
         assertEquals(expected, newVolunteerBlock.toString());
     }
@@ -126,11 +123,9 @@ public class VolunteerBlockTest {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
-        User[] signedUp = new User[maxVols]; // Initialize as an empty array of appropriate size
+        String[] signedUp = new String[maxVols]; // Initialize as an empty array of appropriate size
 
-        User newUser1 = new User("hey man", new HashMap<String, Integer>());
-        User newUser2 = new User("TesterMan", new HashMap<String, Integer>());
-        User[] diffSignedUp = { newUser1, newUser2 };
+        String[] diffSignedUp = { "Hey", "USer 2" };
         // Create VolunteerBlock instances for testing equality and differences
         VolunteerBlock block1 = new VolunteerBlock(date, startTime, maxVols, signedUp);
         VolunteerBlock block2 = new VolunteerBlock(date, startTime, maxVols, signedUp);
@@ -149,4 +144,27 @@ public class VolunteerBlockTest {
         assertFalse(block1.equals(blockDifferentVolunteers)); // Different volunteers
     }
 
+    @Test
+    public void testRemoveVolunteer() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp = { "bill", "cliff", "travis" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+
+        newVolunteerBlock.removeVolunteerSignUp("travis");
+    }
+
+    @Test
+    public void testAddVolunteer() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp = { "bill", "cliff" };
+
+        VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+
+        newVolunteerBlock.volunteerSignUp("travis");
+    }
 }

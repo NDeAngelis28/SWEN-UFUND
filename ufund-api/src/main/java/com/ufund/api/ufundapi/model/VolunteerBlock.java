@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Represents a VolunteerBlock entity
  * 
  * @author Nick DeAngelis ndd7026
+ * @author Travis Brown tmb5932
  */
 public class VolunteerBlock {
     // Package private for tests
@@ -20,7 +21,7 @@ public class VolunteerBlock {
     @JsonProperty("maxVols")
     private int maxVols;
     @JsonProperty("signedUp")
-    private User[] signedUp;
+    private String[] signedUp;
 
     /**
      * Create a volunteer block with the given parameters
@@ -37,7 +38,7 @@ public class VolunteerBlock {
      *                 for int
      */
     public VolunteerBlock(@JsonProperty("date") int date, @JsonProperty("startTime") int startTime,
-            @JsonProperty("maxVols") int maxVols, @JsonProperty("signedUp") User[] signedUp) {
+            @JsonProperty("maxVols") int maxVols, @JsonProperty("signedUp") String[] signedUp) {
         this.date = date;
         this.startTime = startTime;
         this.maxVols = maxVols;
@@ -103,7 +104,7 @@ public class VolunteerBlock {
      * 
      * @param signedUp The users signed up for the block
      */
-    public void setSignedUp(User[] signedUp) {
+    public void setSignedUp(String[] signedUp) {
         this.signedUp = signedUp;
     }
 
@@ -112,16 +113,67 @@ public class VolunteerBlock {
      * 
      * @return The users signed up for the block
      */
-    public User[] getSignedUp() {
+    public String[] getSignedUp() {
         return signedUp;
     }
+
+    /**
+     * Checks if a specific user is signed up for this block
+     * 
+     * @param username the username to check for
+     * 
+     * @return true if the username is signed up, false otherwise
+     */
+    public boolean isSignedUp(String username) {
+        for (String vol : signedUp) {
+            if (vol.equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Removes a volunteer from the volunteer block
+     * 
+     * @param username the user to remove from sign up
+     */
+    public void removeVolunteerSignUp(String username) {
+        String[] temp = new String[signedUp.length - 1];
+
+        int i = 0;
+        for (String vol : signedUp) {
+            if (!vol.equals(username)) {
+                temp[i] = vol;
+                i++;
+            }
+        }
+        this.signedUp = temp;
+    }
+
+    /**
+ * Signs up a volunteer to the block
+ *
+ * @param username the user to sign up
+ */
+public void volunteerSignUp(String username) {
+    String[] newSignedUp = new String[signedUp.length + 1];
+
+    for (int i = 0; i < signedUp.length; i++) {
+        newSignedUp[i] = signedUp[i];
+    }
+
+    newSignedUp[signedUp.length] = username;
+    this.signedUp = newSignedUp;
+}
+
 
     /**
      * {@inheritDoc}
      */
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, date, startTime, maxVols, signedUp);
+        return String.format(STRING_FORMAT, date, startTime, maxVols, Arrays.toString(signedUp));
     }
 
     @Override

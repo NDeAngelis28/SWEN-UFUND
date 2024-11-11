@@ -19,11 +19,12 @@ import com.ufund.api.ufundapi.model.VolunteerBlock;
  * this class and injects the instance into other classes as needed
  * 
  * @author Nick DeAngelis ndd7026@rit.edu
+ * @author Travis Brown tmb5932
  */
 @Component
 public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     // Local cache of block objects, to avoid reading from file each time
-    HashMap<Integer, VolunteerBlock> blocksMap; //date-time integer for key
+    HashMap<Integer, VolunteerBlock> blocksMap; // date-time integer for key
 
     // Provides conversion between Need objects and JSON text format
     private ObjectMapper objectMapper;
@@ -64,8 +65,8 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
 
         for (VolunteerBlock block : blockArray) {
             // create an ID format YYYYMMDDTT
-            int id = block.getDate()*100 + block.getStartTime();
-            blocksMap.put(id, block); //put it in the hash map
+            int id = block.getDate() * 100 + block.getStartTime();
+            blocksMap.put(id, block); // put it in the hash map
         }
         return true;
     }
@@ -114,12 +115,106 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
     @Override
     public VolunteerBlock createBlock(VolunteerBlock block) throws IOException {
         synchronized (blocksMap) {
-            if (blocksMap.containsKey(block.getDate()*100 + block.getStartTime())) {
+            if (blocksMap.containsKey(block.getDate() * 100 + block.getStartTime())) {
                 return null;
             }
-            blocksMap.put(block.getDate()*100 + block.getStartTime(), block);
+            blocksMap.put(block.getDate() * 100 + block.getStartTime(), block);
             save(); // May throw IOException
             return block;
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean removeVolunteerSignUp(int blockTimeKey, String username) throws IOException {
+        synchronized (blocksMap) {
+            if (blocksMap.containsKey(blockTimeKey)) {
+                VolunteerBlock block = blocksMap.get(blockTimeKey);
+                if (!block.isSignedUp(username)) {
+                    return false;
+                }
+                block.removeVolunteerSignUp(username);
+            } else {
+                return false;
+            }
+            return save();
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
+        int timekey = block.getDate() * 100 + block.getStartTime();
+        synchronized (blocksMap) {
+            if (!blocksMap.containsKey(timekey)) {
+                return null;
+            }
+            VolunteerBlock oldBlock = blocksMap.get(timekey);
+            if (oldBlock.getSignedUp() == null || block.getMaxVols() >= oldBlock.getSignedUp().length) {
+                block.setSignedUp(oldBlock.getSignedUp());
+            } else {
+                String[] signedUp = oldBlock.getSignedUp();
+                int length = oldBlock.getSignedUp().length - 1;
+                int i = 0;
+                while (block.getMaxVols() < oldBlock.getSignedUp().length) {
+                    oldBlock.removeVolunteerSignUp(signedUp[length - (i++)]);
+                }
+                block.setSignedUp(oldBlock.getSignedUp());
+            }
+            blocksMap.replace(timekey, block);
+            save();
+            return block;
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public VolunteerBlock[] getAllVolunteerBlocks() {
+        synchronized (blocksMap) {
+            return getBlocksArray();
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public String[] getVolunteersFromBlock(int timekey) {
+        synchronized (blocksMap) {
+            if (!blocksMap.containsKey(timekey)) {
+                return null;
+            }
+            String[] volunteers = blocksMap.get(timekey).getSignedUp();
+            if (volunteers == null) {
+                return new String[0];
+            } else {
+                return volunteers;
+            }
+        }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean volunteerSignUp(int blockTimeKey, String username) throws IOException {
+        synchronized (blocksMap) {
+            if (blocksMap.containsKey(blockTimeKey)) {
+                VolunteerBlock block = blocksMap.get(blockTimeKey);
+                if (block.isSignedUp(username) || block.getMaxVols() <= block.getSignedUp().length) {
+                    return false;
+                }
+                block.volunteerSignUp(username);
+            } else {
+                return false;
+            }
+            return save();
         }
     }
 }

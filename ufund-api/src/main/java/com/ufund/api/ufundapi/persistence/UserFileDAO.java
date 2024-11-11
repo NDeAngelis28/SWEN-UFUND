@@ -278,4 +278,19 @@ public class UserFileDAO implements UserDAO {
             return true;
         }
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public boolean editBasketNeed(Need need) throws IOException {
+        if (user == null || !basket.containsKey(need.getName())) {
+            return false;
+        }
+        synchronized (basket) {
+            basket.replace(need.getName(), need.getQuantity());
+            updateUserData();
+            return true;
+        }
+    }
 }

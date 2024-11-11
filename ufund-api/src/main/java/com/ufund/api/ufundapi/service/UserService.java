@@ -21,6 +21,7 @@ import com.ufund.api.ufundapi.persistence.UserDAO;
 public class UserService {
     private UserDAO userDAO;
     private CupboardService cupboardService;
+    private DonatorService donatorService;
 
     /**
      * Constructor for the User Service Object. It is the intermediate between
@@ -30,9 +31,10 @@ public class UserService {
      *                perform CRUD operations <br>
      *                This dependency is injected by the Spring Framework
      */
-    public UserService(UserDAO userDAO, CupboardService cupboardService) {
+    public UserService(UserDAO userDAO, CupboardService cupboardService, DonatorService donatorService) {
         this.userDAO = userDAO;
         this.cupboardService = cupboardService;
+        this.donatorService = donatorService;
     }
 
     /**
@@ -122,13 +124,12 @@ public class UserService {
             int wantedQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
             if (need != null) {
-                Need copy = new Need(need.getName(), need.getCost(), wantedQuantity, need.getType(),
+                Need copy = new Need(needName, need.getCost(), wantedQuantity, need.getType(),
                         need.getDescription());
-                if (wantedQuantity > need.getQuantity()) {
-                    userDAO.updateBasketNeedAmount(need);
-                    copy.setQuantity(need.getQuantity());
-                }
                 basketNeedList.add(copy);
+            } else {
+                Need tempNeed = new Need(needName, 0, wantedQuantity, "Removed", "We no longer need " + needName);
+                basketNeedList.add(tempNeed);
             }
         }
 
@@ -183,16 +184,42 @@ public class UserService {
                 return HttpStatus.BAD_REQUEST;
             }
         }
-
+        double total = 0;
         // If all needs still exist then check them out
         for (String needName : basket.keySet()) {
             int basketQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
 
             need.setQuantity(need.getQuantity() - basketQuantity);
+            total += (basketQuantity * need.getCost());
             cupboardService.updateNeed(need);
         }
+
+        donatorService.updateDonator(userDAO.getUser().getUsername(), total);
         userDAO.clearBasket();
         return HttpStatus.OK;
+    }
+
+    /**
+     * Edits the quantity of a need in the users funding basket
+     * 
+     * @param need the Need to edit
+     * 
+     * @return true if updated successfully, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean editBasketNeed(Need need) throws IOException {
+        Need cupboardNeed = cupboardService.getNeed(need.getName());
+        if (cupboardNeed == null && userDAO.getBasket().containsKey(need.getName())) {
+            return userDAO.editBasketNeed(need);
+        } else if (cupboardNeed == null) {
+            return false;
+        }
+        if (need.getQuantity() > cupboardNeed.getQuantity()) {
+            return false;
+        } else {
+            return userDAO.editBasketNeed(need);
+        }
     }
 }
