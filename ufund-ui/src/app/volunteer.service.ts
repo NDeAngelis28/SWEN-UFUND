@@ -10,7 +10,7 @@ import { VolunteerBlock } from './volunteerBlock';
 })
 
 export class VolunteerBlockService {
-    private volunteerBlockUrl = 'http://localhost:4200/volunteer';
+    private volunteerBlockUrl = 'http://localhost:8080/volunteer';
 
     httpOptions = {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
@@ -19,8 +19,18 @@ export class VolunteerBlockService {
     constructor(private http: HttpClient) {}
     
     getVolunteerTimes(): Observable<VolunteerBlock[]> {
-        return this.http.get<VolunteerBlock[]>(this.volunteerBlockUrl)
-            .pipe(catchError(this.handleError<VolunteerBlock[]>('getVolunteerTimes', [])));
+        console.log(`Requesting: ${this.volunteerBlockUrl}`);
+        return this.http.get<VolunteerBlock[]>(`${this.volunteerBlockUrl}/blocks`)
+            .pipe(
+                tap(data => console.log('Data:', data)),
+                catchError(this.handleError<VolunteerBlock[]>('getVolunteerTimes', []))
+            );
+    }
+
+    addVolunteerBlock(volunteerBlock: VolunteerBlock): Observable<VolunteerBlock> {
+        const url = `${this.volunteerBlockUrl}/add`;
+        return this.http.post<VolunteerBlock>(url, volunteerBlock, this.httpOptions)
+            .pipe(catchError(this.handleError<VolunteerBlock>('addVolunteerBlock')));
     }
 
     private handleError<T>(operation = 'operation', result?: T) {

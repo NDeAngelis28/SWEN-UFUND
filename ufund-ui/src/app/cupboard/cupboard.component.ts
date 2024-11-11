@@ -67,7 +67,6 @@ export class CupboardComponent implements OnInit {
     var nameTaken: boolean = true;
 
     // Ensure all fields are filled
-
     const needName = document.getElementById('need-name');
     nameTaken = (this.cupboard.find((need) => need.name == name) != null);
     if (!name || nameTaken) {

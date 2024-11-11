@@ -1,4 +1,8 @@
 <div>
+    <!-- todo: make button to create volunteer block -->
+    <!-- todo: make button to sign up for volunteer block -->
+
+
     <ul class="volunteer-list">
       <div *ngIf="volunteerTimes.length == 0" class="no-volunteerBlocks-message">
         <p>No volunteer times available</p>
@@ -6,6 +10,9 @@
   
       <li *ngFor="let volunteerBlock of volunteerTimes" class="volunteerBlock">
         <div>
+            <button>Sign Up</button>
+            <button *ngIf="admin">Delete</button>
+
           <p>Date: {{ volunteerBlock.date }}</p>
           <p>Start Time: {{ volunteerBlock.startTime }}</p>
           <p>Max Volunteers: {{ volunteerBlock.maxVols }}</p>

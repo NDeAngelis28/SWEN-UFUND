@@ -1,17 +1,4 @@
 package com.ufund.api.ufundapi.persistence;
-<<<<<<< HEAD
-import java.io.IOException;
-import com.ufund.api.ufundapi.model.Donator;
-
-public interface DonatorDAO {
-    Donator[] getDonators() throws IOException;
-    Donator[] findDonators(String containsText) throws IOException;
-    Donator getDonator(String name) throws IOException;
-    Donator createDonator(Donator donator) throws IOException;
-    Donator updateDonator(Donator donator) throws IOException;
-    Donator deleteDonator(Donator name) throws IOException;
-}
-=======
 
 import com.ufund.api.ufundapi.model.Donator;
 import java.io.IOException;
@@ -44,4 +31,3 @@ public interface DonatorDAO {
      */
     public void updateDonator(String name, Double donations) throws IOException;
 }
->>>>>>> 1d7fd9b7d07ab3e11a22fdf4d7dfe55f758f533d

@@ -14,6 +14,7 @@ export class VolunteerComponent {
   volunteerTimes: VolunteerBlock[] = [];
   admin: boolean  = false;
   loggedIn: boolean = false;
+  block: VolunteerBlock | null = null;
 
 
   constructor(
@@ -46,6 +47,37 @@ export class VolunteerComponent {
       this.volunteerTimes = volunteerTimes;
     });
   }
+
+  add(
+    date: number,
+    startTime: number,
+    maxVols: number,
+    signedUp: string[]
+  ){
+    if(this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime)){
+      console.log('This volunteer time already exists...');
+    }else{
+      this.volunteerBlockService.addVolunteerBlock({date, startTime, maxVols, signedUp} as VolunteerBlock)
+      .subscribe((volunteerBlock) => {
+        this.volunteerTimes.push(volunteerBlock);
+      });
+    }
+  }
+
+/** 
+  signup(
+    name: string,
+    date: number,
+    startTime: number
+  ){
+    this.block = this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime);
+  }
+  */
+ 
+  delete(){
+
+  }
+  // delete
 
 }
 
