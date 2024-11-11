@@ -118,19 +118,23 @@ input[type="text"]:focus {
 }
 
 .block-box {
-  display: block; /* Makes the entire box clickable */
-  text-decoration: none; /* Removes underline from links */
-  background-color: red;
-  color: white; /* Ensures text is readable on red background */
+  display: block;
+  text-decoration: none;
+  background-color: white;
+  color: black;
   border-radius: 1.25em;
   padding: 10px;
   margin-bottom: 8px;
   text-align: center;
-  transition: background-color 0.3s ease; /* Smooth transition effect for hover */
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .block-box:hover {
-  background-color: darkred; /* Changes background color on hover */
+  background-color: rgb(207, 207, 207);
+}
+
+.block-box:active {
+  transform: scale(0.95);
 }
 
 .block-content {
