@@ -1,7 +1,24 @@
 /* LogInComponent's private CSS styles */
 
 h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
   text-align: center;
+  width: 100%;
+}
+
+h3 {
+  font-size: 26px;
+  font-weight: 550;
+}
+
+.user-info-container {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
 }
 
 .login-container {
@@ -10,10 +27,26 @@ h2 {
   align-items: center;
   border-radius: 1.5em;
   justify-content: center;
+  text-align: center;
   background-color: lightblue;
   padding: 30px 50px;
   width: 100%;
   max-width: 450px;
+  min-width: 400px;
+  margin: 0 auto;
+  min-height: 200px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.info-container {
+  border-radius: 1.5em;
+  text-align: center;
+  background-color: lightblue;
+  padding: 30px 50px;
+  width: 100%;
+  max-width: 450px;
+  min-width: 400px;
   margin: 0 auto;
   min-height: 200px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -82,4 +115,30 @@ input[type="text"]:focus {
   color: red;
   font-size: 18px;
   text-align: center;
+}
+
+.block-box {
+  display: block;
+  text-decoration: none;
+  background-color: white;
+  color: black;
+  border-radius: 1.25em;
+  padding: 10px;
+  margin-bottom: 8px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.block-box:hover {
+  background-color: rgb(207, 207, 207);
+}
+
+.block-box:active {
+  transform: scale(0.95);
+}
+
+.block-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

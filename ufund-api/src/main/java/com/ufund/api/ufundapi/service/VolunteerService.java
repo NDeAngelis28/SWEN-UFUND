@@ -121,4 +121,20 @@ public class VolunteerService {
         return volunteerBlockDAO.volunteerSignUp(blocktime, user.getUsername());
     }
 
+    /**
+     * Gets all {@linkplain VolunteerBlock blocks} that have the current logged in
+     * user signed up for them
+     *
+     * @return An array of volunteerblocks if there is a logged in user, null
+     *         otherwise (Array may be empty)
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public VolunteerBlock[] getUserBlocks() throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return null;
+        }
+        return volunteerBlockDAO.getUserBlocks(user.getUsername());
+    }
 }

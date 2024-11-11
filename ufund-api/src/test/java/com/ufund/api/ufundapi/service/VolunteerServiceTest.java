@@ -231,6 +231,29 @@ public class VolunteerServiceTest {
 
         // Analyze
         assertArrayEquals(blocks, response);
+    }
 
+    @Test
+    public void testGetUserBlocks() throws IOException {
+        VolunteerBlock[] blocks = new VolunteerBlock[2];
+        blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
+        blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
+        when(mockUserServ.getUser()).thenReturn(new User("travis", new HashMap<String, Integer>()));
+        when(mockVolDAO.getUserBlocks("travis")).thenReturn(blocks);
+
+        VolunteerBlock[] res = volService.getUserBlocks();
+        assertArrayEquals(blocks, res);
+    }
+
+    @Test
+    public void testGetUserBlocksFails() throws IOException {
+        VolunteerBlock[] blocks = new VolunteerBlock[2];
+        blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
+        blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
+        when(mockUserServ.getUser()).thenReturn(null);
+        when(mockVolDAO.getUserBlocks("travis")).thenReturn(blocks);
+
+        VolunteerBlock[] res = volService.getUserBlocks();
+        assertNull(res);
     }
 }

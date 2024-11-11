@@ -217,4 +217,18 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
             return save();
         }
     }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public VolunteerBlock[] getUserBlocks(String username) {
+        ArrayList<VolunteerBlock> list = new ArrayList<>();
+        for (VolunteerBlock block : blocksMap.values()) {
+            if (block.isSignedUp(username)) {
+                list.add(block);
+            }
+        }
+        return list.toArray(new VolunteerBlock[list.size()]);
+    }
 }

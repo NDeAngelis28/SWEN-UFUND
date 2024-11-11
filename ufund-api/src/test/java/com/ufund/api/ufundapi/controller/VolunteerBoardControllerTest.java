@@ -307,4 +307,45 @@ public class VolunteerBoardControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
+    @Test
+    public void testGetUserBlocks() throws IOException {
+        // Setup
+        String[] signedUp = { "Travis", "bill", "carl" };
+        VolunteerBlock[] blocks = new VolunteerBlock[3];
+        blocks[0] = new VolunteerBlock(20241105, 15, 5, signedUp);
+        blocks[1] = new VolunteerBlock(20221119, 5, 2, new String[] { "bill", "Travis" });
+        blocks[2] = new VolunteerBlock(20541110, 15, 9, signedUp);
+
+        when(mockVolService.getUserBlocks()).thenReturn(blocks);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(blocks, response.getBody());
+    }
+
+    @Test
+    public void testGetUserBlocksFailed() throws IOException {
+        when(mockVolService.getUserBlocks()).thenReturn(null);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+
+        // Analyze
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+    }
+
+    @Test
+    public void testGetUserBlocksHandleException() throws IOException {
+        doThrow(new IOException()).when(mockVolService).getUserBlocks();
+
+        // Invoke
+        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
+
 }
