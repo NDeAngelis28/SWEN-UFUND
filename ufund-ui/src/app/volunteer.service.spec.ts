@@ -1,12 +1,13 @@
-import {TestBed} from '@angular/core/testing';
-import {VolunteerBlockService} from './volunteer.service';
+import { TestBed } from '@angular/core/testing';
+
+import { VolunteerService } from './volunteer.service';
 
 describe('VolunteerService', () => {
-  let service: VolunteerBlockService;
+  let service: VolunteerService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(VolunteerBlockService);
+    service = TestBed.inject(VolunteerService);
   });
 
   it('should be created', () => {

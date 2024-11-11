@@ -2,7 +2,9 @@ import { Component } from '@angular/core';
 import { BasketService } from '../basket.service';
 import { User } from '../user';
 import { AppComponent } from '../app.component';
-
+import { VolunteerBlock } from '../volunteer-block';
+import { VolunteerService } from '../volunteer.service';
+import { DonationService } from '../donation.service';
 
 @Component({
   selector: 'app-login',
@@ -12,15 +14,19 @@ import { AppComponent } from '../app.component';
 export class LoginComponent {
   loggedIn: boolean = false;
   errorMessage: string = "";
+  donationAmt: string = '0';
+  volunteerBlocks: VolunteerBlock[] = [];
 
   constructor(private appComponent: AppComponent,
-    private basketService: BasketService) { }
+    private basketService: BasketService, private volunteerService: VolunteerService, private donationService: DonationService) { }
 
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
         if (user) { // if user retrieved
           this.loggedIn = true;
+          this.updateDonationAmt(user.username);
+          this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
         }
       },
       error => {
@@ -38,6 +44,8 @@ export class LoginComponent {
         this.loggedIn = true;
         this.errorMessage = "";
         this.appComponent.current_user = username;
+        this.updateDonationAmt(username);
+        this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -61,8 +69,10 @@ export class LoginComponent {
       response => {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
-        this.errorMessage = "";
+        this.errorMessage = '';
         this.appComponent.current_user = username;
+        this.donationAmt = '0';
+        this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -74,11 +84,45 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.volunteerBlocks = [];
+      });
+  }
+
+  updateDonationAmt(username: string) {
+    this.donationService.getUserDonationAmount(username).subscribe(
+      (donator) => {
+        var str = donator.donations.toString();
+        this.donationAmt = parseFloat(str).toFixed(2);
       });
   }
 
   logOut() {
-    this.basketService.logOut().subscribe((response) => {    this.loggedIn = false;    });
+    this.basketService.logOut().subscribe(() => {    this.loggedIn = false;    });
     this.appComponent.current_user = "Not logged in";
+  }
+
+  formatDate(date: number): string {
+    const dateString = date.toString();
+    const year = dateString.substring(0, 4);
+    const month = dateString.substring(4, 6);
+    const day = dateString.substring(6, 8);
+    return `${year}/${month}/${day}`;
+  }
+
+  formatTime(time: number): string {
+    var endtime = time + 1;
+    var endtimeStr;
+    if (endtime >= 24) {
+      endtimeStr = `${endtime - 24}:00am`;
+    } else if (endtime > 12) {
+      endtimeStr = `${endtime - 12}:00pm`;
+    } else {
+      endtimeStr = `${endtime}:00am`;
+    }
+    if (time > 12) {
+      return (`${(time - 12)}:00pm til ${endtimeStr}`);
+    } else {
+      return (`${time}:00am til ${endtimeStr}`);
+    }
   }
 }

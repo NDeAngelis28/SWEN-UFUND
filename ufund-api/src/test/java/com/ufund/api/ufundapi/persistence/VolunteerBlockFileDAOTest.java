@@ -38,8 +38,8 @@ public class VolunteerBlockFileDAOTest {
                 // Initialize test blocks with date, startTime, maxVols, signedUp array, and
                 // description
                 testBlocks = new VolunteerBlock[3];
-                testBlocks[0] = new VolunteerBlock(20241105, 15, 5, new String[0]);
-                testBlocks[1] = new VolunteerBlock(20241106, 10, 4, new String[0]);
+                testBlocks[0] = new VolunteerBlock(20241105, 15, 5, new String[] { "bill", "travis" });
+                testBlocks[1] = new VolunteerBlock(20241106, 10, 4, new String[] { "john" });
                 testBlocks[2] = new VolunteerBlock(20241107, 20, 2, new String[0]);
 
                 // Set up the mock to return test blocks when reading from file
@@ -311,4 +311,12 @@ public class VolunteerBlockFileDAOTest {
                 assertNull(result2);
         }
 
+        @Test
+        public void testGetUserBlocks() {
+                VolunteerBlock[] result = volFileDAO.getUserBlocks("travis");
+                VolunteerBlock[] expected = new VolunteerBlock[1];
+                expected[0] = testBlocks[0];
+                assertTrue(Arrays.asList(expected).containsAll(Arrays.asList(result))
+                                && Arrays.asList(result).containsAll(Arrays.asList(expected)));
+        }
 }

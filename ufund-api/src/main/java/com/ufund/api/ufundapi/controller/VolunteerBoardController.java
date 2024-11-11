@@ -222,4 +222,31 @@ public class VolunteerBoardController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    /**
+     * Gets volunteer dates for the current logged in user
+     * 
+     * @return ResponseEntity with HTTP status of 200 (OK) if successful with array
+     *         of all blocks that user is signed up for <br>
+     *         ResponseEntity with HTTP status of 400 (BAD REQUEST) if
+     *         {@link User user} isn't signed in doesn't exist<br>
+     *         ResponseEntity with HTTP status of 500 (INTERNAL_SERVER_ERROR) if
+     *         internal data storage error
+     * 
+     */
+    @GetMapping("")
+    public ResponseEntity<VolunteerBlock[]> getUserBlocks() {
+        LOG.info("GET /volunteer");
+        try {
+            VolunteerBlock[] blocks = volunteerService.getUserBlocks();
+            if (blocks != null) {
+                return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 }
