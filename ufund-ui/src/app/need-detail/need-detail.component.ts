@@ -7,9 +7,6 @@ import { NeedService } from '../need.service'; // Service to fetch need data
 import { BasketService } from '../basket.service';
 import { User } from '../user';
 
-
-
-
 @Component({
   selector: 'app-need-detail',
   templateUrl: './need-detail.component.html',
