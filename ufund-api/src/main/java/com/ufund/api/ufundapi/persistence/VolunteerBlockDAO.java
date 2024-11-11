@@ -45,6 +45,14 @@ public interface VolunteerBlockDAO {
       public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException;
 
       /**
+       * Retrieves all {@linkplain VolunteerBlock volunteer blocks}
+       * 
+       * @return Array of all volunteer blocks, empty array if no volunteers
+       * @throws IOException if an issue with underlying storage
+       */
+      public VolunteerBlock[] getAllVolunteerBlocks() throws IOException;
+
+      /**
        * Signs up a user for a {@linkplain VolunteerBlock volunteer block}
        * 
        * @param blockTimeKey the time and date of volunteer block to sign up for
@@ -63,4 +71,15 @@ public interface VolunteerBlockDAO {
        * @throws IOException if an issue with underlying storage
        */
       VolunteerBlock[] getUserBlocks(String username) throws IOException;
+
+      /**
+       * Retrieves volunteers from given {@linkplain VolunteerBlock volunteer block}
+       * timekey
+       *
+       * @param timekey the timekey to a specific {@linkplain VolunteerBlock volunteer
+       *                block}
+       * @return the array of usernames who are signed up for the block if it exists,
+       *         null otherwise
+       */
+      public String[] getVolunteersFromBlock(int timekey);
 }
