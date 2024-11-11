@@ -225,7 +225,7 @@ public class VolunteerBoardController {
 
     @GetMapping("{username}")
     public ResponseEntity<VolunteerBlock[]> getUserBlocks(@PathVariable String username) {
-        LOG.info("POST /volunteer/" + username);
+        LOG.info("GET /volunteer/" + username);
         try {
             VolunteerBlock[] blocks = volunteerService.getUserBlocks(username);
             if (blocks != null) {
