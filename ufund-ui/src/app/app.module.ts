@@ -11,6 +11,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { LoginComponent } from './login/login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
+import { VolunteerComponent } from './volunteer/volunteer.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { FundingBasketComponent } from './funding-basket/funding-basket.componen
     DashboardComponent,
     LoginComponent,
     CheckoutComponent,
-    FundingBasketComponent
+    FundingBasketComponent,
+    VolunteerComponent
   ],
   imports: [
     BrowserModule,

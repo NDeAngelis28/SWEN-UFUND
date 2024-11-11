@@ -1,0 +1,15 @@
+<div>
+    <ul class="volunteer-list">
+        <div *ngif="volunteerTimes.length == 0" class="no-volunteerBlocks-message">
+            <p>No volunteer times available</p>
+        </div>
+        <li *ngfor="let volunteerBlock of volunteerTimes" class="volunteerBlock">
+            
+        </li>
+    </ul>
+</div>
+
+<!--search by date-->
+<!--add new volunteer time if manager-->
+<!--edit details if manager-->
+<!--signup if not an admin-->
