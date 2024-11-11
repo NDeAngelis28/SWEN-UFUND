@@ -1,1 +1,16 @@
 <p>top-donator works!</p>
+<div class="top-donators">
+  <h2>Top Donators</h2>
+  <p>{{ totalDonation$ }}</p>
+  <ul class="donator-list">
+    <div *ngIf="topDonators.length === 0" class="no-donations-message">
+      <p>Nobody has donated yet!</p>
+    </div>
+    <div>
+      <li *ngFor="let donator of topDonators">
+        <span>{{ donator.name }}</span> <span>: </span>
+        <span class="quantity">{{ donator.donations }}</span>
+      </li>
+    </div>
+  </ul>
+</div>

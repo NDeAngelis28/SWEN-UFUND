@@ -30,6 +30,14 @@ export class DonationService {
       .pipe(catchError(this.handleError<Donator[]>('getDonators', [])));
   }
 
+  getTotalDonations(): Observable<number> {
+    const url = `${this.donationURL}/total`;
+
+    return this.http
+      .get<number>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<number>('Total Donations')));
+  }
+
   /**
    * Handle Http operation that failed.
    * Let the app continue.
