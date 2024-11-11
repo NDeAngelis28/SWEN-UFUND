@@ -25,3 +25,35 @@
   <label>Log Out</label>
   <button type="button" class="user-button" (click)="logOut()">Log Out</button>
 </div>
+
+<div class="user-info-container">
+  <div class="info-container">
+    <h2>Total Donated</h2>
+    <p *ngIf="!loggedIn">Please login to view your total donation amount.</p>
+    <p *ngIf="loggedIn">You have donated a total of</p>
+    <h3 *ngIf="loggedIn">${{ donationAmt }}</h3>
+  </div>
+
+  <div class="info-container">
+    <h2>Signed Up Volunteer Blocks</h2>
+    <p *ngIf="!loggedIn">
+      Please login to view the times you have volunteered for.
+    </p>
+    <div *ngIf="loggedIn">
+      <h4>You currently volunteering</h4>
+      <a
+        *ngFor="let block of volunteerBlocks"
+        class="block-box"
+        routerLink="/volunteer/{{ block.date * 100 + block.startTime }}"
+      >
+        <div class="block-content">
+          <span>{{ formatDate(block.date) }}</span>
+          <span>{{ formatTime(block.startTime) }}</span>
+        </div>
+      </a>
+      <p *ngIf="volunteerBlocks.length == 0">
+        You are not signed up for any blocks
+      </p>
+    </div>
+  </div>
+</div>

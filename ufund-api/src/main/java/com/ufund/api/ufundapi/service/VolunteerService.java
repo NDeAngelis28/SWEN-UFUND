@@ -78,4 +78,63 @@ public class VolunteerService {
     public VolunteerBlock updateVolunteerBlock(VolunteerBlock block) throws IOException {
         return volunteerBlockDAO.updateVolunteerBlock(block);
     }
+
+    /**
+     * Returns all {@linkplain VolunteerBlock volunteer blocks}
+     *
+     * @return the array of volunteerblock, may be empty array
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public VolunteerBlock[] getAllVolunteerBlocks() throws IOException {
+        return volunteerBlockDAO.getAllVolunteerBlocks();
+    }
+
+    /**
+     * Returns all volunteers signed up for a specific {@linkplain VolunteerBlock
+     * volunteer block}
+     *
+     * @return the array of user usernames (may be empty) if successful, null if the
+     *         volunteerblock does not exist
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public String[] getVolunteersFromBlock(int timekey) throws IOException {
+        return volunteerBlockDAO.getVolunteersFromBlock(timekey);
+    }
+
+    /**
+     * Calls volunteerBlockDAO to sign up a volunteer to a
+     * {@linkplain VolunteerBlock block}
+     * 
+     * @param block {@linkplain VolunteerBlock block} to add volunteer to
+     *
+     * @return true if successful, false otherwise
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public boolean volunteerSignUp(int blocktime) throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return false;
+        }
+        return volunteerBlockDAO.volunteerSignUp(blocktime, user.getUsername());
+    }
+
+    /**
+     * Gets all {@linkplain VolunteerBlock blocks} that have the current logged in
+     * user signed up for them
+     *
+     * @return An array of volunteerblocks if there is a logged in user, null
+     *         otherwise (Array may be empty)
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public VolunteerBlock[] getUserBlocks() throws IOException {
+        User user = userService.getUser();
+        if (user == null) {
+            return null;
+        }
+        return volunteerBlockDAO.getUserBlocks(user.getUsername());
+    }
 }

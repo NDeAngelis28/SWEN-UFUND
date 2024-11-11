@@ -1,0 +1,42 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+import { Observable, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { Donator } from './donator';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DonationService {
+  httpOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+  };
+  private donationURL = 'http://localhost:8080/donator';
+
+  constructor(private http: HttpClient) { }
+
+  getUserDonationAmount(username: string): Observable<Donator> {
+    const url = `${this.donationURL}/${username}`;
+
+    return this.http
+      .get<Donator>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<Donator>('Get User Donation Amount')));
+  }
+
+  /**
+   * Handle Http operation that failed.
+   * Let the app continue.
+   *
+   * @param operation - name of the operation that failed
+   * @param result - optional value to return as the observable result
+   */
+  private handleError<T>(operation = 'operation', result?: T) {
+    return (error: any): Observable<T> => {
+      console.error(operation + ': ' + error); // log to console instead
+
+      // Let the app keep running by returning an empty result.
+      return of(result as T);
+    };
+  }
+}
