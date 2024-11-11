@@ -40,25 +40,12 @@ export class VolunteerComponent {
     );
   }
 
-  getVolunteerTimes(): void{
+  getVolunteerTimes(): void {
     this.volunteerBlockService.getVolunteerTimes().subscribe((volunteerTimes: VolunteerBlock[]) => {
+      console.log('Volunteer Times:', volunteerTimes); 
       this.volunteerTimes = volunteerTimes;
     });
   }
-
-  add(){
-
-  }
-
-  edit(){
-
-  }
-
-  delete(){
-
-  }
-
-
 
 }
 
