@@ -16,10 +16,13 @@ export class VolunteerComponent {
   admin: boolean  = false;
   username: string = '';
   loggedIn: boolean = false;
-  block: VolunteerBlock | null = null;
+  editBlock: VolunteerBlock | null = null;
+  newMax: number | null = null;
   showAddBlock: boolean = false;
   errorMessage: string = '';
+  editErrorMessage: string = '';
   private fragment: string | null = null;
+
 
   constructor(
     private volunteerBlockService: VolunteerService,
@@ -182,16 +185,63 @@ export class VolunteerComponent {
     }
   }
 
-  delete(block: VolunteerBlock){
+  delete(block: VolunteerBlock) {
     this.volunteerTimes = this.volunteerTimes.filter((h) => h !== block);
     this.volunteerBlockService.delete(block.date, block.startTime).subscribe();
 
   }
 
-  // delete
+  edit() {
+    if (this.editBlock == null || this.newMax == null) {
+      this.hideEditModal();
+      return;
+    } else if (this.newMax < 0) {
+      this.editErrorMessage = 'INVALID QUANTITY';
+      return;
+    }
 
+    this.editBlock.maxVols = this.newMax;
+    this.volunteerBlockService.editBlock(this.editBlock).subscribe((res) => {
+      if (res != null && this.editBlock != null) {
+        this.editBlock.signedUp = res.signedUp;
+      }
+      this.editBlock = null;
+      this.newMax = null;    
+    });
+  }
+
+  showEditModal(block: VolunteerBlock) {
+    this.editBlock = block;
+    this.newMax = block.maxVols;
+  }
+
+  hideEditModal() {
+    this.editBlock = null;
+    this.newMax = null;
+  }
+
+  increaseValue() {
+    if (this.editBlock == null || this.newMax == null) {
+      return;
+    }
+    if (this.newMax < 0) {
+      this.newMax = 0;
+      return;
+    } else {
+      this.newMax++;
+    }
+    this.editErrorMessage = '';
+  }
+
+  decreaseValue() {
+    if (this.editBlock == null || this.newMax == null) {
+      return;
+    }
+    if (this.newMax > 0) {
+        this.newMax--;
+    } else {
+      this.newMax = 0;
+    }
+    this.editErrorMessage = '';
+  }
 }
-
-
-
-

@@ -32,12 +32,19 @@ export class VolunteerService {
       .pipe(catchError(this.handleError<VolunteerBlock[]>('Get All Blocks')));
   }
 
-  delete(date:number, time:number){
+  delete(date: number, time: number){
     var id = date * 100 + time;
     const url = `${this.volunteerURL}/${id}`;
 
     return this.http.delete<VolunteerBlock>(url, this.httpOptions)
       .pipe(catchError(this.handleError<VolunteerBlock>('delete block')));
+  }
+
+  editBlock(block: VolunteerBlock){
+    const url = `${this.volunteerURL}/block`;
+
+    return this.http.put<VolunteerBlock>(url, block, this.httpOptions)
+      .pipe(catchError(this.handleError<VolunteerBlock>('update block')));
   }
 
   add(block:VolunteerBlock){
