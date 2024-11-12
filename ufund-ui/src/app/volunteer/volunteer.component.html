@@ -10,7 +10,10 @@
       *ngFor="let volunteerBlock of volunteerTimes.sort()"
       class="volunteerBlock"
     >
-      <div class="volunteer-block">
+      <div
+        class="volunteer-block"
+        [id]="volunteerBlock.date * 100 + volunteerBlock.startTime"
+      >
         <p>Date: {{ formatDate(volunteerBlock.date) }}</p>
         <p>Time: {{ formatTime(volunteerBlock.startTime) }}</p>
 

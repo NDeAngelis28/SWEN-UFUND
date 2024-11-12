@@ -100,6 +100,9 @@ export class LoginComponent {
         }
         var str = donator.donations.toString();
         this.donationAmt = parseFloat(str).toFixed(2);
+      },
+      (error) => {
+        this.donationAmt = '0';
       });
   }
 

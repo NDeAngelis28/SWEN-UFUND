@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { VolunteerBlock } from '../volunteerBlock';
 import { VolunteerService } from '../volunteer.service';
 import {BasketService } from '../basket.service';
 import { User } from '../user';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-volunteer',
@@ -18,15 +19,19 @@ export class VolunteerComponent {
   block: VolunteerBlock | null = null;
   showAddBlock: boolean = false;
   errorMessage: string = '';
-
+  private fragment: string | null = null;
 
   constructor(
     private volunteerBlockService: VolunteerService,
-    private basketService: BasketService
-  ){}
+    private basketService: BasketService,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit() {
     this.getVolunteerTimes();
+    this.route.fragment.subscribe(fragment => {
+      this.fragment = fragment;
+    });
     this.basketService.getUser().subscribe(
       (user: User) => {
         if (user.username == 'admin') {
@@ -43,6 +48,18 @@ export class VolunteerComponent {
         this.loggedIn = false;
       }
     );
+  }
+
+  ngAfterViewChecked() {
+    this.route.fragment.subscribe(fragment => {
+      if (this.fragment) {
+        const element = document.getElementById(this.fragment);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          this.fragment = null; // Clear after scrolling to prevent repeated scrolling
+        }
+      }
+    });
   }
 
   getVolunteerTimes(): void {
@@ -120,7 +137,6 @@ export class VolunteerComponent {
     }
 
     if(this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime)){
-      console.log('This volunteer time already exists...');
       this.errorMessage = 'This volunteer time already exists...';
     }else{
       const newBlock = {
@@ -142,12 +158,7 @@ export class VolunteerComponent {
   signUp(volunteerBlock: VolunteerBlock) {
     if (!volunteerBlock.signedUp.includes(this.username)) {
       volunteerBlock.signedUp.push(this.username);
-      this.volunteerBlockService.signUp(volunteerBlock).subscribe(
-        (updatedBlock) => {
-          volunteerBlock.signedUp = updatedBlock.signedUp;
-        },
-        (error) => console.error('Failed to update volunteer block:', error)
-      );
+      this.volunteerBlockService.signUp(volunteerBlock).subscribe();
     }
   }
 
