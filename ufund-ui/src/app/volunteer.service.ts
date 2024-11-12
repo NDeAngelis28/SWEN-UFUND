@@ -34,7 +34,8 @@ export class VolunteerService {
   }
 
   delete(date:number, time:number){
-    const url = `${this.volunteerURL}/delete`;
+    var id = date * 100 + time;
+    const url = `${this.volunteerURL}/${id}`;
 
     return this.http.delete<VolunteerBlock>(url, this.httpOptions)
       .pipe(catchError(this.handleError<VolunteerBlock>('delete block')));

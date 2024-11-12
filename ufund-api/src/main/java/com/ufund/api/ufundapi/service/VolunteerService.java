@@ -138,9 +138,7 @@ public class VolunteerService {
         return volunteerBlockDAO.getUserBlocks(user.getUsername());
     }
 
-    public boolean delete(int date, int time) throws IOException{
-        var id = date*100 + time;
-        return volunteerBlockDAO.delete(id);
-
+    public boolean delete(int blockId) throws IOException {
+        return volunteerBlockDAO.delete(blockId);
     }
 }
