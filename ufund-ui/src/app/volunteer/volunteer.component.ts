@@ -99,6 +99,7 @@ export class VolunteerComponent {
   }
 
   showModal(){
+    this.errorMessage = '';
     this.showAddBlock = true;
   }
 
@@ -117,22 +118,33 @@ export class VolunteerComponent {
       this.errorMessage = 'Invalid Input';
       return;
     }
-        
+
+    if (!/^\d+$/.test(yearStr) || !/^\d+$/.test(monthStr) || !/^\d+$/.test(dayStr) || !/^\d+$/.test(startTimeStr) || !/^\d+$/.test(maxVolsStr)) {
+      this.errorMessage = 'Invalid numerical character in form';
+      return;
+    }
+
+    const current_date = new Date();
     const year = Number(yearStr);
     const month = Number(monthStr);
     const day = Number(dayStr);
     const startTime = Number(startTimeStr);
     const maxVols = Number(maxVolsStr);
     const date = year * 10000 + month * 100 + startTime;
-    
 
-    if (!/^\d+$/.test(yearStr) || !/^\d+$/.test(monthStr) || !/^\d+$/.test(dayStr) || !/^\d+$/.test(startTimeStr) || !/^\d+$/.test(maxVolsStr)) {
-      this.errorMessage = 'Invalid numerical character in form';
-      return;
-    }
+    // Checks if invalid date was entered
     if (year.toString().length != 4 || month < 1 || month > 12 || day < 1 || day > 31 || startTime < 1 || startTime > 24 || maxVols < 1) {
       this.errorMessage = 'Invalid numerical input';
       return;
+    }
+    console.log("CUR DATE: " + current_date + " AND HOUR IS " + current_date.getHours())
+    // Checks if date has already passed
+    if (year < current_date.getFullYear() || 
+    (year === current_date.getFullYear() && month < (current_date.getMonth() + 1)) || 
+    (year === current_date.getFullYear() && month === (current_date.getMonth() + 1) && day < current_date.getDate()) ||
+    (year === current_date.getFullYear() && month === (current_date.getMonth() + 1) && day === current_date.getDate() && startTime <= current_date.getHours()))  {
+      this.errorMessage = 'Date/Time has already passed';
+      return;  
     }
 
     if(this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime)){
