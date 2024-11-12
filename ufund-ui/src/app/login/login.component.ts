@@ -18,7 +18,7 @@ export class LoginComponent {
   volunteerBlocks: VolunteerBlock[] = [];
 
   constructor(private appComponent: AppComponent,
-    private basketService: BasketService, private volunteerService: VolunteerService, private donationService: DonationService) { }
+    private basketService: BasketService, private volunteerBlockService: VolunteerService, private donationService: DonationService) { }
 
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
@@ -26,7 +26,7 @@ export class LoginComponent {
         if (user) { // if user retrieved
           this.loggedIn = true;
           this.updateDonationAmt(user.username);
-          this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
+          this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
         }
       },
       error => {
@@ -45,7 +45,7 @@ export class LoginComponent {
         this.errorMessage = "";
         this.appComponent.current_user = username;
         this.updateDonationAmt(username);
-        this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
+        this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -72,7 +72,7 @@ export class LoginComponent {
         this.errorMessage = '';
         this.appComponent.current_user = username;
         this.donationAmt = '0';
-        this.volunteerService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
+        this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors

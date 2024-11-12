@@ -1,0 +1,55 @@
+<div>
+  <button *ngIf="admin" class="add-button" (click)="showModal()">Add</button>
+
+  <ul class="volunteer-list">
+      <div *ngIf="volunteerTimes.length === 0" class="no-volunteerBlocks-message">
+          <p>No volunteer times available</p>
+      </div>
+
+      <div *ngFor="let volunteerBlock of volunteerTimes.sort()" class="volunteerBlock">
+          <div class="volunteer-block">
+              <p>Date: {{ formatDate(volunteerBlock.date) }}</p>
+              <p>Time: {{ formatTime(volunteerBlock.startTime) }}</p>
+
+              <p>Max Volunteers: {{ volunteerBlock.maxVols }}</p>
+              <p>Signed Up: {{ volunteerBlock.signedUp.length }}</p>
+
+              <button *ngIf="admin" class="button" (click)="delete(volunteerBlock)">Delete</button>
+              <button *ngIf="!admin && !volunteerBlock.signedUp.includes(username) && volunteerBlock.maxVols > volunteerBlock.signedUp.length" class="button" (click)="signUp(volunteerBlock)">SignUp</button>
+              <button *ngIf="!admin && volunteerBlock.signedUp.includes(username)" class="button" (click)="unsignUp(volunteerBlock)">Unsign Up</button>
+              
+          </div>
+      </div>
+  </ul>
+</div>
+
+<div *ngIf="showAddBlock" class="modal">
+  <div class="modal-content">
+    <h3>Make Block</h3>
+
+    <label for="block-month">Year:</label>
+    <input id="block-year" #blockYear type="number" autocomplete="off"/>
+
+    <label for="block-month">Month:</label>
+    <input id="block-month" #blockMonth type="number" autocomplete="off" />
+
+    <label for="block-day">Day:</label>
+    <input id="block-day" #blockDay type="number" autocomplete="off"/>
+
+    <label for="block-startTime">Start Time:</label>
+    <input id="block-startTime" #blockStartTime type="number" autocomplete="off" />
+
+    <label for="block-maxVols">Max Volunteers:</label>
+    <input id="block-maxVols" #blockMaxVols type="number" autocomplete="off" />
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+  
+
+    <div class="modal-actions">
+      <button type="button" (click)="add((blockYear.valueAsNumber * 10000 + blockMonth.valueAsNumber*100 + blockDay.valueAsNumber), blockStartTime.valueAsNumber, blockMaxVols.valueAsNumber)">
+        Add Block
+      </button>
+      <button type="button" (click)="hideModal()">Cancel</button>
+    </div>
+  </div>
+</div>

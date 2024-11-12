@@ -1,10 +1,13 @@
 
+
 package com.ufund.api.ufundapi.service;
 
 import org.springframework.stereotype.Component;
 import com.ufund.api.ufundapi.persistence.DonatorDAO;
 import com.ufund.api.ufundapi.model.Donator;
 import java.io.IOException;
+import org.springframework.http.HttpStatus;
+
 
 // @Author Colin Cannell
 
@@ -23,6 +26,7 @@ public class DonatorService {
     public DonatorService(DonatorDAO donatorDao) {
         this.donatorDao = donatorDao;
     }
+
 
     /**
      * Calls donatorDao to get the donator of name ___ {@linkplain Donator donator}

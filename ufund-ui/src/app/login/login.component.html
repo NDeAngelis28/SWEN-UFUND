@@ -40,11 +40,11 @@
       Please login to view the times you have volunteered for.
     </p>
     <div *ngIf="loggedIn">
-      <h4>You currently volunteering</h4>
+      <h4>You are currently volunteering</h4>
       <a
         *ngFor="let block of volunteerBlocks"
         class="block-box"
-        routerLink="/volunteer/{{ block.date * 100 + block.startTime }}"
+        routerLink="/volunteer"
       >
         <div class="block-content">
           <span>{{ formatDate(block.date) }}</span>

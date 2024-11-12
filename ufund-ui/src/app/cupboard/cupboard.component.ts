@@ -67,7 +67,6 @@ export class CupboardComponent implements OnInit {
     var nameTaken: boolean = true;
 
     // Ensure all fields are filled
-
     const needName = document.getElementById('need-name');
     nameTaken = (this.cupboard.find((need) => need.name == name) != null);
     if (!name || nameTaken) {
@@ -177,7 +176,7 @@ export class CupboardComponent implements OnInit {
   addBasket(need: Need, quantity: number): void {
     const quantityStr = this.quantityToAdd?.toString();
     
-    if (!quantityStr || !/^\d+$/.test(quantityStr) || quantity > need.quantity) {
+    if (!quantityStr || !/^\d+$/.test(quantityStr) || quantity > need.quantity || quantity <= 0) {
       this.addErrorMessage = "INVALID QUANTITY!";
       this.quantityToAdd = 1;
       return;
