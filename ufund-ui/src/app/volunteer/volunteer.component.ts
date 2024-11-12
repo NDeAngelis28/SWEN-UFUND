@@ -34,7 +34,7 @@ export class VolunteerComponent {
           this.loggedIn = true;
         } else if (user.username != null && user.username != 'admin') {
           this.loggedIn = true;
-          this.username = this.username;
+          this.username = user.username;
         }
       },
       (error) => {
@@ -134,9 +134,7 @@ export class VolunteerComponent {
     if (index !== -1) {
       volunteerBlock.signedUp.splice(index, 1);
       console.log(`${this.username} has been removed from the sign-up.`);
-    } else {
-      volunteerBlock.signedUp.push(this.username);
-      console.log(`${this.username} signed up successfully!`);
+      this.volunteerBlockService.removeSignUp(volunteerBlock.date * 100 + volunteerBlock.startTime).subscribe();
     }
   }
 
