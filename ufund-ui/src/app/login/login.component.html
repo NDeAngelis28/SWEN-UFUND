@@ -40,7 +40,12 @@
       Please login to view the times you have volunteered for.
     </p>
     <div *ngIf="loggedIn">
-      <h4>You are currently volunteering</h4>
+      <h4 *ngIf="volunteerBlocks.length != 0">
+        You are currently volunteering
+      </h4>
+      <h4 *ngIf="volunteerBlocks.length == 0">
+        You are not signed up for any blocks
+      </h4>
       <a
         *ngFor="let block of volunteerBlocks"
         class="block-box"
@@ -52,9 +57,6 @@
           <span>{{ formatTime(block.startTime) }}</span>
         </div>
       </a>
-      <p *ngIf="volunteerBlocks.length == 0">
-        You are not signed up for any blocks
-      </p>
     </div>
   </div>
 </div>

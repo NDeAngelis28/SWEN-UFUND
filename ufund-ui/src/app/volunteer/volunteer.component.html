@@ -18,7 +18,7 @@
         <p>Time: {{ formatTime(volunteerBlock.startTime) }}</p>
 
         <p>Max Volunteers: {{ volunteerBlock.maxVols }}</p>
-        <p>Signed Up: {{ volunteerBlock.signedUp.length }}</p>
+        <p>Currently Signed Up: {{ volunteerBlock.signedUp.length }}</p>
 
         <button *ngIf="admin" class="button" (click)="delete(volunteerBlock)">
           Delete
@@ -32,14 +32,14 @@
           class="button"
           (click)="signUp(volunteerBlock)"
         >
-          SignUp
+          Sign Up
         </button>
         <button
           *ngIf="!admin && volunteerBlock.signedUp.includes(username)"
           class="button"
           (click)="unsignUp(volunteerBlock)"
         >
-          Unsign Up
+          Remove Sign Up
         </button>
       </div>
     </div>
