@@ -34,7 +34,6 @@ export class NeedDetailComponent implements OnInit {
         }
       },
       (error) => {
-        console.error('Failed to fetch user:', error);
         this.admin = false;
       }
     );

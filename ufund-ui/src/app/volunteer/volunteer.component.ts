@@ -43,7 +43,6 @@ export class VolunteerComponent {
         }
       },
       (error) => {
-        console.error('Failed to fetch user:', error);
         this.admin = false;
         this.loggedIn = false;
       }

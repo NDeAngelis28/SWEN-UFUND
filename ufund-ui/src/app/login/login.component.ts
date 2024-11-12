@@ -26,13 +26,13 @@ export class LoginComponent {
         if (user) { // if user retrieved
           this.loggedIn = true;
           this.updateDonationAmt(user.username);
+          this.appComponent.updateInfo();
           this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
         }
       },
       error => {
-        console.error('Failed to fetch user:', error);
         this.loggedIn = false;
-        this.appComponent.current_user = "Not logged in";
+        this.appComponent.updateInfo();
       }
     );
   }
@@ -43,7 +43,7 @@ export class LoginComponent {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
         this.errorMessage = "";
-        this.appComponent.current_user = username;
+        this.appComponent.updateInfo();
         this.updateDonationAmt(username);
         this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
       },
@@ -58,6 +58,7 @@ export class LoginComponent {
             default: { this.errorMessage = "An error has occurred"; break; }
           };
           this.updateDonationAmt(username);
+          this.appComponent.updateInfo();
       })
   }
 
@@ -71,7 +72,7 @@ export class LoginComponent {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
         this.errorMessage = '';
-        this.appComponent.current_user = username;
+        this.appComponent.updateInfo();
         this.donationAmt = '0';
         this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
         this.updateDonationAmt(username);
@@ -87,6 +88,7 @@ export class LoginComponent {
             default: { this.errorMessage = "An error has occurred"; break; }
           };
           this.volunteerBlocks = [];
+          this.appComponent.updateInfo();
           this.updateDonationAmt(username);
       });
   }
@@ -107,8 +109,10 @@ export class LoginComponent {
   }
 
   logOut() {
-    this.basketService.logOut().subscribe(() => {    this.loggedIn = false;    });
-    this.appComponent.current_user = "Not logged in";
+    this.basketService.logOut().subscribe((result) => {
+      this.loggedIn = false;
+      this.appComponent.updateInfo();
+    });
   }
 
   formatDate(date: number): string {
