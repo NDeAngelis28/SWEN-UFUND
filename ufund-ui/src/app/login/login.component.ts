@@ -120,9 +120,9 @@ export class LoginComponent {
       endtimeStr = `${endtime}:00am`;
     }
     if (time > 12) {
-      return (`${(time - 12)}:00pm til ${endtimeStr}`);
+      return (`${(time - 12)}:00pm - ${endtimeStr}`);
     } else {
-      return (`${time}:00am til ${endtimeStr}`);
+      return (`${time}:00am - ${endtimeStr}`);
     }
   }
 }
