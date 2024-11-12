@@ -50,12 +50,18 @@ export class VolunteerService {
 
   signUp(block:VolunteerBlock){
     const url = `${this.volunteerURL}/block/${block.date*100+block.startTime}`;
+    console.log(url);
 
     return this.http.post<VolunteerBlock>(url, this.httpOptions)
-      .pipe(catchError(this.handleError<VolunteerBlock>('add block')));
+      .pipe(catchError(this.handleError<VolunteerBlock>('sign up block')));
   }
 
-  
+  removeSignUp(timekey: number) {
+    const url = `${this.volunteerURL}/block/${timekey}`;
+    console.log(url);
+    return this.http.delete<VolunteerBlock>(url, this.httpOptions)
+    .pipe(catchError(this.handleError<VolunteerBlock>('remove sign up block')));
+  }  
 
   /**
    * Handle Http operation that failed.
@@ -67,7 +73,7 @@ export class VolunteerService {
     private handleError<T>(operation = 'operation', result?: T) {
       return (error: any): Observable<T> => {
         console.error(operation + ': ' + error); // log to console instead
-  
+
         // Let the app keep running by returning an empty result.
         return of(result as T);
       };

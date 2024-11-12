@@ -168,7 +168,7 @@ public class VolunteerBoardController {
      */
     @GetMapping("block/{blockTimeKey}")
     public ResponseEntity<String[]> getVolunteersFromBlock(@PathVariable String blockTimeKey) {
-        LOG.info("Get /volunteer/block/" + blockTimeKey);
+        LOG.info("GET /volunteer/block/" + blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);

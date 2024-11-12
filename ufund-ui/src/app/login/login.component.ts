@@ -57,6 +57,7 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.updateDonationAmt(username);
       })
   }
 
@@ -73,6 +74,7 @@ export class LoginComponent {
         this.appComponent.current_user = username;
         this.donationAmt = '0';
         this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
+        this.updateDonationAmt(username);
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
@@ -85,12 +87,17 @@ export class LoginComponent {
             default: { this.errorMessage = "An error has occurred"; break; }
           };
           this.volunteerBlocks = [];
+          this.updateDonationAmt(username);
       });
   }
 
   updateDonationAmt(username: string) {
     this.donationService.getUserDonationAmount(username).subscribe(
       (donator) => {
+        if (donator == null) {
+          this.donationAmt = '0';
+          return;
+        }
         var str = donator.donations.toString();
         this.donationAmt = parseFloat(str).toFixed(2);
       });
