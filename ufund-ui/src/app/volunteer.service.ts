@@ -26,7 +26,6 @@ export class VolunteerService {
 
   getAllBlocks(): Observable<VolunteerBlock[]> {
     const url = `${this.volunteerURL}/blocks`;
-    console.log(url);
 
     return this.http
       .get<VolunteerBlock[]>(url, this.httpOptions)
@@ -50,7 +49,6 @@ export class VolunteerService {
 
   signUp(block:VolunteerBlock){
     const url = `${this.volunteerURL}/block/${block.date*100+block.startTime}`;
-    console.log(url);
 
     return this.http.post<VolunteerBlock>(url, this.httpOptions)
       .pipe(catchError(this.handleError<VolunteerBlock>('sign up block')));
@@ -58,7 +56,7 @@ export class VolunteerService {
 
   removeSignUp(timekey: number) {
     const url = `${this.volunteerURL}/block/${timekey}`;
-    console.log(url);
+
     return this.http.delete<VolunteerBlock>(url, this.httpOptions)
     .pipe(catchError(this.handleError<VolunteerBlock>('remove sign up block')));
   }  

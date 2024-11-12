@@ -54,7 +54,6 @@ export class VolunteerComponent {
         }
         return a.date - b.date;
       });
-      console.log('Sorted Volunteer Times:', this.volunteerTimes);
     });
   }
 
@@ -85,7 +84,6 @@ export class VolunteerComponent {
 
   showModal(){
     this.showAddBlock = true;
-    console.log("pressed");
   }
 
   hideModal(){
@@ -93,12 +91,37 @@ export class VolunteerComponent {
   }
 
   add(
-    date: number,
-    startTime: number,
-    maxVols: number
+    yearStr: string,
+    monthStr: string,
+    dayStr: string,
+    startTimeStr: string,
+    maxVolsStr: string
   ){
+    if (yearStr == "" || monthStr == "" || dayStr == "" || startTimeStr == "" || maxVolsStr == "") {
+      this.errorMessage = 'Invalid Input';
+      return;
+    }
+        
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const day = Number(dayStr);
+    const startTime = Number(startTimeStr);
+    const maxVols = Number(maxVolsStr);
+    const date = year * 10000 + month * 100 + startTime;
+    
+
+    if (!/^\d+$/.test(yearStr) || !/^\d+$/.test(monthStr) || !/^\d+$/.test(dayStr) || !/^\d+$/.test(startTimeStr) || !/^\d+$/.test(maxVolsStr)) {
+      this.errorMessage = 'Invalid numerical character in form';
+      return;
+    }
+    if (year.toString().length != 4 || month < 1 || month > 12 || day < 1 || day > 31 || startTime < 1 || startTime > 24 || maxVols < 1) {
+      this.errorMessage = 'Invalid numerical input';
+      return;
+    }
+
     if(this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime)){
       console.log('This volunteer time already exists...');
+      this.errorMessage = 'This volunteer time already exists...';
     }else{
       const newBlock = {
         date,
@@ -133,7 +156,6 @@ export class VolunteerComponent {
 
     if (index !== -1) {
       volunteerBlock.signedUp.splice(index, 1);
-      console.log(`${this.username} has been removed from the sign-up.`);
       this.volunteerBlockService.removeSignUp(volunteerBlock.date * 100 + volunteerBlock.startTime).subscribe();
     }
   }

@@ -74,11 +74,11 @@
         type="button"
         (click)="
           add(
-            blockYear.valueAsNumber * 10000 +
-              blockMonth.valueAsNumber * 100 +
-              blockDay.valueAsNumber,
-            blockStartTime.valueAsNumber,
-            blockMaxVols.valueAsNumber
+            blockYear.value,
+            blockMonth.value,
+            blockDay.value,
+            blockStartTime.value,
+            blockMaxVols.value
           )
         "
       >
