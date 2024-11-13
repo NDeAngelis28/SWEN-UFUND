@@ -7,10 +7,11 @@
   "date" : 20007740,
   "startTime" : 20,
   "maxVols" : 6,
-  "signedUp" : [ "Travis", "Bill", "greg", "bobby", "travis", "abcdefghij" ]
+  "signedUp" : [ "Travis", "Bill", "greg", "bobby", "travis" ]
 }, {
   "date" : 20007749,
   "startTime" : 20,
   "maxVols" : 6,
   "signedUp" : [ ]
-} ]
+}
+]
