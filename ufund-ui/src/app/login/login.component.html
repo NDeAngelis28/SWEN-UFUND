@@ -53,7 +53,7 @@
       </h4>
       <h4 *ngIf="currentUser == 'admin'">As an admin you cannot volunteer</h4>
       <a
-        *ngFor="let block of volunteerBlocks"
+        *ngFor="let block of volunteerBlocks.sort()"
         class="block-box"
         [routerLink]="['/volunteer']"
         fragment="{{ block.date * 100 + block.startTime }}"
