@@ -10,19 +10,25 @@ import { User } from '../user';
 @Component({
   selector: 'app-need-detail',
   templateUrl: './need-detail.component.html',
-  styleUrls: ['./need-detail.component.css'],
+  styleUrls: ['./need-detail.component.css']
 })
 export class NeedDetailComponent implements OnInit {
   need: Need | undefined;
   admin: boolean = false;
+  helper: boolean = false;
   showEditNeed: boolean = false; // Track if the edit Need modal should be visible
   errorMessage: String = '';
+  showAddNeed: boolean  = false;
+  quantityToAdd: number = 1;
+  maxToAdd: number = 0;
+  addErrorMessage: string = '';
 
   constructor(
     private route: ActivatedRoute, // To get the route parameter
     private needService: NeedService, // To fetch the need data
     private location: Location, // To navigate back
-    private basketService: BasketService
+    private basketService: BasketService,
+   
   ) {}
 
   ngOnInit(): void {
@@ -31,10 +37,13 @@ export class NeedDetailComponent implements OnInit {
       (user: User) => {
         if (user.username == 'admin') {
           this.admin = true;
+        } else {
+          this.helper = true;
         }
       },
       (error) => {
         this.admin = false;
+        this.helper = false;
       }
     );
   }
@@ -46,7 +55,7 @@ export class NeedDetailComponent implements OnInit {
     }
   }
 
-  goBack(): void {
+  goBack(): void{
     this.location.back();
   }
 
@@ -58,6 +67,75 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
+  /*Add Need Modal Methods */
+
+  showAddNeedModal(): void {
+    this.showAddNeed = true;
+  }
+
+  hideAddNeedModal(): void {
+    console.log("hideAddNeed");
+    this.showAddNeed = false;
+  }
+  increaseValue() {
+    if (this.need == null) {
+      return;
+    }
+    if (this.quantityToAdd < this.need.quantity) {
+      this.quantityToAdd++;
+    } else {
+      this.quantityToAdd = this.need.quantity;
+    }
+  }
+
+  hideAddNeedAndGoBack(): void{
+    this.hideAddNeedModal();
+    this.goBack();
+  }
+  
+  decreaseValue(): void{
+    if (this.need == null) {
+      return;
+    }
+    if (this.quantityToAdd > 1) {
+      if (this.quantityToAdd > this.need.quantity) {
+        this.quantityToAdd = this.need.quantity;
+      } else {
+        this.quantityToAdd--;
+      }
+    } else {
+      this.quantityToAdd = 1;
+    }
+  }
+
+  addNeedToBasket(quantityToAdd: number): void {
+    if(this.helper && this.need){
+        var ogQuant = this.need.quantity;
+        this.need.quantity = quantityToAdd; // Set the quantity to the user-specified value
+        const quantityStr = this.quantityToAdd?.toString();
+        if (!quantityStr || !/^\d+$/.test(quantityStr) || quantityToAdd > this.need.quantity || quantityToAdd <= 0) {
+          this.addErrorMessage = "INVALID QUANTITY!";
+          this.quantityToAdd = 1;
+          console.log("Failed to add need to basket, invalid quantity");
+          return;
+        }
+        this.basketService.addNeedBasket(this.need).subscribe((result) => {
+          if (result == null) {
+            console.log("Added need to basket"); 
+            this.hideAddNeedAndGoBack();
+          } else if (result.type === 'Failed') {
+            console.log("Failed to add need to basket, need already in basket");
+            this.addErrorMessage = "This need is already in your basket!\nYou can edit quantity to fund in your basket!";
+
+          }
+
+        });
+        this.need.quantity = ogQuant;
+       
+    }
+  }
+
+  /* Edit need  */
   edit(
     name: string,
     cost: number,
