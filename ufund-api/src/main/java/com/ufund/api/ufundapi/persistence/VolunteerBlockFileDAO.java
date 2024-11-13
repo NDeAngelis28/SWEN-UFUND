@@ -231,4 +231,16 @@ public class VolunteerBlockFileDAO implements VolunteerBlockDAO {
         }
         return list.toArray(new VolunteerBlock[list.size()]);
     }
+
+    @Override
+    public boolean delete(int id) throws IOException{
+        synchronized (blocksMap){
+            if (blocksMap.containsKey(id)){
+                blocksMap.remove(id);
+                return save();
+            }else{
+                return false;
+            }
+        }
+    }
 }

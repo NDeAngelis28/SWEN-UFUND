@@ -2,30 +2,35 @@ import { Component } from '@angular/core';
 import { BasketService } from './basket.service';
 import { User } from './user';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'Snack \'n Nap';
-  current_user: String = '';
+  title = 'Nap Snack';
+  username: String = '';
+  user: User | undefined;
 
-  constructor(private basketService: BasketService) { }
+  constructor(private basketService: BasketService) {}
 
   ngOnInit(): void {
+    this.updateInfo();
+  }
+
+  updateInfo(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
-        if (user) { // if user retrieved
-          this.current_user = user.username;
+        if (user) {
+          // if user retrieved
+          this.user = user;
+          this.username = user.username;
         }
       },
-      error => {
-        console.error('Failed to fetch user:', error);
-        this.current_user = 'Not logged in';
+      (error) => {
+        this.user = undefined;
+        this.username = 'Not logged in';
       }
     );
   }
 }
-

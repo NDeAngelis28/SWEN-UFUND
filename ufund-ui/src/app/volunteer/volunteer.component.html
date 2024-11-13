@@ -1,0 +1,131 @@
+<div>
+  <ul class="volunteer-list">
+    <h2>Volunteer Board</h2>
+    <button *ngIf="admin" class="add-button" (click)="showModal()">
+      Create New
+    </button>
+    <br />
+    <div *ngIf="volunteerTimes.length === 0" class="no-volunteerBlocks-message">
+      <p>No volunteer times available</p>
+    </div>
+
+    <div
+      *ngFor="let volunteerBlock of volunteerTimes.sort()"
+      class="volunteer-block"
+    >
+      <div
+        class="volunteer-container"
+        [id]="volunteerBlock.date * 100 + volunteerBlock.startTime"
+      >
+        <p>Date: {{ formatDate(volunteerBlock.date) }}</p>
+        <p>Time: {{ formatTime(volunteerBlock.startTime) }}</p>
+
+        <p>Max Volunteers: {{ volunteerBlock.maxVols }}</p>
+        <p>Currently Signed Up: {{ volunteerBlock.signedUp.length }}</p>
+        <div class="button-container">
+          <button
+            *ngIf="admin"
+            class="button"
+            (click)="showEditModal(volunteerBlock)"
+          >
+            Edit
+          </button>
+          <button *ngIf="admin" class="button" (click)="delete(volunteerBlock)">
+            Delete
+          </button>
+        </div>
+        <button
+          *ngIf="
+            !admin &&
+            !volunteerBlock.signedUp.includes(username) &&
+            volunteerBlock.maxVols > volunteerBlock.signedUp.length
+          "
+          class="button"
+          (click)="signUp(volunteerBlock)"
+        >
+          Sign Up
+        </button>
+        <button
+          *ngIf="!admin && volunteerBlock.signedUp.includes(username)"
+          class="button"
+          (click)="unsignUp(volunteerBlock)"
+        >
+          Remove Sign Up
+        </button>
+      </div>
+    </div>
+  </ul>
+</div>
+
+<!-- Modal for editing max volunteers of block -->
+<div *ngIf="editBlock" class="modal">
+  <div class="edit-modal-content">
+    <h3>Edit Max Volunteers</h3>
+    <p>
+      For {{ formatDate(editBlock.date) }} from
+      {{ formatTime(editBlock.startTime) }}
+    </p>
+    <div class="quantity-container">
+      <button type="button" class="step-button" (click)="increaseValue()">
+        +
+      </button>
+      <input type="number" [(ngModel)]="newMax" min="1" step="1" />
+      <button type="button" class="step-button" (click)="decreaseValue()">
+        -
+      </button>
+    </div>
+    <p *ngIf="editErrorMessage" class="error-message">
+      {{ editErrorMessage }}
+    </p>
+    <div>
+      <button (click)="edit()">Confirm</button>
+      <button (click)="hideEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showAddBlock" class="modal">
+  <div class="modal-content">
+    <h3>Make Block</h3>
+
+    <label for="block-month">Year:</label>
+    <input id="block-year" #blockYear type="number" autocomplete="off" />
+
+    <label for="block-month">Month (1-12):</label>
+    <input id="block-month" #blockMonth type="number" autocomplete="off" />
+
+    <label for="block-day">Day:</label>
+    <input id="block-day" #blockDay type="number" autocomplete="off" />
+
+    <label for="block-startTime">Start Time:</label>
+    <input
+      id="block-startTime"
+      #blockStartTime
+      type="number"
+      autocomplete="off"
+    />
+
+    <label for="block-maxVols">Max Volunteers:</label>
+    <input id="block-maxVols" #blockMaxVols type="number" autocomplete="off" />
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        (click)="
+          add(
+            blockYear.value,
+            blockMonth.value,
+            blockDay.value,
+            blockStartTime.value,
+            blockMaxVols.value
+          )
+        "
+      >
+        Add Block
+      </button>
+      <button type="button" (click)="hideModal()">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<h2>
+  Total Donations:
+  <span class="total-donations-amount">${{ totalDonation$ }}</span>
+</h2>
+<div class="top-donators">
+  <h2>Top Donators</h2>
+
+  <!-- Display if there are no donators -->
+  <div *ngIf="topDonators.length === 0" class="no-donations-message">
+    <p>Nobody has donated yet!</p>
+  </div>
+
+  <!-- Podium for top 3 donators -->
+  <div *ngIf="topDonators.length > 0" class="podium">
+    <div *ngIf="topDonators[1]" class="silver-medal">
+      <span class="badge">{{ topDonators[1].name }}</span>
+      <span class="amount">${{ topDonators[1].donations }}</span>
+    </div>
+    <div *ngIf="topDonators[0]" class="gold-medal">
+      <span class="badge">{{ topDonators[0].name }}</span>
+      <span class="amount">${{ topDonators[0].donations }}</span>
+    </div>
+    <div *ngIf="topDonators[2]" class="bronze-medal">
+      <span class="badge">{{ topDonators[2].name }}</span>
+      <span class="amount">${{ topDonators[2].donations }}</span>
+    </div>
+  </div>
+
+  <!-- Smaller boxes for 4th and 5th donators -->
+  <div *ngIf="topDonators.length > 3" class="small-podium">
+    <div *ngIf="topDonators[3]" class="small-medal">
+      <span class="badge">{{ topDonators[3].name }}</span>
+      <span class="amount">${{ topDonators[3].donations }}</span>
+    </div>
+    <div *ngIf="topDonators.length > 4" class="small-medal">
+      <span class="badge">{{ topDonators[4].name }}</span>
+      <span class="amount">${{ topDonators[4].donations }}</span>
+    </div>
+  </div>
+</div>

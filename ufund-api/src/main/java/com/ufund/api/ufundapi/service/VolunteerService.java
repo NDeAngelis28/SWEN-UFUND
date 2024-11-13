@@ -137,4 +137,8 @@ public class VolunteerService {
         }
         return volunteerBlockDAO.getUserBlocks(user.getUsername());
     }
+
+    public boolean delete(int blockId) throws IOException {
+        return volunteerBlockDAO.delete(blockId);
+    }
 }

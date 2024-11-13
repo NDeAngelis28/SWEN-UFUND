@@ -54,12 +54,21 @@ public class DonatorService {
      * Calls donatorDao to create and save a {@linkplain Donator donator}
      * 
      * @param donator {@linkplain Donator donator} object to be created and saved
-     *
-     * @return new {@link Donator donator} if successful, null otherwise
      * 
      * @throws IOException if an issue with underlying storage
      */
     public void updateDonator(String name, Double donations) throws IOException {
         donatorDao.updateDonator(name, donations);
+    }
+
+    /**
+     * Calls donatorDAO to get total dollar amount of donations
+     * 
+     * @return double of total dollar amount
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    public double getTotalDonationAmount(){
+        return donatorDao.getTotalDonationAmount();
     }
 }

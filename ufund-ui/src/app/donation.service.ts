@@ -6,7 +6,7 @@ import { catchError } from 'rxjs/operators';
 import { Donator } from './donator';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DonationService {
   httpOptions = {
@@ -14,7 +14,7 @@ export class DonationService {
   };
   private donationURL = 'http://localhost:8080/donator';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   getUserDonationAmount(username: string): Observable<Donator> {
     const url = `${this.donationURL}/${username}`;
@@ -22,6 +22,20 @@ export class DonationService {
     return this.http
       .get<Donator>(url, this.httpOptions)
       .pipe(catchError(this.handleError<Donator>('Get User Donation Amount')));
+  }
+
+  getDonators(): Observable<Donator[]> {
+    return this.http
+      .get<Donator[]>(this.donationURL)
+      .pipe(catchError(this.handleError<Donator[]>('getDonators', [])));
+  }
+
+  getTotalDonations(): Observable<number> {
+    const url = `${this.donationURL}/total`;
+
+    return this.http
+      .get<number>(url, this.httpOptions)
+      .pipe(catchError(this.handleError<number>('Total Donations')));
   }
 
   /**

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NeedSearchComponent } from './need-search.component';
+import { TopDonatorComponent } from './top-donator.component';
 
-describe('NeedSearchComponent', () => {
-  let component: NeedSearchComponent;
-  let fixture: ComponentFixture<NeedSearchComponent>;
+describe('TopDonatorComponent', () => {
+  let component: TopDonatorComponent;
+  let fixture: ComponentFixture<TopDonatorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NeedSearchComponent]
+      declarations: [TopDonatorComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NeedSearchComponent);
+    fixture = TestBed.createComponent(TopDonatorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
