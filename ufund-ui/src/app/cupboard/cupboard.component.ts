@@ -40,7 +40,6 @@ export class CupboardComponent implements OnInit {
         }
       },
       (error) => {
-        console.error('Failed to fetch user:', error);
         this.admin = false;
         this.loggedIn = false;
       }
