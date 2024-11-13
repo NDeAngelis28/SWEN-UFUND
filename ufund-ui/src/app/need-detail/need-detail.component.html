@@ -91,8 +91,8 @@
 <!-- Modal for adding to funding basket -->
 <div *ngIf="showAddNeed" class="addModal">
   <div class="modal-content">
-    <h3>Add {{ need?.name | uppercase }} to funding basket</h3>
-    <p>How many units of  would you like to add?</p>
+    <h3>Add to Funding Basket</h3>
+    <p>How many units of {{ need?.name }} would you like to add?</p>
     <div class="quantity-container">
       <button type="button" class="step-button" (click)="increaseValue()">
         +
@@ -109,8 +109,10 @@
         -
       </button>
     </div>
-
+    <pre *ngIf="addErrorMessage" class="addError-message">{{
+      addErrorMessage
+    }}</pre>
     <button (click)="addNeedToBasket(quantityToAdd)">Confirm</button>
-    <button (click)="hideAddNeedModal()">Cancel</button>
+    <button (click)="hideAddNeedAndGoBack()">Cancel</button>
   </div>
 </div>

@@ -21,6 +21,7 @@ export class NeedDetailComponent implements OnInit {
   showAddNeed: boolean  = false;
   quantityToAdd: number = 1;
   maxToAdd: number = 0;
+  addErrorMessage: string = '';
 
   constructor(
     private route: ActivatedRoute, // To get the route parameter
@@ -66,6 +67,8 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
+  /*Add Need Modal Methods */
+
   showAddNeedModal(): void {
     this.showAddNeed = true;
   }
@@ -83,6 +86,11 @@ export class NeedDetailComponent implements OnInit {
     } else {
       this.quantityToAdd = this.need.quantity;
     }
+  }
+
+  hideAddNeedAndGoBack(): void{
+    this.hideAddNeedModal();
+    this.goBack();
   }
   
   decreaseValue(): void{
@@ -104,13 +112,30 @@ export class NeedDetailComponent implements OnInit {
     if(this.helper && this.need){
         var ogQuant = this.need.quantity;
         this.need.quantity = quantityToAdd; // Set the quantity to the user-specified value
-        this.basketService.addNeedBasket(this.need).subscribe();
+        const quantityStr = this.quantityToAdd?.toString();
+        if (!quantityStr || !/^\d+$/.test(quantityStr) || quantityToAdd > this.need.quantity || quantityToAdd <= 0) {
+          this.addErrorMessage = "INVALID QUANTITY!";
+          this.quantityToAdd = 1;
+          console.log("Failed to add need to basket, invalid quantity");
+          return;
+        }
+        this.basketService.addNeedBasket(this.need).subscribe((result) => {
+          if (result == null) {
+            console.log("Added need to basket"); 
+            this.hideAddNeedAndGoBack();
+          } else if (result.type === 'Failed') {
+            console.log("Failed to add need to basket, need already in basket");
+            this.addErrorMessage = "This need is already in your basket!\nYou can edit quantity to fund in your basket!";
+
+          }
+
+        });
         this.need.quantity = ogQuant;
-        this.hideAddNeedModal();
-        this.goBack();
+       
     }
   }
-  
+
+  /* Edit need  */
   edit(
     name: string,
     cost: number,

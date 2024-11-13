@@ -12,14 +12,7 @@ import { LoginComponent } from './login/login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
 import { VolunteerComponent } from './volunteer/volunteer.component';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import { TopDonatorComponent } from './top-donator/top-donator.component';
-=======
->>>>>>> 7f1b983daceceb24dd66c64dabdcdf11856e254e
-=======
-import { TopDonatorComponent } from './top-donator/top-donator.component';
->>>>>>> 43e03ebb45fea2f80a299e317afe0f961587884d
 
 @NgModule({
   declarations: [
@@ -30,17 +23,8 @@ import { TopDonatorComponent } from './top-donator/top-donator.component';
     CheckoutComponent,
     LoginComponent,
     FundingBasketComponent,
-<<<<<<< HEAD
-<<<<<<< HEAD
     VolunteerComponent,
     TopDonatorComponent,
-=======
-    VolunteerComponent
->>>>>>> 7f1b983daceceb24dd66c64dabdcdf11856e254e
-=======
-    VolunteerComponent,
-    TopDonatorComponent,
->>>>>>> 43e03ebb45fea2f80a299e317afe0f961587884d
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
   bootstrap: [AppComponent],
