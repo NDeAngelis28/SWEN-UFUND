@@ -44,6 +44,7 @@ The goal of this project is to create a way for a non-profit homeless shelter to
 | SPA  | Single Page          |
 | UI   | User Interface       |
 | ATP  | Acceptance Test Plan |
+| MVP  | Minimum Viable Product |
 
 ## Requirements
 
