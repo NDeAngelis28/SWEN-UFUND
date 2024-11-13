@@ -51,20 +51,3 @@ html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 
-/* light mode and dark mode implementation */
-
-:root {
-  --background-color: #ffffff;
-  --text-color: #000000;
-}
-
-.dark-theme {
-  --background-color: #1e1e1e;
-  --text-color: #ffffff;
-
-}
-
-body {
-  background-color: var(--background-color);
-  color: var(--text-color);
-}
