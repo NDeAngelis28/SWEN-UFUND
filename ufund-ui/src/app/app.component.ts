@@ -9,21 +9,27 @@ import { User } from './user';
 })
 export class AppComponent {
   title = 'Nap Snack';
-  current_user: String = '';
+  username: String = '';
+  user: User | undefined;
 
   constructor(private basketService: BasketService) {}
 
   ngOnInit(): void {
+    this.updateInfo();
+  }
+
+  updateInfo(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
         if (user) {
           // if user retrieved
-          this.current_user = user.username;
+          this.user = user;
+          this.username = user.username;
         }
       },
       (error) => {
-        console.error('Failed to fetch user:', error);
-        this.current_user = 'Not logged in';
+        this.user = undefined;
+        this.username = 'Not logged in';
       }
     );
   }

@@ -168,7 +168,7 @@ public class VolunteerBoardController {
      */
     @GetMapping("block/{blockTimeKey}")
     public ResponseEntity<String[]> getVolunteersFromBlock(@PathVariable String blockTimeKey) {
-        LOG.info("Get /volunteer/block/" + blockTimeKey);
+        LOG.info("GET /volunteer/block/" + blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -250,18 +250,18 @@ public class VolunteerBoardController {
         }
     }
 
-    @DeleteMapping("delete")
-    public ResponseEntity<VolunteerBlock> deleteNeed(@PathVariable int date, @PathVariable int time){
-        LOG.info("DELETE/volunteer/" + date + time);
+    @DeleteMapping("{blockId}")
+    public ResponseEntity<VolunteerBlock> deleteNeed(@PathVariable int blockId) {
+        LOG.info("DELETE volunteer/" + blockId);
 
-        try{
-            boolean success = volunteerService.delete(date, time);
-            if (success){
+        try {
+            boolean success = volunteerService.delete(blockId);
+            if (success) {
                 return new ResponseEntity<>(HttpStatus.OK);
-            }else{
+            } else {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
-        } catch (IOException e){
+        } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
