@@ -7,9 +7,6 @@ import { NeedService } from '../need.service'; // Service to fetch need data
 import { BasketService } from '../basket.service';
 import { User } from '../user';
 
-
-
-
 @Component({
   selector: 'app-need-detail',
   templateUrl: './need-detail.component.html',
@@ -69,7 +66,6 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
-
   showAddNeedModal(): void {
     this.showAddNeed = true;
   }
@@ -104,9 +100,6 @@ export class NeedDetailComponent implements OnInit {
     }
   }
 
-
-  
-
   addNeedToBasket(quantityToAdd: number): void {
     if(this.helper && this.need){
         var ogQuant = this.need.quantity;
@@ -118,8 +111,6 @@ export class NeedDetailComponent implements OnInit {
     }
   }
   
-
-
   edit(
     name: string,
     cost: number,
