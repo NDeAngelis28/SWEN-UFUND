@@ -13,7 +13,7 @@
 }, {
   "name" : "Baby Oil",
   "cost" : 19.99,
-  "quantity" : 500,
+  "quantity" : 350,
   "type" : "Hygiene",
   "description" : "For the skin"
 }, {
