@@ -30,8 +30,13 @@
   <div class="info-container">
     <h2>Total Donated</h2>
     <p *ngIf="!loggedIn">Please login to view your total donation amount.</p>
-    <p *ngIf="loggedIn">You have donated a total of</p>
-    <h3 *ngIf="loggedIn">${{ donationAmt }}</h3>
+    <p *ngIf="loggedIn && currentUser != 'admin'">
+      You have donated a total of
+    </p>
+    <h4 *ngIf="loggedIn && currentUser == 'admin'">
+      As an admin you cannot volunteer
+    </h4>
+    <h3 *ngIf="loggedIn && currentUser != 'admin'">${{ donationAmt }}</h3>
   </div>
 
   <div class="info-container">
@@ -40,12 +45,13 @@
       Please login to view the times you have volunteered for.
     </p>
     <div *ngIf="loggedIn">
-      <h4 *ngIf="volunteerBlocks.length != 0">
+      <h4 *ngIf="volunteerBlocks.length != 0 && currentUser != 'admin'">
         You are currently volunteering
       </h4>
-      <h4 *ngIf="volunteerBlocks.length == 0">
+      <h4 *ngIf="volunteerBlocks.length == 0 && currentUser != 'admin'">
         You are not signed up for any blocks
       </h4>
+      <h4 *ngIf="currentUser == 'admin'">As an admin you cannot volunteer</h4>
       <a
         *ngFor="let block of volunteerBlocks"
         class="block-box"

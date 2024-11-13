@@ -16,6 +16,7 @@ export class LoginComponent {
   errorMessage: string = "";
   donationAmt: string = '0';
   volunteerBlocks: VolunteerBlock[] = [];
+  currentUser: string = '';
 
   constructor(private appComponent: AppComponent,
     private basketService: BasketService, private volunteerBlockService: VolunteerService, private donationService: DonationService) { }
@@ -25,6 +26,7 @@ export class LoginComponent {
       (user: User) => {
         if (user) { // if user retrieved
           this.loggedIn = true;
+          this.currentUser = user.username;
           this.updateDonationAmt(user.username);
           this.appComponent.updateInfo();
           this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
@@ -32,6 +34,7 @@ export class LoginComponent {
       },
       error => {
         this.loggedIn = false;
+        this.currentUser = '';
         this.appComponent.updateInfo();
       }
     );
@@ -42,6 +45,7 @@ export class LoginComponent {
       response => {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
+        this.currentUser = username;
         this.errorMessage = "";
         this.appComponent.updateInfo();
         this.updateDonationAmt(username);
@@ -57,6 +61,7 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.currentUser = '';
           this.updateDonationAmt(username);
           this.appComponent.updateInfo();
       })
@@ -71,6 +76,7 @@ export class LoginComponent {
       response => {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
+        this.currentUser = username;
         this.errorMessage = '';
         this.appComponent.updateInfo();
         this.donationAmt = '0';
@@ -87,6 +93,7 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.currentUser = '';
           this.volunteerBlocks = [];
           this.appComponent.updateInfo();
           this.updateDonationAmt(username);
@@ -111,6 +118,7 @@ export class LoginComponent {
   logOut() {
     this.basketService.logOut().subscribe((result) => {
       this.loggedIn = false;
+      this.currentUser = '';
       this.appComponent.updateInfo();
     });
   }
