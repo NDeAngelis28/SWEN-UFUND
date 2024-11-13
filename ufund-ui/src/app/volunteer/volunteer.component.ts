@@ -195,7 +195,7 @@ export class VolunteerComponent {
     if (this.editBlock == null || this.newMax == null) {
       this.hideEditModal();
       return;
-    } else if (this.newMax < 0) {
+    } else if (this.newMax <= 0) {
       this.editErrorMessage = 'INVALID QUANTITY';
       return;
     }
@@ -237,10 +237,10 @@ export class VolunteerComponent {
     if (this.editBlock == null || this.newMax == null) {
       return;
     }
-    if (this.newMax > 0) {
+    if (this.newMax > 1) {
         this.newMax--;
     } else {
-      this.newMax = 0;
+      this.newMax = 1;
     }
     this.editErrorMessage = '';
   }
