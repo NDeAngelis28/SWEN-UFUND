@@ -1,19 +1,19 @@
 [ {
   "name" : "Soup",
   "cost" : 10.99,
-  "quantity" : 20,
+  "quantity" : 10,
   "type" : "Food",
   "description" : "Clam Chowder Soup"
 }, {
   "name" : "Winter Jacket",
   "cost" : 39.99,
-  "quantity" : 15,
+  "quantity" : 10,
   "type" : "Clothes",
   "description" : "Warm jackets for the snow"
 }, {
   "name" : "Baby Oil",
   "cost" : 19.99,
-  "quantity" : 500,
+  "quantity" : 400,
   "type" : "Hygiene",
   "description" : "For the skin"
 }, {
