@@ -63,11 +63,13 @@ export class LoginComponent {
   }
 
   /**Helper method for username validity */
+
   isValidUsername(username: string): boolean{
     const regex = /^[A-Za-z0-9]/
     return regex.test(username);
   }
 
+  /**sign up */
   signUp(username : string) {
     if (username == "" || username == undefined) {
       this.errorMessage = "Username Cannot Be Blank!";
@@ -95,6 +97,7 @@ export class LoginComponent {
         this.donationAmt = '0';
         this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
         this.updateDonationAmt(username);
+        console.log("Added");
       },
       error => {
         // Set loggedIn to false for any 400 or 500 level errors
