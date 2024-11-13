@@ -36,7 +36,11 @@ export class LoginComponent {
       }
     );
   }
-  
+  isValidUsername(username: string): boolean{
+    const regex = /^[A-Za-z0-9]/
+    return regex.test(username);
+  }
+
   logIn(username : string) {
     this.basketService.logIn(username).subscribe(
       response => {
@@ -67,6 +71,18 @@ export class LoginComponent {
       this.errorMessage = "Username Cannot Be Blank!";
       return;
     }
+
+    if(!(this.isValidUsername(username))){
+      this.errorMessage = "Username can only have letters or numbers";
+      console.log("Failed to add user, username has special character");
+      return;
+    }
+    if(username.length > 20){
+      this.errorMessage = "Username can only be 20 characters long";
+      console.log("Failed to add user, username is too long");
+      return;
+    }
+    
     this.basketService.signUp(username).subscribe(
       response => {
         // Set loggedIn to true for successful responses
