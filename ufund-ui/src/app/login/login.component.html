@@ -34,7 +34,7 @@
       You have donated a total of
     </p>
     <h4 *ngIf="loggedIn && currentUser == 'admin'">
-      As an admin you cannot volunteer
+      As an admin you cannot donate
     </h4>
     <h3 *ngIf="loggedIn && currentUser != 'admin'">${{ donationAmt }}</h3>
   </div>
