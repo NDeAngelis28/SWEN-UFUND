@@ -12,6 +12,7 @@ import { LoginComponent } from './login/login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
 import { VolunteerComponent } from './volunteer/volunteer.component';
+import { TopDonatorComponent } from './top-donator/top-donator.component';
 
 @NgModule({
   declarations: [
@@ -22,14 +23,10 @@ import { VolunteerComponent } from './volunteer/volunteer.component';
     CheckoutComponent,
     LoginComponent,
     FundingBasketComponent,
-    VolunteerComponent
+    VolunteerComponent,
+    TopDonatorComponent,
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    FormsModule,
-    HttpClientModule
-  ],
-  bootstrap: [AppComponent]
+  imports: [BrowserModule, AppRoutingModule, FormsModule, HttpClientModule],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

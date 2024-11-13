@@ -12,6 +12,7 @@ import java.io.File;
 import java.util.HashMap;
 
 // Colin Cannell
+// Nick DeAngelis
 
 /**
  * Donator Data Access Object
@@ -99,5 +100,19 @@ public class DonatorFileDAO implements DonatorDAO {
             }
             save();
         }
+    }
+
+    /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public double getTotalDonationAmount(){
+        double total = 0;
+        synchronized(donators){
+            for (Donator donator: donators.values()){
+                total += donator.getDonations();
+            }
+        }
+        return total;
     }
 }

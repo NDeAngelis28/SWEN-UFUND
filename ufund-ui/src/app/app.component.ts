@@ -2,18 +2,17 @@ import { Component } from '@angular/core';
 import { BasketService } from './basket.service';
 import { User } from './user';
 
-
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'Snack \'n Nap';
+  title = 'Nap Snack';
   username: String = '';
   user: User | undefined;
 
-  constructor(private basketService: BasketService) { }
+  constructor(private basketService: BasketService) {}
 
   ngOnInit(): void {
     this.updateInfo();
@@ -22,16 +21,16 @@ export class AppComponent {
   updateInfo(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
-        if (user) { // if user retrieved
+        if (user) {
+          // if user retrieved
           this.user = user;
           this.username = user.username;
         }
       },
-      error => {
+      (error) => {
         this.user = undefined;
         this.username = 'Not logged in';
       }
     );
   }
 }
-
