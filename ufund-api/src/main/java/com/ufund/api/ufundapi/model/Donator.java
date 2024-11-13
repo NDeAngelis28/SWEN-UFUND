@@ -1,9 +1,8 @@
 package com.ufund.api.ufundapi.model;
-// @Author Colin Cannell
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+// @Author Colin Cannell
 /*
  * Donator class
  */
@@ -62,6 +61,13 @@ public class Donator {
     public void setName(String name) {
         this.name = name;
     }
+    
+    @Override
+    public int hashCode() {
+        return name.hashCode();
+    }
+
+    
 
     @Override
     public String toString() {

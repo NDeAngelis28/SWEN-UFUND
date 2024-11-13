@@ -6,6 +6,7 @@ import { CupboardComponent } from './cupboard/cupboard.component';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
 import { LoginComponent } from './login/login.component';
+import { VolunteerComponent } from './volunteer/volunteer.component';
 
 const routes: Routes = [ 
 { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
@@ -13,7 +14,8 @@ const routes: Routes = [
 { path: 'detail/:name', component: NeedDetailComponent },
 { path: 'cupboard', component: CupboardComponent },
 { path: 'funding-basket', component: FundingBasketComponent },
-{ path: 'login', component: LoginComponent }
+{ path: 'login', component: LoginComponent },
+{path: 'volunteer', component: VolunteerComponent}
 
 ];
 

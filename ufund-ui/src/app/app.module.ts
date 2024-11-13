@@ -8,10 +8,10 @@ import { AppComponent } from './app.component';
 import { CupboardComponent } from './cupboard/cupboard.component';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { NeedSearchComponent } from './need-search/need-search.component';
 import { LoginComponent } from './login/login.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { FundingBasketComponent } from './funding-basket/funding-basket.component';
+import { VolunteerComponent } from './volunteer/volunteer.component';
 
 @NgModule({
   declarations: [
@@ -19,10 +19,10 @@ import { FundingBasketComponent } from './funding-basket/funding-basket.componen
     CupboardComponent,
     NeedDetailComponent,
     DashboardComponent,
-    NeedSearchComponent,
-    LoginComponent,
     CheckoutComponent,
-    FundingBasketComponent
+    LoginComponent,
+    FundingBasketComponent,
+    VolunteerComponent
   ],
   imports: [
     BrowserModule,

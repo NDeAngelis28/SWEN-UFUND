@@ -2,9 +2,12 @@
 <nav>
   <a routerLink="/dashboard">Dashboard</a>
   <a routerLink="/cupboard">Cupboard</a>
-  <a routerLink="/funding-basket">Funding Basket</a>
+  <a routerLink="/funding-basket" *ngIf="username != 'admin' && user != null"
+    >Funding Basket</a
+  >
+  <a routerLink="/volunteer">Volunteer Board</a>
 
-  <a routerLink="/login" id="current_user"> {{ current_user }}</a>
+  <a routerLink="/login" id="current_user"> {{ username }}</a>
 </nav>
 
 <router-outlet></router-outlet>

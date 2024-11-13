@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NeedSearchComponent } from './need-search.component';
+import { VolunteerComponent } from './volunteer.component';
 
-describe('NeedSearchComponent', () => {
-  let component: NeedSearchComponent;
-  let fixture: ComponentFixture<NeedSearchComponent>;
+describe('VolunteerComponent', () => {
+  let component: VolunteerComponent;
+  let fixture: ComponentFixture<VolunteerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NeedSearchComponent]
+      declarations: [VolunteerComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NeedSearchComponent);
+    fixture = TestBed.createComponent(VolunteerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
