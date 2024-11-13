@@ -231,3 +231,5 @@ This image shows the code coverage of our API at the current moment. We 0 missed
 (2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
 
 (2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
+
+(2024/11/13): Sprint 3 - We have fixed a lot of the input errors found while acceptance test planning with the other team. We also added more error checking throughout the whole website, especially in checkout, to help the user use the website smoothly. Our MVP was improved, all in adition to our 10% extra additions.
