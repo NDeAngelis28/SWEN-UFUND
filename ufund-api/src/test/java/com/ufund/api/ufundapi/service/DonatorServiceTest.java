@@ -100,4 +100,14 @@ class DonatorServiceTest {
         assertThrows(IOException.class, () -> donatorService.updateDonator(name, donations));
         verify(donatorDao, times(1)).updateDonator(name, donations);
     }
+
+    @Test
+    public void testDelete() throws IOException {
+        Double total = 100.01;
+
+        when(donatorDao.getTotalDonationAmount()).thenReturn(total);
+        Double res = donatorService.getTotalDonationAmount();
+
+        assertEquals(total, res);
+    }
 }

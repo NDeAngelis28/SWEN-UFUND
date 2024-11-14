@@ -61,4 +61,19 @@ class DonatorTest {
         // Assert
         assertEquals(expectedString, result);
     }
+
+    @Test
+    public void testHash() {
+        // Arrange
+        Donator donator1 = new Donator("Alice", 100.0);
+        Donator donator2 = new Donator("Alice", 200.0);
+        Donator donator3 = new Donator("Bob", 100.0);
+
+        // Act & Assert
+        assertEquals(donator1.hashCode(), donator2.hashCode(),
+                "Hash codes should match for donators with the same name");
+        assertNotEquals(donator1.hashCode(), donator3.hashCode(),
+                "Hash codes should not match for donators with different names");
+
+    }
 }

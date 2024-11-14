@@ -256,4 +256,12 @@ public class VolunteerServiceTest {
         VolunteerBlock[] res = volService.getUserBlocks();
         assertNull(res);
     }
+
+    @Test
+    public void testDelete() throws IOException {
+        int blockid = 20241019;
+        when(mockVolDAO.delete(blockid)).thenReturn(true);
+        boolean res = volService.delete(blockid);
+        assertTrue(res);
+    }
 }

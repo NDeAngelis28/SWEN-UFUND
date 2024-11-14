@@ -348,4 +348,45 @@ public class VolunteerBoardControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
+    @Test
+    public void testDeleteBlock() throws IOException {
+        // Setup
+        int time = 2024201204;
+
+        when(mockVolService.delete(time)).thenReturn(true);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+
+        // Analyze
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+    }
+
+    @Test
+    public void testDeleteBlockFailed() throws IOException {
+        // Setup
+        int time = 2024201204;
+
+        when(mockVolService.delete(time)).thenReturn(false);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+
+        // Analyze
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    }
+
+    @Test
+    public void testDeleteBlockHandleException() throws IOException {
+        // Setup
+        int time = 2024201204;
+
+        doThrow(new IOException()).when(mockVolService).delete(time);
+
+        // Invoke
+        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+
+        // Analyze
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+    }
 }

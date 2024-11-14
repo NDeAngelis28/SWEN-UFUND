@@ -251,7 +251,7 @@ public class VolunteerBoardController {
     }
 
     @DeleteMapping("{blockId}")
-    public ResponseEntity<VolunteerBlock> deleteNeed(@PathVariable int blockId) {
+    public ResponseEntity<VolunteerBlock> deleteBlock(@PathVariable int blockId) {
         LOG.info("DELETE volunteer/" + blockId);
 
         try {
