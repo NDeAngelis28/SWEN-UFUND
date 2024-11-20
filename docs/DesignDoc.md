@@ -129,7 +129,7 @@ The user opens the website and is met with a welcome message, the name of the si
 - UserService - The Service class for the User Funding Basket and other User functions
 - DonatorController - The RestAPI Controller class to retrieve information about donations
 - DonatorService - The Service class for Donation stats
-- VolunteerBoardController - The RestAPI Controler class for the volunteer board
+- VolunteerBoardController - The RestAPI Controller class for the volunteer board
 - VolunteerService - The Service class for the volunteer board actions
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
@@ -199,8 +199,7 @@ Our U-Fund API has full JUnit testing, with all tests passing and 100% code cove
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
-All user stories developed so far have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria.
-The only stories to not have been developed are the 10% enhancement stories, currently in the product backlog. There are no concerns at this time.
+All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
