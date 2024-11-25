@@ -15,13 +15,13 @@ export class CupboardComponent implements OnInit {
   selectedNeed: Need | null = null; // Track the selected need for modal
   quantityToAdd: number = 1; // Track quantity to add
   search: string = '';
-  active_button: number = 2;
+  active_button: number = 0;
   admin: boolean = false; // Track if the user is an admin
   loggedIn: boolean = false;
   showAddNeed: boolean = false; // Track if the Add Need modal should be visible
   errorMessage: string = ''; // Track add error message for Admins
   addErrorMessage: string = ''; // Error message for Helpers
-  search_placeholder: string = 'Select a Way to Search';
+  search_placeholder: string = 'Search By Name';
 
   constructor(
     private needService: NeedService,
