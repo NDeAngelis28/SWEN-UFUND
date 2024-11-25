@@ -46,6 +46,9 @@
         >
           Sign Up
         </button>
+        <span *ngIf="volunteerBlock.signedUp.includes(username)"
+          >YOU ARE SIGNED UP FOR THIS BLOCK</span
+        >
         <button
           *ngIf="!admin && volunteerBlock.signedUp.includes(username)"
           class="button"
