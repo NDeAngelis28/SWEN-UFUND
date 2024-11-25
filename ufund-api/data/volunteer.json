@@ -1,17 +1,16 @@
 [ {
-  "date" : 20241109,
-  "startTime" : 1,
-  "maxVols" : 6,
-  "signedUp" : [ "travis" ]
+  "date" : 20241209,
+  "startTime" : 9,
+  "maxVols" : 4,
+  "signedUp" : [ "travis", "Billy Joel", "Tom" ]
 }, {
-  "date" : 20007740,
-  "startTime" : 20,
-  "maxVols" : 6,
-  "signedUp" : [ "Travis", "Bill", "greg", "bobby", "travis" ]
+  "date" : 20241114,
+  "startTime" : 12,
+  "maxVols" : 2,
+  "signedUp" : [ "pip" ]
 }, {
-  "date" : 20007749,
-  "startTime" : 20,
-  "maxVols" : 6,
+  "date" : 20241115,
+  "startTime" : 15,
+  "maxVols" : 2,
   "signedUp" : [ ]
-}
-]
+} ]

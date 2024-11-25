@@ -105,4 +105,27 @@ class DonatorFileDAOTest {
         assertEquals(150.0, result.getDonations());
         verify(mockObjectMapper, times(1)).writeValue(any(File.class), any());
     }
+
+    @Test
+    void testGetTotalDonationAmount() {
+        // Act
+        double result = assertDoesNotThrow(() -> donatorFileDAO.getTotalDonationAmount(),
+                "Unexpected exception thrown");
+
+        // Assert
+        assertEquals(179.98, result, 0.001);
+    }
+
+    @Test
+    void testGetTotalDonationAmount_NoDonators() {
+        // Arrange
+        donatorFileDAO.donators = new HashMap<>();
+
+        // Act
+        double result = assertDoesNotThrow(() -> donatorFileDAO.getTotalDonationAmount(),
+                "Unexpected exception thrown");
+
+        // Assert
+        assertEquals(0.0, result, 0.001);
+    }
 }
