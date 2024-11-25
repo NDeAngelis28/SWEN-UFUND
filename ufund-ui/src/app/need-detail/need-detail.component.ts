@@ -67,6 +67,11 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
+  isValidInput(input: String): boolean{
+    const regex = /^[A-Za-z0-9]+$/
+    return regex.test(input.toString());
+  }
+
   /*Add Need Modal Methods */
 
   showAddNeedModal(): void {
@@ -149,9 +154,11 @@ export class NeedDetailComponent implements OnInit {
     if (!name) {
       return;
     }
+    const maxSafeInt = 2147483647; // javas max safe number, typescripts is larger 
+  
 
     const needCost = document.getElementById('need-cost');
-    if (isNaN(cost) || cost <= 0) {
+    if (isNaN(cost) || cost <= 0 || cost > maxSafeInt) {
       if (needCost) {
         needCost.style.border = '1px solid red';
       }
@@ -163,7 +170,7 @@ export class NeedDetailComponent implements OnInit {
     }
 
     const needQuan = document.getElementById('need-quantity');
-    if (quantity <= 0 || isNaN(quantity)) {
+    if (quantity <= 0 || isNaN(quantity) || quantity > maxSafeInt) {
       if (needQuan) {
         needQuan.style.border = '1px solid red';
       }
@@ -180,19 +187,30 @@ export class NeedDetailComponent implements OnInit {
         needType.style.border = '1px solid red';
       }
       errors = true;
-    } else {
+    } 
+    if(!(this.isValidInput(type.trim()))){
+      if (needType) {
+        needType.style.border = '1px solid red';
+      }
+     
+      errors = true;
+      
+      
+    }
+    else {
       if (needType) {
         needType.style.border = '';
       }
     }
 
     const needDesc = document.getElementById('need-desc');
-    if (!description) {
+    if (!description || !(this.isValidInput(description))) {
       if (needDesc) {
         needDesc.style.border = '1px solid red';
       }
       errors = true;
-    } else {
+    } 
+    else {
       if (needDesc) {
         needDesc.style.border = '';
       }
