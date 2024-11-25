@@ -319,4 +319,33 @@ public class VolunteerBlockFileDAOTest {
                 assertTrue(Arrays.asList(expected).containsAll(Arrays.asList(result))
                                 && Arrays.asList(result).containsAll(Arrays.asList(expected)));
         }
+
+        @Test
+        public void testDeleteVolunteerBlockSuccess() throws IOException {
+                int date = 20241105;
+                int startTime = 15;
+                int blockKey = date * 100 + startTime;
+
+                // Ensure the block exists in the map
+                assertTrue(volFileDAO.blocksMap.containsKey(blockKey));
+
+                boolean result = assertDoesNotThrow(() -> volFileDAO.delete(blockKey),
+                                "Unexpected exception thrown");
+
+                assertTrue(result);
+                assertFalse(volFileDAO.blocksMap.containsKey(blockKey));
+        }
+
+        @Test
+        public void testDeleteVolunteerBlockFail() throws IOException {
+                int nonExistentBlockKey = 2024110912;
+
+                // Ensure the block does not exist in the map
+                assertFalse(volFileDAO.blocksMap.containsKey(nonExistentBlockKey));
+
+                boolean result = assertDoesNotThrow(() -> volFileDAO.delete(nonExistentBlockKey),
+                                "Unexpected exception thrown");
+
+                assertFalse(result);
+        }
 }

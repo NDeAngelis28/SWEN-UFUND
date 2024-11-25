@@ -8,10 +8,13 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -110,5 +113,28 @@ class DonatorControllerTest {
                 .andExpect(status().isInternalServerError());
 
         verify(donatorService, times(1)).getDonators();
+    }
+
+    @Test
+    void testGetTotalDonationAmount() throws Exception {
+        // Arrange
+        Double total = 150.59;
+
+        when(donatorService.getTotalDonationAmount()).thenReturn(total);
+
+        // Act & Assert
+        ResponseEntity<Double> res = donatorController.getTotalDonationAmount();
+        assertEquals(total, res.getBody());
+        assertEquals(HttpStatus.OK, res.getStatusCode());
+    }
+
+    @Test
+    void testGetTotalDonationAmountInternalServerError() throws Exception {
+        // Arrange
+        when(donatorService.getTotalDonationAmount()).thenThrow(new RuntimeException("Internal error"));
+
+        // Act & Assert
+        ResponseEntity<Double> res = donatorController.getTotalDonationAmount();
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, res.getStatusCode());
     }
 }

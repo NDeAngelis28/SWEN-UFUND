@@ -1,6 +1,9 @@
 [ {
+  "name" : "Alex",
+  "donations" : 2248.28
+}, {
   "name" : "pip",
-  "donations" : 119.97
+  "donations" : 19.97
 }, {
   "name" : "travis",
   "donations" : 10874.48

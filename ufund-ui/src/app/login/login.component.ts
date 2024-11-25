@@ -16,6 +16,7 @@ export class LoginComponent {
   errorMessage: string = "";
   donationAmt: string = '0';
   volunteerBlocks: VolunteerBlock[] = [];
+  currentUser: string = '';
 
   constructor(private appComponent: AppComponent,
     private basketService: BasketService, private volunteerBlockService: VolunteerService, private donationService: DonationService) { }
@@ -25,6 +26,7 @@ export class LoginComponent {
       (user: User) => {
         if (user) { // if user retrieved
           this.loggedIn = true;
+          this.currentUser = user.username;
           this.updateDonationAmt(user.username);
           this.appComponent.updateInfo();
           this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
@@ -32,16 +34,22 @@ export class LoginComponent {
       },
       error => {
         this.loggedIn = false;
+        this.currentUser = '';
         this.appComponent.updateInfo();
       }
     );
   }
-  
+  isValidUsername(username: string): boolean{
+    const regex = /^[A-Za-z0-9]/
+    return regex.test(username);
+  }
+
   logIn(username : string) {
     this.basketService.logIn(username).subscribe(
       response => {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
+        this.currentUser = username;
         this.errorMessage = "";
         this.appComponent.updateInfo();
         this.updateDonationAmt(username);
@@ -57,6 +65,7 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.currentUser = '';
           this.updateDonationAmt(username);
           this.appComponent.updateInfo();
       })
@@ -67,10 +76,23 @@ export class LoginComponent {
       this.errorMessage = "Username Cannot Be Blank!";
       return;
     }
+
+    if(!(this.isValidUsername(username))){
+      this.errorMessage = "Username can only have letters or numbers";
+      console.log("Failed to add user, username has special character");
+      return;
+    }
+    if(username.length > 20){
+      this.errorMessage = "Username can only be 20 characters long";
+      console.log("Failed to add user, username is too long");
+      return;
+    }
+    
     this.basketService.signUp(username).subscribe(
       response => {
         // Set loggedIn to true for successful responses
         this.loggedIn = true;
+        this.currentUser = username;
         this.errorMessage = '';
         this.appComponent.updateInfo();
         this.donationAmt = '0';
@@ -87,6 +109,7 @@ export class LoginComponent {
             case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
             default: { this.errorMessage = "An error has occurred"; break; }
           };
+          this.currentUser = '';
           this.volunteerBlocks = [];
           this.appComponent.updateInfo();
           this.updateDonationAmt(username);
@@ -111,6 +134,7 @@ export class LoginComponent {
   logOut() {
     this.basketService.logOut().subscribe((result) => {
       this.loggedIn = false;
+      this.currentUser = '';
       this.appComponent.updateInfo();
     });
   }

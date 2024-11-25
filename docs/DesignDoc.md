@@ -39,11 +39,12 @@ The goal of this project is to create a way for a non-profit homeless shelter to
 
 > _**[Sprint 4]** Provide a table of terms and acronyms._
 
-| Term | Definition           |
-| ---- | -------------------- |
-| SPA  | Single Page          |
-| UI   | User Interface       |
-| ATP  | Acceptance Test Plan |
+| Term | Definition             |
+| ---- | ---------------------- |
+| SPA  | Single Page            |
+| UI   | User Interface         |
+| ATP  | Acceptance Test Plan   |
+| MVP  | Minimum Viable Product |
 
 ## Requirements
 
@@ -126,6 +127,10 @@ The user opens the website and is met with a welcome message, the name of the si
 - CupboardService - The Service class for the Needs Cupboard
 - UserController - The RestAPI Controller class for the User Funding Basket and other User actions
 - UserService - The Service class for the User Funding Basket and other User functions
+- DonatorController - The RestAPI Controller class to retrieve information about donations
+- DonatorService - The Service class for Donation stats
+- VolunteerBoardController - The RestAPI Controller class for the volunteer board
+- VolunteerService - The Service class for the volunteer board actions
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -140,12 +145,14 @@ The user opens the website and is met with a welcome message, the name of the si
 
 - CupboardFileDAO - The Persistence class for the Needs Cupboard
 - UserFileDAO - The Persistence class for the active users and their funding baskets
+- DonatorFileDAO - The Persistence class to retrieve and manipulate donators
+- VolunteerBlockFileDAO - The Persistence class for the volunteer board
 
-> _**[3 & 4]** Provide a summary of this tier of your architecture. This
+> _**[4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier.
+This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request. The classes work with the file.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -154,26 +161,21 @@ This tier contains the actual methods to handle the requests. When the HTTP requ
 
 ## OO Design Principles
 
-- Controller - We use the Controller principle by having controller classes that act as seperators between the service layer and the HTTP requests.
-- Single Responsibility - We use the Single Responsibility principle by having the controller methods each handle a single HTTP requests, and this theme is repeated in all our classes.
-- Dependency Injection - We use the Dependency Injection principle by having the cupboardDAO and cupboardService classes injected into the classes where they are involved.
-- Information Expert - We use the Information Expert principle by having only the DAO classes have access to the data file where information is stored.
-- Low Coupling - We use the Low Coupling principle by using injection of classes such as the UserService class into the UserController class, where the implementation of the service class can be altered, but the controller can remain the same, as it only calls method names to be done, not actually interacting with any of the UserService inner workings.
-- Law Demeter - We use the Law of Demeter principle by including avoiding multi-layered .get()'s, and by having a service layer between the controller and the fileDAO layer.
+_**[Sprint 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
-### Key OO Design Principles
+Some key design principles in our design so far are Dependency Injection, Low Coupling, Law of Demeter, .
 
-_**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
-
-Some key design principles in our design so far are Dependecy Injection and Low Coupling.
-
-Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, testability, and reduces the need to change a class if a class injected into changes. The dependency's can be seen in the UML diagram below.
+Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross-communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that the Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, and testability, and reduces the need to change a class if a class is injected into changes. The dependencies can be seen in the UML diagram below.
 
 Low Coupling is used in our design in multiple ways. One major place that the Low Coupling principle is used is in the connection between the UserService class and the UserFileDAO class and similarly, the CupboardService and CupboardFileDAO classes. The UserService class has all of the UserFileDAO's implementation and functions abstracted away by the interface UserDAO, which is what UserService actually interacts with. Because of this, UserService has no reliance on the internal details of UserFileDAO, and cannot even access them, as it only calls methods from the UserDAO interface. The Low Coupling principle is used at other levels in our project, but this is the most clear and direct implementation of it. The use of this principle increases the testability and reusability of the code, and most importantly, means that if the implementation of the UserFileDAO class is altered or otherwise changes, it makes no impact on the UserService class. The low coupling & loose coupling can be seen through the UML diagram below, where the Service classes interact with the FileDAO classes through the DAO interfaces.
 
+The Law of Demeter is used in all aspects and tiers of our design. We avoid having multiple layers of .get() like functions. This is done by containing the required manipulator methods in their respective classes, and updates on objects are done specifically in their own class. At this point in our project, we have a lot of objects all working together, however, we have set them up to work beside one another and not "on top" of each other, avoiding getting all of the state from one object into another. Mostly, the only classes to manipulate the object are the ones that are directly related, aka, have the same name. Endless chaining of methods to manipulate an object is avoided in this way. This principle is used across all tiers in our design.
+
+The High Cohesion principle is something that was implemented across our project since class and module focuses on a single, well-defined responsibility. For example, the UserService is dedicated exclusively to managing user-related business logic, such as updating user information, handling user-related funding baskets, and coordinating with the CupboardService when cross-communication is needed. Similarly, the CupboardService manages all cupboard-related operations, such as inventory and storage functionality, without overlapping into user-specific tasks. Each DAO class is solely responsible for persisting data and abstracting file-based operations through its respective interfaces. This strict adherence to a single-purpose for each module minimizes overlap and side effects between classes, making each component easier to understand, test, and maintain. Using High Cohesion enhances our code readability which ensures that changes are localized to specific classes, and supports reusability by maintaining clearly defined roles for each part of the system. This can also be visualized in our UML diagram, where class responsibilities are distinctly outlined.
+
 ![UML Class Diagram](uml-diagram.png)
 
-> _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
+> _**[Sprint 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
 
@@ -189,6 +191,8 @@ Low Coupling is used in our design in multiple ways. One major place that the Lo
 > _This section will provide information about the testing performed
 > and the results of the testing._
 
+Our U-Fund API has full JUnit testing, with all tests passing and 100% code coverage. We currently have 191 tests.
+
 ### Acceptance Testing
 
 > _**[Sprint 4]** Report on the number of user stories that have passed all their
@@ -197,8 +201,7 @@ Low Coupling is used in our design in multiple ways. One major place that the Lo
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
 
-All user stories developed so far have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria.
-The only stories to not have been developed are the 10% enhancement stories, currently in the product backlog. There are no concerns at this time.
+All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
@@ -207,7 +210,7 @@ The only stories to not have been developed are the 10% enhancement stories, cur
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
 
-> _**[Sprint 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
+> _**[Sprint 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 
 Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage.
@@ -222,3 +225,5 @@ This image shows the code coverage of our API at the current moment. We 0 missed
 (2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
 
 (2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
+
+(2024/11/13): Sprint 3 - We have fixed a lot of the input errors found while acceptance test planning with the other team. We also added more error checking throughout the whole website, especially in checkout, to help the user use the website smoothly. Our MVP was improved, all in adition to our 10% extra additions.
