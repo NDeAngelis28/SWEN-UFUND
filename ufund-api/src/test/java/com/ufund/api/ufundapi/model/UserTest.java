@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
@@ -16,10 +17,10 @@ import org.junit.jupiter.api.Test;
  * @author Travis Brown (tmb5932)
  */
 @Tag("Model-tier")
-public class UserTest {
+class UserTest {
 
     @Test
-    public void testCreate() {
+    void testCreate() {
         String username = "CoolGuy22";
         HashMap<String, Integer> basket = new HashMap<>();
         basket.put("need1", 1);
@@ -32,7 +33,7 @@ public class UserTest {
     }
 
     @Test
-    public void testUsername() {
+    void testUsername() {
         String ogUsername = "user222";
         String newUsername = "CoolGuy";
         HashMap<String, Integer> basket = new HashMap<>();
@@ -44,7 +45,7 @@ public class UserTest {
     }
 
     @Test
-    public void testBasket() {
+    void testBasket() {
         String username = "user222";
         HashMap<String, Integer> ogBasket = new HashMap<>();
         ogBasket.put("oldneed1", 1);
@@ -60,7 +61,7 @@ public class UserTest {
     }
 
     @Test
-    public void testAddToBasket() {
+    void testAddToBasket() {
         String username = "user222";
         HashMap<String, Integer> basket = new HashMap<>();
 
@@ -77,7 +78,7 @@ public class UserTest {
     }
 
     @Test
-    public void testToString() {
+    void testToString() {
         String username = "user222";
         HashMap<String, Integer> basket = new HashMap<>();
 
@@ -89,7 +90,7 @@ public class UserTest {
     }
 
     @Test
-    public void testEquals() {
+    void testEquals() {
         String username = "user222";
         HashMap<String, Integer> basket = new HashMap<>();
         basket.put("need1", 2);
@@ -111,7 +112,7 @@ public class UserTest {
         User userName = new User("diffUsername", basket);
         User userBasket = new User(username, newBasket);
 
-        assertNotEquals(userSame1, null);
+        assertNotNull(userSame1);
         assertNotEquals(userSame1, Integer.valueOf(0));
         assertEquals(userSame1, userSame2);
         assertEquals(userSame1, userSame3);

@@ -33,7 +33,7 @@ public class DonatorController {
      */
     @GetMapping("{name}")
     public ResponseEntity<Donator> getDonator(@PathVariable String name) {
-        LOG.info(String.format("GET /donator/%s", name));
+        LOG.log(Level.INFO, "GET /donator/{0}", name);
         try {
             Donator donator = donatorService.getDonator(name);
             if (donator == null) {
@@ -56,7 +56,7 @@ public class DonatorController {
      */
     @GetMapping("")
     public ResponseEntity<Donator[]> getDonators() {
-        LOG.info("GET /donator");
+        LOG.log(Level.INFO, "GET /donator");
         try {
             Donator[] donators = donatorService.getDonators();
             return new ResponseEntity<>(donators, HttpStatus.OK);
@@ -75,7 +75,7 @@ public class DonatorController {
      */
     @GetMapping("total")
     public ResponseEntity<Double> getTotalDonationAmount() {
-        LOG.info("GET /donator/total");
+        LOG.log(Level.INFO, "GET /donator/total");
         try {
             Double total = donatorService.getTotalDonationAmount();
             return new ResponseEntity<>(total, HttpStatus.OK);

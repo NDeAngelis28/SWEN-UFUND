@@ -63,7 +63,7 @@ public class CupboardController {
      */
     @PostMapping("need")
     public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-        LOG.info(String.format("POST /cupboard/need %s", need));
+        LOG.log(Level.INFO, "POST /cupboard/need {0}", need);
         try {
             Need newNeed = cupboardService.createNeed(need);
             if (newNeed != null) {
@@ -91,7 +91,7 @@ public class CupboardController {
      */
     @DeleteMapping("need/{name}")
     public ResponseEntity<Need> deleteNeed(@PathVariable String name) {
-        LOG.info(String.format("DELETE /cupboard/need/%s", name));
+        LOG.log(Level.INFO, "DELETE /cupboard/need/{0}", name);
         try {
             boolean success = cupboardService.deleteNeed(name);
             if (success) {
@@ -121,7 +121,7 @@ public class CupboardController {
      */
     @GetMapping("need/{name}")
     public ResponseEntity<Need> getNeed(@PathVariable String name) {
-        LOG.info(String.format("GET /cupboard/need/%s", name));
+        LOG.log(Level.INFO, "GET /cupboard/need/{0}", name);
         try {
             Need need = cupboardService.getNeed(name);
             if (need != null) {
@@ -151,7 +151,7 @@ public class CupboardController {
      */
     @PutMapping("need")
     public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
-        LOG.info(String.format("PUT /cupboard/need/%s", need.getName()));
+        LOG.log(Level.INFO, "PUT /cupboard/need/{0}", need.getName());
         try {
             Need updatedNeed = cupboardService.updateNeed(need);
             if (updatedNeed != null) {
@@ -181,7 +181,7 @@ public class CupboardController {
      */
     @GetMapping(value = "/", params = "name")
     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
-        LOG.info(String.format("GET /cupboard/?name=%s", name));
+        LOG.log(Level.INFO, "GET /cupboard/?name={0}", name);
         try {
             Need[] needArray = cupboardService.findNeeds(name);
             return new ResponseEntity<>(needArray, HttpStatus.OK);
@@ -206,7 +206,7 @@ public class CupboardController {
      */
     @GetMapping("")
     public ResponseEntity<Need[]> getNeeds() {
-        LOG.info("GET /cupboard");
+        LOG.log(Level.INFO, "GET /cupboard");
         try {
             Need[] needArray = cupboardService.getNeeds();
             return new ResponseEntity<>(needArray, HttpStatus.OK);
@@ -232,7 +232,7 @@ public class CupboardController {
      */
     @GetMapping(value = "/", params = "type")
     public ResponseEntity<Need[]> searchByType(@RequestParam String type) {
-        LOG.info(String.format("GET /cupboard/?type=%s", type));
+        LOG.log(Level.INFO, "GET /cupboard/?type={0}", type);
         try {
             Need[] needArray = cupboardService.findNeedsType(type);
             return new ResponseEntity<>(needArray, HttpStatus.OK);

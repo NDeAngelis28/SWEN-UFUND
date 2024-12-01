@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -136,7 +137,7 @@ class VolunteerBlockTest {
         VolunteerBlock blockDifferentVolunteers = new VolunteerBlock(date, startTime, maxVols, diffSignedUp);
 
         // Testing equality and inequality
-        assertNotEquals(block1, null);
+        assertNotNull(block1);
         assertNotEquals(block1, Integer.valueOf(0));
         assertEquals(block1, block2);
         assertNotEquals(block1, blockDifferentDate);

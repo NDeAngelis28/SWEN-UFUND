@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -142,7 +143,7 @@ class NeedTest {
         Need needType = new Need(name, cost, quantity, "different", description);
         Need needDesc = new Need(name, cost, quantity, type, "different");
 
-        assertNotEquals(need1, null);
+        assertNotNull(need1);
         assertNotEquals(need1, Integer.valueOf(0));
         assertEquals(need1, need2);
         assertNotEquals(need1, needName);
