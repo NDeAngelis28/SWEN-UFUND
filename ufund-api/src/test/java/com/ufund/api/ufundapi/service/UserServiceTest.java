@@ -27,7 +27,7 @@ import com.ufund.api.ufundapi.persistence.UserDAO;
  * @author Travis Brown
  */
 @Tag("Service-tier")
-public class UserServiceTest {
+class UserServiceTest {
     private UserService userService;
     private UserDAO mockUserDAO;
     private CupboardService mockCupboardService;
@@ -37,7 +37,7 @@ public class UserServiceTest {
      * Before each test, create a new UserService object and inject a mock UserDAO
      */
     @BeforeEach
-    public void setupUserController() {
+    void setupUserController() {
         mockUserDAO = mock(UserDAO.class);
         mockCupboardService = mock(CupboardService.class);
         mockDonationService = mock(DonatorService.class);
@@ -45,7 +45,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testAddToBasket() throws IOException {
+    void testAddToBasket() throws IOException {
         // Setup
         Need need = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
 
@@ -60,7 +60,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testAddToBasketFail() throws IOException {
+    void testAddToBasketFail() throws IOException {
         // Setup
         Need notRealNeed = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need badReqBasNeed = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
@@ -87,7 +87,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testLogIn() throws IOException {
+    void testLogIn() throws IOException {
         // Setup
         String username = "realUser";
 
@@ -100,7 +100,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testLogInFail() throws IOException {
+    void testLogInFail() throws IOException {
         // Setup
         String username = "fakeUser";
 
@@ -113,7 +113,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testSignUp() throws IOException {
+    void testSignUp() throws IOException {
         // Setup
         String username = "newUser";
 
@@ -127,7 +127,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testSignUpFail() throws IOException {
+    void testSignUpFail() throws IOException {
         // Setup
         String username = "existingUser";
 
@@ -141,7 +141,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testLogOut() throws IOException {
+    void testLogOut() throws IOException {
         when(mockUserDAO.logOut()).thenReturn(true);
 
         // Invoke
@@ -152,7 +152,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testLogOutFail() throws IOException {
+    void testLogOutFail() throws IOException {
         when(mockUserDAO.logOut()).thenReturn(false);
 
         // Invoke
@@ -163,7 +163,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testGetUser() throws IOException {
+    void testGetUser() throws IOException {
         User usr = new User("coolGuy22", new HashMap<>());
 
         when(mockUserDAO.getUser()).thenReturn(usr);
@@ -176,7 +176,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testGetUserFail() throws IOException {
+    void testGetUserFail() throws IOException {
         when(mockUserDAO.getUser()).thenReturn(null);
 
         // Invoke
@@ -187,18 +187,18 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException {
+    void testDeleteNeed() throws IOException {
         String needName = "baby oil";
 
         when(mockUserDAO.deleteNeed(needName)).thenReturn(true);
 
         boolean response = userService.deleteNeed(needName);
 
-        assertEquals(response, true);
+        assertTrue(response);
     }
 
     @Test
-    public void testGetBasket() throws IOException {
+    void testGetBasket() throws IOException {
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
         Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
@@ -224,7 +224,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testGetBasketFail() throws IOException {
+    void testGetBasketFail() throws IOException {
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
         Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
@@ -260,7 +260,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testCheckoutBasket() throws IOException {
+    void testCheckoutBasket() throws IOException {
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
         Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
@@ -290,7 +290,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testCheckoutBasketFail() throws IOException {
+    void testCheckoutBasketFail() throws IOException {
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
         Need need3 = new Need("Kilgy", 49.99, 2, "Bedding", "Comfy");
@@ -324,7 +324,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testEditBasketNeedSuccess() throws IOException {
+    void testEditBasketNeedSuccess() throws IOException {
         Need need = new Need("Dog Food", 9.99, 10, "Food", "Tasty");
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");
@@ -347,7 +347,7 @@ public class UserServiceTest {
     }
 
     @Test
-    public void testEditBasketNeedFail() throws IOException {
+    void testEditBasketNeedFail() throws IOException {
         Need need = new Need("Dog Food", 9.99, 10, "Food", "Tasty");
         Need need1 = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
         Need need2 = new Need("Cowboy", 49.99, 200, "Bedding", "Comfy");

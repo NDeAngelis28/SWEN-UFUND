@@ -152,21 +152,18 @@ public class VolunteerBlock {
     }
 
     /**
- * Signs up a volunteer to the block
- *
- * @param username the user to sign up
- */
-public void volunteerSignUp(String username) {
-    String[] newSignedUp = new String[signedUp.length + 1];
+     * Signs up a volunteer to the block
+     *
+     * @param username the user to sign up
+     */
+    public void volunteerSignUp(String username) {
+        String[] newSignedUp = new String[signedUp.length + 1];
 
-    for (int i = 0; i < signedUp.length; i++) {
-        newSignedUp[i] = signedUp[i];
+        System.arraycopy(signedUp, 0, newSignedUp, 0, signedUp.length);
+
+        newSignedUp[signedUp.length] = username;
+        this.signedUp = newSignedUp;
     }
-
-    newSignedUp[signedUp.length] = username;
-    this.signedUp = newSignedUp;
-}
-
 
     /**
      * {@inheritDoc}
@@ -188,5 +185,16 @@ public void volunteerSignUp(String username) {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public int hashCode() {
+        // Minimizing collisions using prime numbers
+        int result = 17;
+        result = 31 * result + date;
+        result = 31 * result + startTime;
+        result = 31 * result + maxVols;
+        result = 31 * result + Arrays.hashCode(signedUp);
+        return result;
     }
 }

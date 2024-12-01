@@ -13,7 +13,7 @@ import java.io.IOException;
  */
 @Component
 public class DonatorService {
-    public DonatorDAO donatorDao;
+    DonatorDAO donatorDao;
 
     /**
      * Constructor for DonatorService
@@ -68,7 +68,7 @@ public class DonatorService {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    public double getTotalDonationAmount(){
+    public double getTotalDonationAmount() {
         return donatorDao.getTotalDonationAmount();
     }
 }

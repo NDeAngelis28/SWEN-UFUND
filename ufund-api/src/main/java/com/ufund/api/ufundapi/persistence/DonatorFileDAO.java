@@ -23,7 +23,6 @@ public class DonatorFileDAO implements DonatorDAO {
     private ObjectMapper objectMapper;
     private String filename;
 
-
     /**
      * Constructor for DonatorFileDAO
      * 
@@ -44,9 +43,9 @@ public class DonatorFileDAO implements DonatorDAO {
     public void load() throws IOException {
         donators = new HashMap<>();
 
-        Donator[] donators = objectMapper.readValue(new File(filename), Donator[].class);
+        Donator[] donatorData = objectMapper.readValue(new File(filename), Donator[].class);
 
-        for (Donator donator : donators) {
+        for (Donator donator : donatorData) {
             this.donators.put(donator.getName(), donator);
         }
     }
@@ -57,9 +56,9 @@ public class DonatorFileDAO implements DonatorDAO {
      * @throws IOException if an issue with underlying storage
      */
     private boolean save() throws IOException {
-        Donator[] donators = getDonators();
+        Donator[] donatorData = getDonators();
         objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
-        objectMapper.writeValue(new File(filename), donators);
+        objectMapper.writeValue(new File(filename), donatorData);
         return true;
     }
 
@@ -106,10 +105,10 @@ public class DonatorFileDAO implements DonatorDAO {
      ** {@inheritDoc}
      */
     @Override
-    public double getTotalDonationAmount(){
+    public double getTotalDonationAmount() {
         double total = 0;
-        synchronized(donators){
-            for (Donator donator: donators.values()){
+        synchronized (donators) {
+            for (Donator donator : donators.values()) {
                 total += donator.getDonations();
             }
         }

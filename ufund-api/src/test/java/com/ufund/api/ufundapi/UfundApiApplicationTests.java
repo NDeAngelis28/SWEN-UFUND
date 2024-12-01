@@ -8,6 +8,8 @@ class UfundApiApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// This method is empty on purpose. No testing needs to be done. This is here
+		// just so it doesn't throw an issue with code coverage.
 	}
 
 	@Test

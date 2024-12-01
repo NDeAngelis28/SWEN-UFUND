@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
@@ -15,10 +16,10 @@ import org.junit.jupiter.api.Test;
  * @author Nick DeAngelis ndd7026
  */
 @Tag("Model-tier")
-public class VolunteerBlockTest {
+class VolunteerBlockTest {
     // test creatation
     @Test
-    public void testCreate() {
+    void testCreate() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -34,7 +35,7 @@ public class VolunteerBlockTest {
 
     // test set date
     @Test
-    public void testDate() {
+    void testDate() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -50,7 +51,7 @@ public class VolunteerBlockTest {
 
     // test set startTime
     @Test
-    public void testTime() {
+    void testTime() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -67,7 +68,7 @@ public class VolunteerBlockTest {
 
     // test maxVols
     @Test
-    public void testMaxVols() {
+    void testMaxVols() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -84,7 +85,7 @@ public class VolunteerBlockTest {
 
     // test get signedUp
     @Test
-    public void testSignedUp() {
+    void testSignedUp() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -105,7 +106,7 @@ public class VolunteerBlockTest {
 
     // test to string
     @Test
-    public void testToString() {
+    void testToString() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -119,7 +120,7 @@ public class VolunteerBlockTest {
     }
 
     @Test
-    public void testEquals() {
+    void testEquals() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -135,29 +136,31 @@ public class VolunteerBlockTest {
         VolunteerBlock blockDifferentVolunteers = new VolunteerBlock(date, startTime, maxVols, diffSignedUp);
 
         // Testing equality and inequality
-        assertFalse(block1.equals(null)); // Check against null
-        assertFalse(block1.equals(Integer.valueOf(0))); // Check against a different type
-        assertTrue(block1.equals(block2)); // Same attributes
-        assertFalse(block1.equals(blockDifferentDate)); // Different date
-        assertFalse(block1.equals(blockDifferentStartTime)); // Different start time
-        assertFalse(block1.equals(blockDifferentMaxVols)); // Different max volunteers
-        assertFalse(block1.equals(blockDifferentVolunteers)); // Different volunteers
+        assertNotEquals(block1, null);
+        assertNotEquals(block1, Integer.valueOf(0));
+        assertEquals(block1, block2);
+        assertNotEquals(block1, blockDifferentDate);
+        assertNotEquals(block1, blockDifferentStartTime);
+        assertNotEquals(block1, blockDifferentVolunteers);
+        assertNotEquals(block1, blockDifferentMaxVols);
     }
 
     @Test
-    public void testRemoveVolunteer() {
+    void testRemoveVolunteer() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
         String[] signedUp = { "bill", "cliff", "travis" };
 
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
+        assertTrue(newVolunteerBlock.isSignedUp("travis"));
 
         newVolunteerBlock.removeVolunteerSignUp("travis");
+        assertFalse(newVolunteerBlock.isSignedUp("travis"));
     }
 
     @Test
-    public void testAddVolunteer() {
+    void testAddVolunteer() {
         int date = 20241105;
         int startTime = 15;
         int maxVols = 5;
@@ -166,5 +169,7 @@ public class VolunteerBlockTest {
         VolunteerBlock newVolunteerBlock = new VolunteerBlock(date, startTime, maxVols, signedUp);
 
         newVolunteerBlock.volunteerSignUp("travis");
+        assertTrue(newVolunteerBlock.isSignedUp("travis") && newVolunteerBlock.isSignedUp("bill")
+                && newVolunteerBlock.isSignedUp("cliff"));
     }
 }

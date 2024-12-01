@@ -20,31 +20,26 @@ geometry: margin=1in
 
 ## Executive Summary
 
-This project created a u-fund style website for a non-profit organization. In our
-case, a homeless shelter. Users can log into the website as helpers or admin.
-Helpers can pick 'needs' from the cupboard and quantities of the needs that they
-would like to add to their 'funding basket', to purchase later, effectively
-donating to the non-profit. Admins can update the cupboard
-full of needs for helpers to buy. They can add new needs, remove needs, or
-edit current needs.
+This project created a u-fund style website for a non-profit organization. In our case, a homeless shelter. Users can log into the website as helpers or admin. Helpers can pick 'needs' from the cupboard and quantities of the needs that they would like to add to their 'funding basket', to purchase later, effectively donating to the non-profit. Admins can update the cupboard full of needs for helpers to buy. They can add new needs, remove needs, or edit current needs.
 Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
 > _**[Sprint 4]**_
 
-The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations.
+The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations. The most important user group are the helpers, as they are the ones donating to our non-profit, allowing us to help the homeless.
 
 ### Glossary and Acronyms
 
 > _**[Sprint 4]** Provide a table of terms and acronyms._
 
-| Term | Definition             |
-| ---- | ---------------------- |
-| SPA  | Single Page            |
-| UI   | User Interface         |
-| ATP  | Acceptance Test Plan   |
-| MVP  | Minimum Viable Product |
+| Term | Definition                        |
+| ---- | --------------------------------- |
+| SPA  | Single Page                       |
+| UI   | User Interface                    |
+| API  | Application Programming Interface |
+| ATP  | Acceptance Test Plan              |
+| MVP  | Minimum Viable Product            |
 
 ## Requirements
 
@@ -56,7 +51,7 @@ Users can sign-up/log-in and log out to save their data and unlock functionality
 
 > _**[update for Sprint 4]**_
 
-The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view, search, and manage needs in their funding basket, while U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
+The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view and search through the needs in the cupboard and manage needs in their funding basket by adding to the basket, removing, or editing the amount in the basket. The U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
 
@@ -74,7 +69,7 @@ This section describes the application domain.
 
 > _**[Sprint 4]**_
 
-The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
+The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. Users can interact with the volunteer schedule board by signing up to shifts that aren't full, or by un-signing up for shifts they are already volunteering for. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
 
 ## Architecture and Design
 
@@ -136,6 +131,8 @@ The user opens the website and is met with a welcome message, the name of the si
 > section will follow the same instructions that are given for the View
 > Tier above._
 
+This tier mainly focuses on recieving the http requests from the UI, and responding with the appropriate model tier calls, with the necessary information. The classes with the suffix "Controller" are the
+
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 >
@@ -152,7 +149,7 @@ The user opens the website and is met with a welcome message, the name of the si
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-This tier contains the actual methods to handle the requests. When the HTTP request is received, the service class method is called, which facilitates the methods in the model tier. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request. The classes work with the file.
+This tier contains the actual methods to handle the requests. When the model class is called and passed in parameters, it will alter the data according to the input. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -163,7 +160,7 @@ This tier contains the actual methods to handle the requests. When the HTTP requ
 
 _**[Sprint 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
-Some key design principles in our design so far are Dependency Injection, Low Coupling, Law of Demeter, .
+Some key design principles in our design so far are Dependency Injection, Low Coupling, Law of Demeter, and High Cohesion.
 
 Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross-communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that the Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, and testability, and reduces the need to change a class if a class is injected into changes. The dependencies can be seen in the UML diagram below.
 

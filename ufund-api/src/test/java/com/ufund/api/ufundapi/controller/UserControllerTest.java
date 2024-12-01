@@ -23,7 +23,7 @@ import com.ufund.api.ufundapi.service.UserService;
  * @author Travis Brown (tmb5932)
  */
 @Tag("Controller-tier")
-public class UserControllerTest {
+class UserControllerTest {
     private UserService mockUserService;
     private UserController userController;
 
@@ -32,13 +32,13 @@ public class UserControllerTest {
      * a mock Cupboard Service
      */
     @BeforeEach
-    public void setupCupboardController() {
+    void setupCupboardController() {
         mockUserService = mock(UserService.class);
         userController = new UserController(mockUserService);
     }
 
     @Test
-    public void testAddToBasket() throws IOException {
+    void testAddToBasket() throws IOException {
         Need need = new Need("ketchup", 2.99, 10, "Condiment", "description");
 
         when(mockUserService.addToBasket(need)).thenReturn(HttpStatus.OK);
@@ -51,7 +51,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testAddToBasketError() throws IOException {
+    void testAddToBasketError() throws IOException {
         Need fail = new Need("ketchup", 2.99, 10, "Condiment", "description");
 
         when(mockUserService.addToBasket(fail)).thenThrow(IOException.class);
@@ -64,7 +64,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogIn() throws IOException {
+    void testLogIn() throws IOException {
         String username = "coolGuy1000";
 
         when(mockUserService.logIn(username)).thenReturn(true);
@@ -77,7 +77,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogInFail() throws IOException {
+    void testLogInFail() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.logIn(username)).thenReturn(false);
@@ -90,7 +90,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogInError() throws IOException {
+    void testLogInError() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.logIn(username)).thenThrow(IOException.class);
@@ -103,7 +103,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUp() throws IOException {
+    void testSignUp() throws IOException {
         String username = "coolGuy1000";
 
         when(mockUserService.signUp(username)).thenReturn(true);
@@ -116,7 +116,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUpFail() throws IOException {
+    void testSignUpFail() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.signUp(username)).thenReturn(false);
@@ -129,7 +129,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testSignUpError() throws IOException {
+    void testSignUpError() throws IOException {
         String username = "badUsernamae";
 
         when(mockUserService.signUp(username)).thenThrow(IOException.class);
@@ -142,7 +142,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOut() throws IOException {
+    void testLogOut() throws IOException {
         when(mockUserService.logOut()).thenReturn(true);
 
         // Invoke
@@ -153,7 +153,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOutFail() throws IOException {
+    void testLogOutFail() throws IOException {
         when(mockUserService.logOut()).thenReturn(false);
 
         // Invoke
@@ -164,7 +164,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogOutError() throws IOException {
+    void testLogOutError() throws IOException {
         when(mockUserService.logOut()).thenThrow(IOException.class);
 
         // Invoke
@@ -175,7 +175,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUser() throws IOException {
+    void testGetUser() throws IOException {
         User user = new User("CoolMan21", new HashMap<String, Integer>());
 
         when(mockUserService.getUser()).thenReturn(user);
@@ -189,7 +189,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUserFail() throws IOException {
+    void testGetUserFail() throws IOException {
         when(mockUserService.getUser()).thenReturn(null);
 
         // Invoke
@@ -200,7 +200,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetUserError() throws IOException {
+    void testGetUserError() throws IOException {
         when(mockUserService.getUser()).thenThrow(IOException.class);
 
         // Invoke
@@ -211,7 +211,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetBasket() throws IOException {
+    void testGetBasket() throws IOException {
         Need need1 = new Need("coolneed1", 2.11, 10, "Abstract", "Weird");
         Need need2 = new Need("ketchup", 5.22, 1, "Condiment", "Red");
         Need need3 = new Need("chips", 0.99, 99, "Snack", "tasty");
@@ -228,7 +228,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetBasketFail() throws IOException {
+    void testGetBasketFail() throws IOException {
         when(mockUserService.getBasket()).thenReturn(null);
 
         // Invoke
@@ -239,7 +239,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testGetBasketError() throws IOException { // getNeed may throw IOException
+    void testGetBasketError() throws IOException { // getNeed may throw IOException
         when(mockUserService.getBasket()).thenThrow(IOException.class);
 
         // Invoke
@@ -250,7 +250,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testDeleteNeedBasket() throws IOException {
+    void testDeleteNeedBasket() throws IOException {
         String name = "needname";
 
         when(mockUserService.deleteNeed(name)).thenReturn(true);
@@ -263,7 +263,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testDeleteNeedBasketFail() throws IOException {
+    void testDeleteNeedBasketFail() throws IOException {
         String name = "needname";
         when(mockUserService.deleteNeed(name)).thenReturn(false);
 
@@ -275,7 +275,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testDeleteNeedBasketError() throws IOException {
+    void testDeleteNeedBasketError() throws IOException {
         String name = "needname";
         when(mockUserService.deleteNeed(name)).thenThrow(IOException.class);
 
@@ -287,7 +287,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testCheckoutBasket() throws IOException {
+    void testCheckoutBasket() throws IOException {
 
         when(mockUserService.checkoutBasket()).thenReturn(HttpStatus.OK);
 
@@ -297,7 +297,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testCheckoutBasketError() throws IOException {
+    void testCheckoutBasketError() throws IOException {
 
         when(mockUserService.checkoutBasket()).thenThrow(IOException.class);
 
@@ -307,7 +307,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testEditBasketNeedSuccess() throws IOException {
+    void testEditBasketNeedSuccess() throws IOException {
         Need need = new Need("Food", 10.1, 10, "Food", "description");
         when(mockUserService.editBasketNeed(need)).thenReturn(true);
 
@@ -317,7 +317,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testEditBasketNeedFail() throws IOException {
+    void testEditBasketNeedFail() throws IOException {
         Need need = new Need("Food", 10.1, 10, "Food", "description");
         when(mockUserService.editBasketNeed(need)).thenReturn(false);
 

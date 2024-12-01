@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import java.util.logging.Logger;
+import java.io.IOException;
 import java.util.logging.Level;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
@@ -32,7 +33,7 @@ public class DonatorController {
      */
     @GetMapping("{name}")
     public ResponseEntity<Donator> getDonator(@PathVariable String name) {
-        LOG.info("GET /donator/" + name);
+        LOG.info(String.format("GET /donator/%s", name));
         try {
             Donator donator = donatorService.getDonator(name);
             if (donator == null) {
@@ -73,11 +74,11 @@ public class DonatorController {
      * @throws IOException if an error with storage
      */
     @GetMapping("total")
-    public ResponseEntity<Double> getTotalDonationAmount(){
+    public ResponseEntity<Double> getTotalDonationAmount() {
         LOG.info("GET /donator/total");
         try {
             Double total = donatorService.getTotalDonationAmount();
-            return new ResponseEntity<Double>(total, HttpStatus.OK);
+            return new ResponseEntity<>(total, HttpStatus.OK);
         } catch (Exception e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

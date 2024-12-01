@@ -102,7 +102,7 @@ class DonatorServiceTest {
     }
 
     @Test
-    public void testDelete() throws IOException {
+    void testDelete() {
         Double total = 100.01;
 
         when(donatorDao.getTotalDonationAmount()).thenReturn(total);

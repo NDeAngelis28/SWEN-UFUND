@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
@@ -110,11 +111,11 @@ public class UserTest {
         User userName = new User("diffUsername", basket);
         User userBasket = new User(username, newBasket);
 
-        assertFalse(userSame1.equals(null));
-        assertFalse(userSame1.equals(Integer.valueOf(0)));
-        assertTrue(userSame1.equals(userSame2));
-        assertTrue(userSame1.equals(userSame3));
-        assertFalse(userSame1.equals(userName));
-        assertFalse(userSame1.equals(userBasket));
+        assertNotEquals(userSame1, null);
+        assertNotEquals(userSame1, Integer.valueOf(0));
+        assertEquals(userSame1, userSame2);
+        assertEquals(userSame1, userSame3);
+        assertNotEquals(userSame1, userBasket);
+        assertNotEquals(userSame1, userName);
     }
 }

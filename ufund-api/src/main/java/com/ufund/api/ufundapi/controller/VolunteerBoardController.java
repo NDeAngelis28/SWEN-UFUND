@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.service.VolunteerService;
 
@@ -58,7 +59,7 @@ public class VolunteerBoardController {
      */
     @PostMapping("block")
     public ResponseEntity<VolunteerBlock> createBlock(@RequestBody VolunteerBlock block) {
-        LOG.info("POST /volunteer/block " + block);
+        LOG.info(String.format("POST /volunteer/block %s", block));
         try {
             VolunteerBlock newBlock = volunteerService.createBlock(block);
             if (newBlock != null) {
@@ -87,7 +88,7 @@ public class VolunteerBoardController {
      */
     @DeleteMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> removeVolunteerSignUp(@PathVariable String blockTimeKey) {
-        LOG.info("DELETE /volunteer/block/" + blockTimeKey);
+        LOG.info(String.format("DELETE /volunteer/block/%s", blockTimeKey));
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -119,11 +120,11 @@ public class VolunteerBoardController {
      */
     @PutMapping("block")
     public ResponseEntity<VolunteerBlock> updateVolunteerBlock(@RequestBody VolunteerBlock block) {
-        LOG.info("PUT /volunteer/block " + block);
+        LOG.info(String.format("PUT /volunteer/block %s", block));
         try {
             VolunteerBlock updatedBlock = volunteerService.updateVolunteerBlock(block);
             if (updatedBlock != null) {
-                return new ResponseEntity<VolunteerBlock>(updatedBlock, HttpStatus.OK);
+                return new ResponseEntity<>(updatedBlock, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
@@ -146,7 +147,7 @@ public class VolunteerBoardController {
         LOG.info("GET /volunteer/blocks");
         try {
             VolunteerBlock[] blocks = volunteerService.getAllVolunteerBlocks();
-            return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+            return new ResponseEntity<>(blocks, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -168,7 +169,7 @@ public class VolunteerBoardController {
      */
     @GetMapping("block/{blockTimeKey}")
     public ResponseEntity<String[]> getVolunteersFromBlock(@PathVariable String blockTimeKey) {
-        LOG.info("GET /volunteer/block/" + blockTimeKey);
+        LOG.info(String.format("GET /volunteer/block/%s", blockTimeKey));
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -204,7 +205,7 @@ public class VolunteerBoardController {
      */
     @PostMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> volunteerSignUp(@PathVariable String blockTimeKey) {
-        LOG.info("POST /volunteer/block/" + blockTimeKey);
+        LOG.info(String.format("POST /volunteer/block/%s", blockTimeKey));
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -240,7 +241,7 @@ public class VolunteerBoardController {
         try {
             VolunteerBlock[] blocks = volunteerService.getUserBlocks();
             if (blocks != null) {
-                return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+                return new ResponseEntity<>(blocks, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
@@ -252,8 +253,7 @@ public class VolunteerBoardController {
 
     @DeleteMapping("{blockId}")
     public ResponseEntity<VolunteerBlock> deleteBlock(@PathVariable int blockId) {
-        LOG.info("DELETE volunteer/" + blockId);
-
+        LOG.info(String.format("DELETE volunteer/%s", blockId));
         try {
             boolean success = volunteerService.delete(blockId);
             if (success) {

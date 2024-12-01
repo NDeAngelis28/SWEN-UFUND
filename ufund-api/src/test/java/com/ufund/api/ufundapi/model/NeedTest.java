@@ -1,8 +1,7 @@
 package com.ufund.api.ufundapi.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -14,10 +13,10 @@ import org.junit.jupiter.api.Test;
  * @author Travis Brown (tmb5932)
  */
 @Tag("Model-tier")
-public class NeedTest {
+class NeedTest {
     // test creatation
     @Test
-    public void testCreate() {
+    void testCreate() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -33,7 +32,7 @@ public class NeedTest {
 
     // test set name
     @Test
-    public void testName() {
+    void testName() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -49,7 +48,7 @@ public class NeedTest {
 
     // test set cost
     @Test
-    public void testCost() {
+    void testCost() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -66,7 +65,7 @@ public class NeedTest {
 
     // test quantity
     @Test
-    public void testQuantity() {
+    void testQuantity() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -83,7 +82,7 @@ public class NeedTest {
 
     // test get type
     @Test
-    public void testType() {
+    void testType() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -99,7 +98,7 @@ public class NeedTest {
     }
 
     @Test
-    public void testDescription() {
+    void testDescription() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -115,7 +114,7 @@ public class NeedTest {
 
     // test to string
     @Test
-    public void testToString() {
+    void testToString() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -128,7 +127,7 @@ public class NeedTest {
     }
 
     @Test
-    public void testEquals() {
+    void testEquals() {
         String name = "Doritos";
         double cost = 3.99;
         int quantity = 1;
@@ -143,13 +142,13 @@ public class NeedTest {
         Need needType = new Need(name, cost, quantity, "different", description);
         Need needDesc = new Need(name, cost, quantity, type, "different");
 
-        assertFalse(need1.equals(null));
-        assertFalse(need1.equals(Integer.valueOf(0)));
-        assertTrue(need1.equals(need2));
-        assertFalse(need1.equals(needName));
-        assertFalse(need1.equals(needCost));
-        assertFalse(need1.equals(needQuan));
-        assertFalse(need1.equals(needType));
-        assertFalse(need1.equals(needDesc));
+        assertNotEquals(need1, null);
+        assertNotEquals(need1, Integer.valueOf(0));
+        assertEquals(need1, need2);
+        assertNotEquals(need1, needName);
+        assertNotEquals(need1, needCost);
+        assertNotEquals(need1, needQuan);
+        assertNotEquals(need1, needType);
+        assertNotEquals(need1, needDesc);
     }
 }

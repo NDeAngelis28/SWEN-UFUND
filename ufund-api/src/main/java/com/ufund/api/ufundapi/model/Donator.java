@@ -1,4 +1,5 @@
 package com.ufund.api.ufundapi.model;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
@@ -21,7 +22,7 @@ public class Donator {
     public Donator(String name, Double donations) {
         this.name = name;
 
-        BigDecimal roundedDono = new BigDecimal(donations).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal roundedDono = BigDecimal.valueOf(donations).setScale(2, RoundingMode.HALF_UP);
         this.donations = roundedDono.doubleValue();
     }
 
@@ -49,7 +50,7 @@ public class Donator {
      * @param donations The amount donated
      */
     public void setDonations(Double donations) {
-        BigDecimal roundedDono = new BigDecimal(donations).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal roundedDono = BigDecimal.valueOf(donations).setScale(2, RoundingMode.HALF_UP);
         this.donations = roundedDono.doubleValue();
     }
 
@@ -61,13 +62,25 @@ public class Donator {
     public void setName(String name) {
         this.name = name;
     }
-    
+
     @Override
     public int hashCode() {
         return name.hashCode();
     }
 
-    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Donator other = (Donator) obj;
+        return name != null && name.equals(other.name);
+    }
 
     @Override
     public String toString() {

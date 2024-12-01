@@ -158,4 +158,17 @@ public class Need {
             return false;
         }
     }
+
+    @Override
+    public int hashCode() {
+        // Minimizing collisions using prime numbers
+        int result = 17;
+        result = 31 * result + (name == null ? 0 : name.hashCode());
+        long costBits = Double.doubleToLongBits(cost);
+        result = 31 * result + (int) (costBits ^ (costBits >>> 32));
+        result = 31 * result + quantity;
+        result = 31 * result + (type == null ? 0 : type.hashCode());
+        result = 31 * result + (description == null ? 0 : description.hashCode());
+        return result;
+    }
 }

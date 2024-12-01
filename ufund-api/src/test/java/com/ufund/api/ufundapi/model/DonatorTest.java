@@ -63,7 +63,7 @@ class DonatorTest {
     }
 
     @Test
-    public void testHash() {
+    void testHash() {
         // Arrange
         Donator donator1 = new Donator("Alice", 100.0);
         Donator donator2 = new Donator("Alice", 200.0);

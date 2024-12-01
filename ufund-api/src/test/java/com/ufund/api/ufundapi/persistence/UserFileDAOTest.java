@@ -25,7 +25,7 @@ import com.ufund.api.ufundapi.model.User;
  * @author Travis Brown
  */
 @Tag("Persistence-tier")
-public class UserFileDAOTest {
+class UserFileDAOTest {
     ObjectMapper mockObjectMapper;
     UserFileDAO userFileDAO;
     String filename;
@@ -38,7 +38,7 @@ public class UserFileDAOTest {
      * ObjectMapper
      */
     @BeforeEach
-    public void setupUserFileDAOController() throws IOException {
+    void setupUserFileDAOController() throws IOException {
         mockObjectMapper = mock(ObjectMapper.class);
         filename = "data/users.json";
 
@@ -60,26 +60,26 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testLogIn() throws IOException {
+    void testLogIn() throws IOException {
         boolean result = userFileDAO.logIn(user2.getUsername());
         assertTrue(result);
         assertEquals(user2, userFileDAO.user);
     }
 
     @Test
-    public void testLogInFail() throws IOException {
+    void testLogInFail() throws IOException {
         userFileDAO.user = user2;
         boolean result = userFileDAO.logIn("NotARealUsername");
         assertFalse(result);
         assertNull(userFileDAO.user);
-        User[] userArray = new User[0];
-        when(mockObjectMapper.readValue(new File("data/users.json"), User[].class)).thenReturn(userArray);
+        User[] userArray2 = new User[0];
+        when(mockObjectMapper.readValue(new File("data/users.json"), User[].class)).thenReturn(userArray2);
         boolean result2 = userFileDAO.logIn(user1.getUsername());
         assertTrue(result2);
     }
 
     @Test
-    public void testLogOut() throws IOException {
+    void testLogOut() throws IOException {
         userFileDAO.user = null;
         boolean result = userFileDAO.logOut();
         assertTrue(result);
@@ -91,7 +91,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testUpdateBasketNeedAmount() throws IOException {
+    void testUpdateBasketNeedAmount() throws IOException {
         Need need = new Need("Soup", 10.20, 2, "Food", "Chicken Noodle");
         userFileDAO.user = user1;
         HashMap<String, Integer> basket = new HashMap<>();
@@ -105,7 +105,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testUpdateBasketNeedAmountFail() throws IOException {
+    void testUpdateBasketNeedAmountFail() throws IOException {
         Need need = new Need("Soup", 10.20, 2, "Food", "Chicken Noodle");
         userFileDAO.user = user1;
         HashMap<String, Integer> basket = new HashMap<>();
@@ -120,7 +120,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testSignUp() throws IOException {
+    void testSignUp() throws IOException {
         String newUsername = "brandNewUsername";
         boolean result = userFileDAO.signUp(newUsername);
         assertTrue(result);
@@ -128,7 +128,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testSignUpFail() throws IOException {
+    void testSignUpFail() throws IOException {
         userFileDAO.user = user1;
 
         String existingUsername = user2.getUsername();
@@ -137,7 +137,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testAddToBasket() throws IOException {
+    void testAddToBasket() throws IOException {
         Need need = new Need("Lasagna", 10.09, 2, filename, filename);
         userFileDAO.user = user2;
         HashMap<String, Integer> basket = new HashMap<>();
@@ -152,7 +152,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testAddToBasketFails() throws IOException {
+    void testAddToBasketFails() throws IOException {
         Need need = new Need("Soup", 10.09, 2, filename, filename);
         userFileDAO.user = null;
         boolean userFail = userFileDAO.addToBasket(need);
@@ -171,23 +171,23 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testGetBasket() {
+    void testGetBasket() {
         userFileDAO.user = user2;
-        userFileDAO.basket = user2.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user2.getBasket();
         String expected = user2.getBasket().toString();
         String result = userFileDAO.getBasket().toString();
         assertEquals(expected, result);
     }
 
     @Test
-    public void testGetBasketFail() {
+    void testGetBasketFail() {
         userFileDAO.user = null;
         HashMap<String, Integer> result = userFileDAO.getBasket();
         assertNull(result);
     }
 
     @Test
-    public void testGetUser() {
+    void testGetUser() {
         userFileDAO.user = user1;
         User result = userFileDAO.getUser();
         assertEquals(user1, result);
@@ -198,10 +198,10 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException {
+    void testDeleteNeed() throws IOException {
         userFileDAO.user = user1;
         user1.getBasket().put("Juice", 2);
-        userFileDAO.basket = user1.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user1.getBasket();
         assertTrue(userFileDAO.basket.containsKey("Juice"));
 
         boolean result = userFileDAO.deleteNeed("Juice");
@@ -210,22 +210,22 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testDeleteNeedFail() throws IOException {
+    void testDeleteNeedFail() throws IOException {
         userFileDAO.user = null;
         boolean resultBad = userFileDAO.deleteNeed("nullUser");
         assertFalse(resultBad);
 
         userFileDAO.user = user1;
-        userFileDAO.basket = user1.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user1.getBasket();
 
         boolean resultFail = userFileDAO.deleteNeed("Juice");
         assertFalse(resultFail);
     }
 
     @Test
-    public void testClearBasket() throws IOException {
+    void testClearBasket() throws IOException {
         userFileDAO.user = user1;
-        userFileDAO.basket = user1.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user1.getBasket();
         assertFalse(userFileDAO.basket.isEmpty());
 
         boolean result = userFileDAO.clearBasket();
@@ -234,7 +234,7 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testClearBasketFail() throws IOException {
+    void testClearBasketFail() throws IOException {
         userFileDAO.user = null;
 
         boolean result = userFileDAO.clearBasket();
@@ -242,9 +242,9 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testEditBasketNeedPass() throws IOException {
+    void testEditBasketNeedPass() throws IOException {
         userFileDAO.user = user1;
-        userFileDAO.basket = user1.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user1.getBasket();
         Need soupReplace = new Need("Soup", 10, 15, "Food", "desc");
 
         boolean result = userFileDAO.editBasketNeed(soupReplace);
@@ -252,16 +252,16 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testEditBasketNeedFail() throws IOException {
+    void testEditBasketNeedFail() throws IOException {
         userFileDAO.user = null;
-        userFileDAO.basket = user1.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user1.getBasket();
         Need soupReplace = new Need("Soup", 10, 15, "Food", "desc");
 
         boolean result = userFileDAO.editBasketNeed(soupReplace);
         assertFalse(result);
 
         userFileDAO.user = user1;
-        userFileDAO.basket = user2.getBasket();
+        userFileDAO.basket = (HashMap<String, Integer>) user2.getBasket();
         boolean result2 = userFileDAO.editBasketNeed(soupReplace);
         assertFalse(result2);
     }
