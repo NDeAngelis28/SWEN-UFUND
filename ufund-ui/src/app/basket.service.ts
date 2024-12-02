@@ -11,16 +11,16 @@ import { User } from './user';
   providedIn: 'root',
 })
 export class BasketService {
-  private notifySource = new Subject<void>();
-  private notifyCheckoutSource = new Subject<void>();  
+  private readonly notifySource = new Subject<void>();
+  private readonly notifyCheckoutSource = new Subject<void>();  
   notify$ = this.notifySource.asObservable();
   notifyCheckout$ = this.notifyCheckoutSource.asObservable();
 
-  private basketUrl = 'http://localhost:8080/basket';
+  private readonly basketUrl = 'http://localhost:8080/basket';
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   notifyBasket() {
     this.notifySource.next();
@@ -51,7 +51,7 @@ export class BasketService {
     .pipe(catchError(this.handleError<User>('editBasketNeed')));
   }
 
-  logIn(username: String): Observable<User> {
+  logIn(username: string): Observable<User> {
     const url = `${this.basketUrl}/login/?username=${username}`;
 
     return this.http.get<User>(url, this.httpOptions);
@@ -71,7 +71,7 @@ export class BasketService {
     return this.http.get<User>(url, this.httpOptions);
   }
 
-  signUp(username: String): Observable<User> {
+  signUp(username: string): Observable<User> {
     const url = `${this.basketUrl}/signup/?username=${username}`;
 
     return this.http.post<User>(url, this.httpOptions);
@@ -90,7 +90,7 @@ export class BasketService {
       .pipe(catchError(this.handleError<Need[]>('getBasket', [])));
   }
 
-  removeFromBasket(name: String): Observable<Need> {
+  removeFromBasket(name: string): Observable<Need> {
     const url = `${this.basketUrl}/need/${name}`;
 
     return this.http

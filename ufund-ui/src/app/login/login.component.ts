@@ -18,121 +18,53 @@ export class LoginComponent {
   volunteerBlocks: VolunteerBlock[] = [];
   currentUser: string = '';
 
-  constructor(private appComponent: AppComponent,
-    private basketService: BasketService, private volunteerBlockService: VolunteerService, private donationService: DonationService) { }
+  constructor(
+    private readonly appComponent: AppComponent,
+    private readonly basketService: BasketService,
+    private readonly volunteerBlockService: VolunteerService,
+    private readonly donationService: DonationService
+  ) {}
 
   ngOnInit(): void {
     this.basketService.getUser().subscribe(
-      (user: User) => {
-        if (user) { // if user retrieved
-          this.loggedIn = true;
-          this.currentUser = user.username;
-          this.updateDonationAmt(user.username);
-          this.appComponent.updateInfo();
-          this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
-        }
-      },
-      error => {
-        this.loggedIn = false;
-        this.currentUser = '';
-        this.appComponent.updateInfo();
-      }
+      (user: User) => this.handleSuccessfulLogin(user),
+      () => this.handleFailedLogin()
     );
   }
-  isValidUsername(username: string): boolean{
-    const regex = /^[A-Za-z0-9]/
+
+  isValidUsername(username: string): boolean {
+    const regex = /^[A-Za-z0-9]*$/;
     return regex.test(username);
   }
 
-  logIn(username : string) {
+  logIn(username: string): void {
     this.basketService.logIn(username).subscribe(
-      response => {
-        // Set loggedIn to true for successful responses
-        this.loggedIn = true;
-        this.currentUser = username;
-        this.errorMessage = "";
-        this.appComponent.updateInfo();
-        this.updateDonationAmt(username);
-        this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks;});
-      },
-      error => {
-        // Set loggedIn to false for any 400 or 500 level errors
-          this.loggedIn = false;
-          switch (error.status) {
-            case 404: { this.errorMessage = "Username Not Found!"; break; }
-            case 409: { this.errorMessage = "Username Already Exists!"; break; }
-            case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
-            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
-            default: { this.errorMessage = "An error has occurred"; break; }
-          };
-          this.currentUser = '';
-          this.updateDonationAmt(username);
-          this.appComponent.updateInfo();
-      })
+      () => this.handleSuccessfulLogin({ username } as User),
+      error => this.handleError(error, username)
+    );
   }
 
-  signUp(username : string) {
-    if (username == "" || username == undefined) {
-      this.errorMessage = "Username Cannot Be Blank!";
+  signUp(username: string): void {
+    if (!this.validateUsername(username)) {
       return;
     }
 
-    if(!(this.isValidUsername(username))){
-      this.errorMessage = "Username can only have letters or numbers";
-      console.log("Failed to add user, username has special character");
-      return;
-    }
-    if(username.length > 20){
-      this.errorMessage = "Username can only be 20 characters long";
-      console.log("Failed to add user, username is too long");
-      return;
-    }
-    
     this.basketService.signUp(username).subscribe(
-      response => {
-        // Set loggedIn to true for successful responses
+      () => {
         this.loggedIn = true;
         this.currentUser = username;
         this.errorMessage = '';
         this.appComponent.updateInfo();
         this.donationAmt = '0';
-        this.volunteerBlockService.getUsersBlocks().subscribe((blocks) => { this.volunteerBlocks = blocks; });
+        this.updateVolunteerBlocks();
         this.updateDonationAmt(username);
       },
-      error => {
-        // Set loggedIn to false for any 400 or 500 level errors
-          this.loggedIn = false;
-          switch (error.status) {
-            case 404: { this.errorMessage = "Username Not Found!"; break; }
-            case 409: { this.errorMessage = "Username Already Exists!"; break; }
-            case 500: { this.errorMessage = "Internal Server Error, Please try again later!"; break; }
-            case 0: {this.errorMessage = 'Connection Refused. Please Check Your Network!'; break; }
-            default: { this.errorMessage = "An error has occurred"; break; }
-          };
-          this.currentUser = '';
-          this.volunteerBlocks = [];
-          this.appComponent.updateInfo();
-          this.updateDonationAmt(username);
-      });
+      error => this.handleError(error, username)
+    );
   }
 
-  updateDonationAmt(username: string) {
-    this.donationService.getUserDonationAmount(username).subscribe(
-      (donator) => {
-        if (donator == null) {
-          this.donationAmt = '0';
-          return;
-        }
-        var str = donator.donations.toString();
-        this.donationAmt = parseFloat(str).toFixed(2);
-      },
-      (error) => {
-        this.donationAmt = '0';
-      });
-  }
-
-  logOut() {
-    this.basketService.logOut().subscribe((result) => {
+  logOut(): void {
+    this.basketService.logOut().subscribe(() => {
       this.loggedIn = false;
       this.currentUser = '';
       this.appComponent.updateInfo();
@@ -148,8 +80,8 @@ export class LoginComponent {
   }
 
   formatTime(time: number): string {
-    var endtime = time + 1;
-    var endtimeStr;
+    let endtime = time + 1;
+    let endtimeStr;
     if (endtime >= 24) {
       endtimeStr = `${endtime - 24}:00am`;
     } else if (endtime > 12) {
@@ -157,10 +89,83 @@ export class LoginComponent {
     } else {
       endtimeStr = `${endtime}:00am`;
     }
-    if (time > 12) {
-      return (`${(time - 12)}:00pm - ${endtimeStr}`);
-    } else {
-      return (`${time}:00am - ${endtimeStr}`);
+    return time > 12
+      ? `${time - 12}:00pm - ${endtimeStr}`
+      : `${time}:00am - ${endtimeStr}`;
+  }
+
+  private validateUsername(username: string): boolean {
+    if (!username) {
+      this.errorMessage = "Username Cannot Be Blank!";
+      return false;
+    }
+    if (!this.isValidUsername(username)) {
+      this.errorMessage = "Username can only have letters or numbers";
+      return false;
+    }
+    if (username.length > 20) {
+      this.errorMessage = "Username can only be 20 characters long";
+      return false;
+    }
+    return true;
+  }
+
+  private updateDonationAmt(username: string): void {
+    this.donationService.getUserDonationAmount(username).subscribe(
+      donator => {
+        this.donationAmt = donator ? parseFloat(donator.donations.toString()).toFixed(2) : '0';
+      },
+      () => {
+        this.donationAmt = '0';
+      }
+    );
+  }
+
+  private updateVolunteerBlocks(): void {
+    this.volunteerBlockService.getUsersBlocks().subscribe(blocks => {
+      this.volunteerBlocks = blocks;
+    });
+  }
+
+  private handleSuccessfulLogin(user: User): void {
+    if (user) {
+      this.loggedIn = true;
+      this.currentUser = user.username;
+      this.errorMessage = '';
+      this.appComponent.updateInfo();
+      this.updateDonationAmt(user.username);
+      this.updateVolunteerBlocks();
+    }
+  }
+
+  private handleFailedLogin(): void {
+    this.loggedIn = false;
+    this.currentUser = '';
+    this.errorMessage = '';
+    this.appComponent.updateInfo();
+  }
+
+  private handleError(error: any, username: string): void {
+    this.loggedIn = false;
+    this.currentUser = '';
+    this.updateDonationAmt(username);
+    this.appComponent.updateInfo();
+
+    switch (error.status) {
+      case 404:
+        this.errorMessage = "Username Not Found!";
+        break;
+      case 409:
+        this.errorMessage = "Username Already Exists!";
+        break;
+      case 500:
+        this.errorMessage = "Internal Server Error, Please try again later!";
+        break;
+      case 0:
+        this.errorMessage = "Connection Refused. Please Check Your Network!";
+        break;
+      default:
+        this.errorMessage = "An error has occurred";
     }
   }
 }

@@ -9,9 +9,9 @@ import { Donator } from '../donator';
 })
 export class TopDonatorComponent {
   topDonators: Donator[] = [];
-  totalDonation$: String = '0';
+  totalDonation$: string = '0';
 
-  constructor(private donationService: DonationService) {}
+  constructor(private readonly donationService: DonationService) {}
 
   ngOnInit(): void {
     this.getTopDonators();
@@ -22,16 +22,17 @@ export class TopDonatorComponent {
     this.donationService.getDonators().subscribe((donators) => {
       // Sort the donators array
       console.log(donators);
-      this.topDonators = donators
-        .sort((a, b) => b.donations - a.donations)
-        .slice(0, 5); // Get the top 5
+      this.topDonators = donators;
+      this.topDonators.sort((a, b) => b.donations - a.donations);
+      this.topDonators = this.topDonators.slice(0, 5); // Get Top 5
+
     });
   }
 
   getTotalDonations(): void {
     this.donationService.getTotalDonations().subscribe((result) => {
       console.log(result);
-      var str = result.toString();
+      let str = result.toString();
       this.totalDonation$ = parseFloat(str).toFixed(2);
     });
   }

@@ -64,7 +64,7 @@ public class UserController {
      */
     @PostMapping("need")
     public ResponseEntity<Need> addToBasket(@RequestBody Need need) {
-        LOG.info("POST /basket/need " + need);
+        LOG.log(Level.INFO, "POST /basket/need {0}", need);
         try {
             HttpStatus status = userService.addToBasket(need);
             return new ResponseEntity<>(status);
@@ -89,7 +89,7 @@ public class UserController {
      */
     @GetMapping(value = "login/", params = "username")
     public ResponseEntity<User> logIn(@RequestParam String username) {
-        LOG.info("GET /basket/login/?username=" + username);
+        LOG.log(Level.INFO, "GET /basket/login/?username={0}", username);
         try {
             boolean result = userService.logIn(username);
             if (result) {
@@ -117,7 +117,7 @@ public class UserController {
      */
     @PostMapping(value = "signup/", params = "username")
     public ResponseEntity<User> signUp(@RequestParam String username) {
-        LOG.info("POST /basket/signup/?username=" + username);
+        LOG.log(Level.INFO, "POST /basket/signup/?username={0}", username);
         try {
             boolean result = userService.signUp(username);
             if (result) {
@@ -144,7 +144,7 @@ public class UserController {
      */
     @PutMapping("logout")
     public ResponseEntity<User> logOut() {
-        LOG.info("GET /basket/logout");
+        LOG.log(Level.INFO, "PUT /basket/logout");
         try {
             boolean result = userService.logOut();
             if (result) {
@@ -173,13 +173,13 @@ public class UserController {
      */
     @GetMapping("")
     public ResponseEntity<Need[]> getBasket() {
-        LOG.info("GET /basket");
+        LOG.log(Level.INFO, "GET /basket");
         try {
             Need[] needArray = userService.getBasket();
             if (needArray == null) {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
-            return new ResponseEntity<Need[]>(needArray, HttpStatus.OK);
+            return new ResponseEntity<>(needArray, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -197,11 +197,11 @@ public class UserController {
      */
     @GetMapping("user")
     public ResponseEntity<User> getUser() {
-        LOG.info("GET /basket/user");
+        LOG.log(Level.INFO, "GET /basket/user");
         try {
             User user = userService.getUser();
             if (user != null) {
-                return new ResponseEntity<User>(user, HttpStatus.OK);
+                return new ResponseEntity<>(user, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST); // No user signed in
             }
@@ -223,7 +223,7 @@ public class UserController {
      */
     @DeleteMapping("need/{name}")
     public ResponseEntity<Need> deleteNeedBasket(@PathVariable String name) {
-        LOG.info("DELETE /basket/need/" + name);
+        LOG.log(Level.INFO, "DELETE /basket/need/{0}", name);
         try {
             boolean success = userService.deleteNeed(name);
             if (success) {
@@ -250,7 +250,7 @@ public class UserController {
      */
     @PutMapping("checkout")
     public ResponseEntity<User> checkoutBasket() {
-        LOG.info("PUT /basket/checkout");
+        LOG.log(Level.INFO, "PUT /basket/checkout");
         try {
             HttpStatus status = userService.checkoutBasket();
             return new ResponseEntity<>(status);
@@ -273,7 +273,7 @@ public class UserController {
      */
     @PutMapping("edit")
     public ResponseEntity<User> editBasketNeed(@RequestBody Need need) {
-        LOG.info("PUT /basket/edit " + need);
+        LOG.log(Level.INFO, "PUT /basket/edit {0}", need);
         try {
             if (userService.editBasketNeed(need)) {
                 return new ResponseEntity<>(HttpStatus.OK);

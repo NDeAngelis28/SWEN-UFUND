@@ -1,6 +1,8 @@
 package com.ufund.api.ufundapi.model;
 
 import java.util.HashMap;
+import java.util.Map;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
@@ -32,9 +34,9 @@ public class User {
      *                    object, the Java field gets the default Java value, i.e. 0
      *                    for int
      */
-    public User(@JsonProperty("username") String username, @JsonProperty("basket") HashMap<String, Integer> basket) {
+    public User(@JsonProperty("username") String username, @JsonProperty("basket") Map<String, Integer> basket) {
         this.username = username;
-        this.basket = basket;
+        this.basket = (HashMap<String, Integer>) basket;
     }
 
     /**
@@ -60,8 +62,8 @@ public class User {
      * 
      * @param basket The basket hashmap of the user
      */
-    public void setBasket(HashMap<String, Integer> basket) {
-        this.basket = basket;
+    public void setBasket(Map<String, Integer> basket) {
+        this.basket = (HashMap<String, Integer>) basket;
     }
 
     /**
@@ -69,7 +71,7 @@ public class User {
      * 
      * @return The basket of the user
      */
-    public HashMap<String, Integer> getBasket() {
+    public Map<String, Integer> getBasket() {
         return basket;
     }
 
@@ -108,5 +110,14 @@ public class User {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public int hashCode() {
+        // Minimizing collisions using prime numbers
+        int result = 17;
+        result = 31 * result + (username == null ? 0 : username.hashCode());
+        result = 31 * result + (basket == null ? 0 : basket.hashCode());
+        return result;
     }
 }

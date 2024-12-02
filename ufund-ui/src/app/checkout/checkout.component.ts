@@ -24,7 +24,7 @@ export class CheckoutComponent implements OnInit {
   quantityToSet: number = 1; // Track quantity to add
   editErrorMessage: string = ''; // Error message for Helpers
 
-  constructor(private basketService: BasketService, private needService: NeedService) { }
+  constructor(private readonly basketService: BasketService, private readonly needService: NeedService) { }
 
   checkout() {
     this.basketService.checkout().subscribe(() => {
@@ -94,7 +94,6 @@ export class CheckoutComponent implements OnInit {
   editBasketNeed(need: Need, quantity: number): void {
     if (quantity < 0 || quantity > need.quantity) {
       this.editErrorMessage = 'INVALID QUANTITY';
-      return;
     } else if (quantity == 0) {
       this.selectedNeed = null;
       this.removeFromBasket(need);

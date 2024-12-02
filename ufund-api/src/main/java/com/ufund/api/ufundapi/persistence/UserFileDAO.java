@@ -57,8 +57,8 @@ public class UserFileDAO implements UserDAO {
     private void loadUsers() throws IOException {
         User[] userArray = objectMapper.readValue(new File(filename), User[].class);
         users = new HashMap<>();
-        for (User user : userArray) {
-            users.put(user.getUsername(), user);
+        for (User userData : userArray) {
+            users.put(userData.getUsername(), userData);
         }
     }
 
@@ -74,9 +74,9 @@ public class UserFileDAO implements UserDAO {
         // readValue will throw an IOException if there is an issue reading or finding
         // the file
         User[] userArray = objectMapper.readValue(new File(filename), User[].class);
-        for (User user : userArray) {
-            if (user.getUsername().equals(this.user.getUsername())) {
-                this.basket = user.getBasket();
+        for (User user_data : userArray) {
+            if (user_data.getUsername().equals(this.user.getUsername())) {
+                this.basket = (HashMap<String, Integer>) user_data.getBasket();
                 break;
             }
         }
@@ -102,8 +102,8 @@ public class UserFileDAO implements UserDAO {
     private User[] getAllUsers() {
         ArrayList<User> userArrayList = new ArrayList<>();
 
-        for (User user : users.values()) {
-            userArrayList.add(user);
+        for (User userData : users.values()) {
+            userArrayList.add(userData);
         }
 
         User[] userArray = new User[userArrayList.size()];
@@ -195,7 +195,7 @@ public class UserFileDAO implements UserDAO {
             logOut();
         }
         if (!userExists(username)) {
-            basket = new HashMap<String, Integer>();
+            basket = new HashMap<>();
             this.user = new User(username, basket);
             users.put(username, user);
             updateUserData();

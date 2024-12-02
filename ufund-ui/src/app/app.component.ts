@@ -9,10 +9,10 @@ import { User } from './user';
 })
 export class AppComponent {
   title = 'Nap Snack';
-  username: String = '';
+  username: string = '';
   user: User | undefined;
 
-  constructor(private basketService: BasketService) {}
+  constructor(private readonly basketService: BasketService) {}
 
   ngOnInit(): void {
     this.updateInfo();

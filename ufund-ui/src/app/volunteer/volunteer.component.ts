@@ -1,7 +1,7 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { VolunteerBlock } from '../volunteerBlock';
 import { VolunteerService } from '../volunteer.service';
-import {BasketService } from '../basket.service';
+import { BasketService } from '../basket.service';
 import { User } from '../user';
 import { ActivatedRoute } from '@angular/router';
 
@@ -10,10 +10,9 @@ import { ActivatedRoute } from '@angular/router';
   templateUrl: './volunteer.component.html',
   styleUrl: './volunteer.component.css'
 })
-
 export class VolunteerComponent {
   volunteerTimes: VolunteerBlock[] = [];
-  admin: boolean  = false;
+  admin: boolean = false;
   username: string = '';
   loggedIn: boolean = false;
   editBlock: VolunteerBlock | null = null;
@@ -23,57 +22,77 @@ export class VolunteerComponent {
   editErrorMessage: string = '';
   private fragment: string | null = null;
 
-
   constructor(
-    private volunteerBlockService: VolunteerService,
-    private basketService: BasketService,
-    private route: ActivatedRoute
+    private readonly volunteerBlockService: VolunteerService,
+    private readonly basketService: BasketService,
+    private readonly route: ActivatedRoute
   ) {}
 
   ngOnInit() {
+    this.initializeVolunteerTimes();
+    this.initializeRouteFragment();
+    this.initializeUser();
+  }
+
+  ngAfterViewChecked() {
+    this.scrollToFragment();
+  }
+
+  initializeVolunteerTimes(): void {
     this.getVolunteerTimes();
+  }
+
+  initializeRouteFragment(): void {
     this.route.fragment.subscribe(fragment => {
       this.fragment = fragment;
     });
+  }
+
+  initializeUser(): void {
     this.basketService.getUser().subscribe(
       (user: User) => {
-        if (user.username == 'admin') {
-          this.admin = true;
-          this.loggedIn = true;
-        } else if (user.username != null && user.username != 'admin') {
-          this.loggedIn = true;
-          this.username = user.username;
-        }
+        this.setUser(user);
       },
-      (error) => {
-        this.admin = false;
-        this.loggedIn = false;
+      () => {
+        this.resetUserState();
       }
     );
   }
 
-  ngAfterViewChecked() {
-    this.route.fragment.subscribe(fragment => {
-      if (this.fragment) {
-        const element = document.getElementById(this.fragment);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-          this.fragment = null; // Clear after scrolling to prevent repeated scrolling
-        }
-      }
+  getVolunteerTimes(): void {
+    this.volunteerBlockService.getAllBlocks().subscribe((volunteerTimes: VolunteerBlock[]) => {
+      this.volunteerTimes = this.sortVolunteerBlocks(volunteerTimes);
     });
   }
 
-  getVolunteerTimes(): void {
-    this.volunteerBlockService.getAllBlocks().subscribe((volunteerTimes: VolunteerBlock[]) => {
-      // Sort by date, then by startTime if dates are the same
-      this.volunteerTimes = volunteerTimes.sort((a, b) => {
-        if (a.date === b.date) {
-          return a.startTime - b.startTime;
-        }
-        return a.date - b.date;
-      });
-    });
+  sortVolunteerBlocks(blocks: VolunteerBlock[]): VolunteerBlock[] {
+    return blocks.sort((a, b) => (a.date === b.date ? a.startTime - b.startTime : a.date - b.date));
+  }
+
+  scrollToFragment(): void {
+    if (this.fragment) {
+      const element = document.getElementById(this.fragment);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        this.fragment = null; // Clear after scrolling to prevent repeated scrolling
+      }
+    }
+  }
+
+  setUser(user: User): void {
+    if (user.username === 'admin') {
+      this.admin = true;
+    }
+    if (user.username) {
+      this.loggedIn = true;
+      this.username = user.username;
+    }
+  }
+
+  resetUserState(): void {
+    this.admin = false;
+    this.loggedIn = false;
+    this.username = '';
   }
 
   formatDate(date: number): string {
@@ -85,20 +104,120 @@ export class VolunteerComponent {
   }
 
   formatTime(time: number): string {
-    var endtime = time + 1;
-    var endtimeStr;
+    let endtime = time + 1;
+    let endtimeStr = this.formatEndTime(endtime);
+    return time > 12 ? `${time - 12}:00pm - ${endtimeStr}` : `${time}:00am - ${endtimeStr}`;
+  }
+
+  formatEndTime(endtime: number): string {
     if (endtime >= 24) {
-      endtimeStr = `${endtime - 24}:00am`;
+      return `${endtime - 24}:00am`;
     } else if (endtime > 12) {
-      endtimeStr = `${endtime - 12}:00pm`;
+      return `${endtime - 12}:00pm`;
     } else {
-      endtimeStr = `${endtime}:00am`;
+      return `${endtime}:00am`;
     }
-    if (time > 12) {
-      return (`${(time - 12)}:00pm - ${endtimeStr}`);
+  }
+
+  validateInput(
+    yearStr: string,
+    monthStr: string,
+    dayStr: string,
+    startTimeStr: string,
+    maxVolsStr: string
+  ): boolean {
+    if ([yearStr, monthStr, dayStr, startTimeStr, maxVolsStr].some(val => val === '')) {
+      this.errorMessage = 'Invalid Input';
+      return false;
+    }
+    if (![yearStr, monthStr, dayStr, startTimeStr, maxVolsStr].every(val => /^\d+$/.test(val))) {
+      this.errorMessage = 'Invalid numerical character in form';
+      return false;
+    }
+    return true;
+  }
+
+  add(
+    yearStr: string,
+    monthStr: string,
+    dayStr: string,
+    startTimeStr: string,
+    maxVolsStr: string
+  ): void {
+    if (!this.validateInput(yearStr, monthStr, dayStr, startTimeStr, maxVolsStr)) {
+      return;
+    }
+
+    const { year, month, day, startTime, maxVols, date } = this.calculateDateDetails(
+      yearStr,
+      monthStr,
+      dayStr,
+      startTimeStr,
+      maxVolsStr
+    );
+
+    if (this.isInvalidDate(year, month, day, startTime, maxVols)) {
+      this.errorMessage = 'Invalid numerical input';
+      return;
+    }
+
+    if (this.isPastDate(year, month, day, startTime)) {
+      this.errorMessage = 'Date/Time has already passed';
+      return;
+    }
+
+    if (this.isDuplicateBlock(date, startTime)) {
+      this.errorMessage = 'This volunteer time already exists...';
     } else {
-      return (`${time}:00am - ${endtimeStr}`);
+      this.createVolunteerBlock(date, startTime, maxVols);
     }
+    this.showAddBlock = false;
+  }
+
+  calculateDateDetails(
+    yearStr: string,
+    monthStr: string,
+    dayStr: string,
+    startTimeStr: string,
+    maxVolsStr: string
+  ): { year: number; month: number; day: number; startTime: number; maxVols: number; date: number } {
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const day = Number(dayStr);
+    const startTime = Number(startTimeStr);
+    const maxVols = Number(maxVolsStr);
+    const date = year * 10000 + month * 100 + startTime;
+    return { year, month, day, startTime, maxVols, date };
+  }
+
+  isInvalidDate(year: number, month: number, day: number, startTime: number, maxVols: number): boolean {
+    return (
+      year.toString().length !== 4 || month < 1 || month > 12 || day < 1 || day > 31 || startTime < 1 || startTime > 24 || maxVols < 1
+    );
+  }
+
+  isPastDate(year: number, month: number, day: number, startTime: number): boolean {
+    const currentDate = new Date();
+    return (
+      year < currentDate.getFullYear() ||
+      (year === currentDate.getFullYear() && month < currentDate.getMonth() + 1) ||
+      (year === currentDate.getFullYear() && month === currentDate.getMonth() + 1 && day < currentDate.getDate()) ||
+      (year === currentDate.getFullYear() &&
+        month === currentDate.getMonth() + 1 &&
+        day === currentDate.getDate() &&
+        startTime <= currentDate.getHours())
+    );
+  }
+
+  isDuplicateBlock(date: number, startTime: number): boolean {
+    return !!this.volunteerTimes.find(volunteerTime => volunteerTime.date === date && volunteerTime.startTime === startTime);
+  }
+
+  createVolunteerBlock(date: number, startTime: number, maxVols: number): void {
+    const newBlock = { date, startTime, maxVols, signedUp: [] };
+    this.volunteerBlockService.add(newBlock).subscribe(volunteerBlock => {
+      this.volunteerTimes.push(volunteerBlock);
+    });
   }
 
   showModal(){
@@ -109,65 +228,6 @@ export class VolunteerComponent {
   hideModal(){
     this.showAddBlock = false;
   }
-
-  add(
-    yearStr: string,
-    monthStr: string,
-    dayStr: string,
-    startTimeStr: string,
-    maxVolsStr: string
-  ){
-    if (yearStr == "" || monthStr == "" || dayStr == "" || startTimeStr == "" || maxVolsStr == "") {
-      this.errorMessage = 'Invalid Input';
-      return;
-    }
-
-    if (!/^\d+$/.test(yearStr) || !/^\d+$/.test(monthStr) || !/^\d+$/.test(dayStr) || !/^\d+$/.test(startTimeStr) || !/^\d+$/.test(maxVolsStr)) {
-      this.errorMessage = 'Invalid numerical character in form';
-      return;
-    }
-
-    const current_date = new Date();
-    const year = Number(yearStr);
-    const month = Number(monthStr);
-    const day = Number(dayStr);
-    const startTime = Number(startTimeStr);
-    const maxVols = Number(maxVolsStr);
-    const date = year * 10000 + month * 100 + startTime;
-
-    // Checks if invalid date was entered
-    if (year.toString().length != 4 || month < 1 || month > 12 || day < 1 || day > 31 || startTime < 1 || startTime > 24 || maxVols < 1) {
-      this.errorMessage = 'Invalid numerical input';
-      return;
-    }
-    console.log("CUR DATE: " + current_date + " AND HOUR IS " + current_date.getHours())
-    // Checks if date has already passed
-    if (year < current_date.getFullYear() || 
-    (year === current_date.getFullYear() && month < (current_date.getMonth() + 1)) || 
-    (year === current_date.getFullYear() && month === (current_date.getMonth() + 1) && day < current_date.getDate()) ||
-    (year === current_date.getFullYear() && month === (current_date.getMonth() + 1) && day === current_date.getDate() && startTime <= current_date.getHours()))  {
-      this.errorMessage = 'Date/Time has already passed';
-      return;  
-    }
-
-    if(this.volunteerTimes.find((volunteerTime) => volunteerTime.date === date && volunteerTime.startTime === startTime)){
-      this.errorMessage = 'This volunteer time already exists...';
-    }else{
-      const newBlock = {
-        date,
-        startTime,
-        maxVols,
-        signedUp:[]
-      }
-
-      this.volunteerBlockService.add(newBlock)
-      .subscribe((volunteerBlock) => {
-        this.volunteerTimes.push(volunteerBlock);
-      });
-    }
-    this.showAddBlock = false;
-  }
-
 
   signUp(volunteerBlock: VolunteerBlock) {
     if (!volunteerBlock.signedUp.includes(this.username)) {

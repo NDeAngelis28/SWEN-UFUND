@@ -24,8 +24,8 @@ export class CupboardComponent implements OnInit {
   search_placeholder: string = 'Search By Name';
 
   constructor(
-    private needService: NeedService,
-    private basketService: BasketService
+    private readonly needService: NeedService,
+    private readonly basketService: BasketService
   ) {}
 
   ngOnInit(): void {
@@ -58,12 +58,12 @@ export class CupboardComponent implements OnInit {
     name: string,
     cost: number,
     quantity: number,
-    type: String,
-    description: String
+    type: string,
+    description: string
   ): void {
     name = name.trim();
-    var errors: boolean = false;
-    var nameTaken: boolean = true;
+    let errors: boolean = false;
+    let nameTaken: boolean = true;
 
     // Ensure all fields are filled
     const needName = document.getElementById('need-name');
@@ -76,10 +76,8 @@ export class CupboardComponent implements OnInit {
         needName.style.border = '1px solid red';
       }
       errors = true;
-    }  else {
-      if (needName) {
-        needName.style.border = '';
-      }
+    }  else if (needName) {
+      needName.style.border = '';
     }
 
     const needCost = document.getElementById('need-cost');
@@ -88,10 +86,8 @@ export class CupboardComponent implements OnInit {
         needCost.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needCost) {
-        needCost.style.border = '';
-      }
+    } else if (needCost) {
+      needCost.style.border = '';
     }
 
     const needQuan = document.getElementById('need-quantity');
@@ -100,10 +96,8 @@ export class CupboardComponent implements OnInit {
         needQuan.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needQuan) {
-        needQuan.style.border = '';
-      }
+    } else if (needQuan) {
+      needQuan.style.border = '';
     }
 
     const needType = document.getElementById('need-type');
@@ -112,10 +106,8 @@ export class CupboardComponent implements OnInit {
         needType.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needType) {
-        needType.style.border = '';
-      }
+    } else if (needType) {
+      needType.style.border = '';
     }
 
     const needDesc = document.getElementById('need-desc');
@@ -124,10 +116,8 @@ export class CupboardComponent implements OnInit {
         needDesc.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needDesc) {
-        needDesc.style.border = '';
-      }
+    } else if (needDesc) {
+      needDesc.style.border = '';
     }
     
     if (nameTaken) {
@@ -180,7 +170,7 @@ export class CupboardComponent implements OnInit {
       this.quantityToAdd = 1;
       return;
     }
-    var ogQuant = need.quantity;
+    let ogQuant = need.quantity;
     need.quantity = quantity; // Set the quantity to the user-specified value
     this.basketService.addNeedBasket(need).subscribe((result) => {
       if (result == null) {

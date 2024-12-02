@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 import com.ufund.api.ufundapi.service.VolunteerService;
 
@@ -58,7 +59,7 @@ public class VolunteerBoardController {
      */
     @PostMapping("block")
     public ResponseEntity<VolunteerBlock> createBlock(@RequestBody VolunteerBlock block) {
-        LOG.info("POST /volunteer/block " + block);
+        LOG.log(Level.INFO, "POST /volunteer/block {0}", block);
         try {
             VolunteerBlock newBlock = volunteerService.createBlock(block);
             if (newBlock != null) {
@@ -87,7 +88,7 @@ public class VolunteerBoardController {
      */
     @DeleteMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> removeVolunteerSignUp(@PathVariable String blockTimeKey) {
-        LOG.info("DELETE /volunteer/block/" + blockTimeKey);
+        LOG.log(Level.INFO, "DELETE /volunteer/block/{0}", blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -119,11 +120,11 @@ public class VolunteerBoardController {
      */
     @PutMapping("block")
     public ResponseEntity<VolunteerBlock> updateVolunteerBlock(@RequestBody VolunteerBlock block) {
-        LOG.info("PUT /volunteer/block " + block);
+        LOG.log(Level.INFO, "PUT /volunteer/block {0}", block);
         try {
             VolunteerBlock updatedBlock = volunteerService.updateVolunteerBlock(block);
             if (updatedBlock != null) {
-                return new ResponseEntity<VolunteerBlock>(updatedBlock, HttpStatus.OK);
+                return new ResponseEntity<>(updatedBlock, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
@@ -143,10 +144,10 @@ public class VolunteerBoardController {
      */
     @GetMapping("blocks")
     public ResponseEntity<VolunteerBlock[]> getAllVolunteerBlocks() {
-        LOG.info("GET /volunteer/blocks");
+        LOG.log(Level.INFO, "GET /volunteer/blocks");
         try {
             VolunteerBlock[] blocks = volunteerService.getAllVolunteerBlocks();
-            return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+            return new ResponseEntity<>(blocks, HttpStatus.OK);
         } catch (IOException e) {
             LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -168,7 +169,7 @@ public class VolunteerBoardController {
      */
     @GetMapping("block/{blockTimeKey}")
     public ResponseEntity<String[]> getVolunteersFromBlock(@PathVariable String blockTimeKey) {
-        LOG.info("GET /volunteer/block/" + blockTimeKey);
+        LOG.log(Level.INFO, "GET /volunteer/block/{0}", blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -178,7 +179,7 @@ public class VolunteerBoardController {
         try {
             String[] volunteers = volunteerService.getVolunteersFromBlock(timeslot);
             if (volunteers != null) {
-                return new ResponseEntity<String[]>(volunteers, HttpStatus.OK);
+                return new ResponseEntity<>(volunteers, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
@@ -204,7 +205,7 @@ public class VolunteerBoardController {
      */
     @PostMapping("block/{blockTimeKey}")
     public ResponseEntity<VolunteerBlock> volunteerSignUp(@PathVariable String blockTimeKey) {
-        LOG.info("POST /volunteer/block/" + blockTimeKey);
+        LOG.log(Level.INFO, "POST /volunteer/block/{0}", blockTimeKey);
         int timeslot;
         try {
             timeslot = Integer.parseInt(blockTimeKey);
@@ -236,11 +237,11 @@ public class VolunteerBoardController {
      */
     @GetMapping("")
     public ResponseEntity<VolunteerBlock[]> getUserBlocks() {
-        LOG.info("GET /volunteer");
+        LOG.log(Level.INFO, "GET /volunteer");
         try {
             VolunteerBlock[] blocks = volunteerService.getUserBlocks();
             if (blocks != null) {
-                return new ResponseEntity<VolunteerBlock[]>(blocks, HttpStatus.OK);
+                return new ResponseEntity<>(blocks, HttpStatus.OK);
             } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
@@ -252,8 +253,7 @@ public class VolunteerBoardController {
 
     @DeleteMapping("{blockId}")
     public ResponseEntity<VolunteerBlock> deleteBlock(@PathVariable int blockId) {
-        LOG.info("DELETE volunteer/" + blockId);
-
+        LOG.log(Level.INFO, "DELETE volunteer/{0}", blockId);
         try {
             boolean success = volunteerService.delete(blockId);
             if (success) {

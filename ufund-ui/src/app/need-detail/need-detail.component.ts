@@ -17,17 +17,17 @@ export class NeedDetailComponent implements OnInit {
   admin: boolean = false;
   helper: boolean = false;
   showEditNeed: boolean = false; // Track if the edit Need modal should be visible
-  errorMessage: String = '';
+  errorMessage: string = '';
   showAddNeed: boolean  = false;
   quantityToAdd: number = 1;
   maxToAdd: number = 0;
   addErrorMessage: string = '';
 
   constructor(
-    private route: ActivatedRoute, // To get the route parameter
-    private needService: NeedService, // To fetch the need data
-    private location: Location, // To navigate back
-    private basketService: BasketService,
+    private readonly route: ActivatedRoute, // To get the route parameter
+    private readonly needService: NeedService, // To fetch the need data
+    private readonly location: Location, // To navigate back
+    private readonly basketService: BasketService,
    
   ) {}
 
@@ -67,7 +67,7 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
-  isValidInput(input: String): boolean{
+  isValidInput(input: string): boolean{
     const regex = /^[A-Za-z0-9]+$/
     return regex.test(input.toString());
   }
@@ -115,7 +115,7 @@ export class NeedDetailComponent implements OnInit {
 
   addNeedToBasket(quantityToAdd: number): void {
     if(this.helper && this.need){
-        var ogQuant = this.need.quantity;
+        let ogQuant = this.need.quantity;
         this.need.quantity = quantityToAdd; // Set the quantity to the user-specified value
         const quantityStr = this.quantityToAdd?.toString();
         if (!quantityStr || !/^\d+$/.test(quantityStr) || quantityToAdd > this.need.quantity || quantityToAdd <= 0) {
@@ -145,11 +145,11 @@ export class NeedDetailComponent implements OnInit {
     name: string,
     cost: number,
     quantity: number,
-    type: String,
-    description: String
+    type: string,
+    description: string
   ): void {
     name = name.trim();
-    var errors: boolean = false;
+    let errors: boolean = false;
 
     if (!name) {
       return;
@@ -163,10 +163,8 @@ export class NeedDetailComponent implements OnInit {
         needCost.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needCost) {
-        needCost.style.border = '';
-      }
+    } else if (needCost) {
+      needCost.style.border = '';
     }
 
     const needQuan = document.getElementById('need-quantity');
@@ -175,10 +173,8 @@ export class NeedDetailComponent implements OnInit {
         needQuan.style.border = '1px solid red';
       }
       errors = true;
-    } else {
-      if (needQuan) {
-        needQuan.style.border = '';
-      }
+    } else if (needQuan) {
+      needQuan.style.border = '';
     }
 
     const needType = document.getElementById('need-type');
@@ -197,10 +193,8 @@ export class NeedDetailComponent implements OnInit {
       
       
     }
-    else {
-      if (needType) {
-        needType.style.border = '';
-      }
+    else if (needType) {
+      needType.style.border = '';
     }
 
     const needDesc = document.getElementById('need-desc');
@@ -210,10 +204,8 @@ export class NeedDetailComponent implements OnInit {
       }
       errors = true;
     } 
-    else {
-      if (needDesc) {
-        needDesc.style.border = '';
-      }
+    else if (needDesc) {
+      needDesc.style.border = '';
     }
 
     if (errors) {

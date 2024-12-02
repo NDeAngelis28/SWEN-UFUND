@@ -23,8 +23,8 @@ import org.springframework.http.ResponseEntity;
  * @author Travis Brown (tmb5932)
  */
 @Tag("Controller-tier")
-public class CupboardControllerTest {
-    private CupboardController CupboardController;
+class CupboardControllerTest {
+    private CupboardController cupboardController;
     private CupboardService mockCupboardService;
 
     /**
@@ -32,13 +32,13 @@ public class CupboardControllerTest {
      * a mock Cupboard Service
      */
     @BeforeEach
-    public void setupCupboardController() {
+    void setupCupboardController() {
         mockCupboardService = mock(CupboardService.class);
-        CupboardController = new CupboardController(mockCupboardService);
+        cupboardController = new CupboardController(mockCupboardService);
     }
 
     @Test
-    public void testGetNeed() throws IOException { // getNeed may throw IOException
+    void testGetNeed() throws IOException { // getNeed may throw IOException
         // Setup
         Need need = new Need("Soup", 5, 12, "Food", "Hot and Steamy");
         // When the same id is passed in, our mock Cupboard Service will return the Need
@@ -46,7 +46,7 @@ public class CupboardControllerTest {
         when(mockCupboardService.getNeed(need.getName())).thenReturn(need);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.getNeed(need.getName());
+        ResponseEntity<Need> response = cupboardController.getNeed(need.getName());
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -54,7 +54,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeedNotFound() throws Exception { // createNeed may throw IOException
+    void testGetNeedNotFound() throws Exception { // createNeed may throw IOException
         // Setup
         String needName = "Bread";
         // When the same id is passed in, our mock Cupboard Service will return null,
@@ -63,28 +63,28 @@ public class CupboardControllerTest {
         when(mockCupboardService.getNeed(needName)).thenReturn(null);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.getNeed(needName);
+        ResponseEntity<Need> response = cupboardController.getNeed(needName);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
-    public void testGetNeedHandleException() throws Exception { // createNeed may throw IOException
+    void testGetNeedHandleException() throws Exception { // createNeed may throw IOException
         // Setup
         String needName = "Bread";
         // When getNeed is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).getNeed(needName);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.getNeed(needName);
+        ResponseEntity<Need> response = cupboardController.getNeed(needName);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testCreateNeed() throws IOException { // createNeed may throw IOException
+    void testCreateNeed() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need("Pillow", 20, 1, "Bedding", "a nice soft one");
         // when createNeed is called, return true simulating successful
@@ -92,7 +92,7 @@ public class CupboardControllerTest {
         when(mockCupboardService.createNeed(need)).thenReturn(need);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.createNeed(need);
+        ResponseEntity<Need> response = cupboardController.createNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
@@ -100,7 +100,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testCreateNeedFailed() throws IOException { // createNeed may throw IOException
+    void testCreateNeedFailed() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need("Pillow", 15, 2, "Bedding", "a nice hard one");
         // when createNeed is called, return false simulating failed
@@ -108,14 +108,14 @@ public class CupboardControllerTest {
         when(mockCupboardService.createNeed(need)).thenReturn(null);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.createNeed(need);
+        ResponseEntity<Need> response = cupboardController.createNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
     }
 
     @Test
-    public void testCreateNeedHandleException() throws IOException { // createNeed may throw IOException
+    void testCreateNeedHandleException() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need("Blanket", 1, 2, "Bedding", "soft");
 
@@ -123,24 +123,24 @@ public class CupboardControllerTest {
         doThrow(new IOException()).when(mockCupboardService).createNeed(need);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.createNeed(need);
+        ResponseEntity<Need> response = cupboardController.createNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testUpdateNeed() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need("Pillow", 20, 1, "Bedding", "a nice soft one");
         // when updateNeed is called, return true simulating successful
         // update and save
         when(mockCupboardService.updateNeed(need)).thenReturn(need);
-        ResponseEntity<Need> response = CupboardController.updateNeed(need);
+        cupboardController.updateNeed(need);
         need.setCost(2.99);
 
         // Invoke
-        response = CupboardController.updateNeed(need);
+        ResponseEntity<Need> response = cupboardController.updateNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -148,7 +148,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testUpdateNeedFailed() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeedFailed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need("Sheets", 1, 2, "Bedding", "white");
         // when updateNeed is called, return true simulating successful
@@ -156,28 +156,28 @@ public class CupboardControllerTest {
         when(mockCupboardService.updateNeed(need)).thenReturn(null);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.updateNeed(need);
+        ResponseEntity<Need> response = cupboardController.updateNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
-    public void testUpdateNeedHandleException() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeedHandleException() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need("Sheets", 1, 2, "Bedding", "white");
         // When updateNeed is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).updateNeed(need);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.updateNeed(need);
+        ResponseEntity<Need> response = cupboardController.updateNeed(need);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testGetNeeds() throws IOException { // getNeeds may throw IOException
+    void testGetNeeds() throws IOException { // getNeeds may throw IOException
         // Setup
         Need[] needs = new Need[2];
         needs[0] = new Need("Sheets", 1, 2, "Bedding", "white");
@@ -186,7 +186,7 @@ public class CupboardControllerTest {
         when(mockCupboardService.getNeeds()).thenReturn(needs);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.getNeeds();
+        ResponseEntity<Need[]> response = cupboardController.getNeeds();
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -194,20 +194,20 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
+    void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
         // Setup
         // When getNeeds is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).getNeeds();
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.getNeeds();
+        ResponseEntity<Need[]> response = cupboardController.getNeeds();
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testSearchNeeds() throws IOException { // findNeeds may throw IOException
+    void testSearchNeeds() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "Sh";
         Need[] needs = new Need[2];
@@ -218,7 +218,7 @@ public class CupboardControllerTest {
         when(mockCupboardService.findNeeds(searchString)).thenReturn(needs);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchNeeds(searchString);
+        ResponseEntity<Need[]> response = cupboardController.searchNeeds(searchString);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -226,63 +226,63 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testSearchNeedsHandleException() throws IOException { // findNeeds may throw IOException
+    void testSearchNeedsHandleException() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "an";
         // When createNeed is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).findNeeds(searchString);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchNeeds(searchString);
+        ResponseEntity<Need[]> response = cupboardController.searchNeeds(searchString);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
         // Setup
         String needName = "Sheets";
         // when deleteNeed is called return true, simulating successful deletion
         when(mockCupboardService.deleteNeed(needName)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.deleteNeed(needName);
+        ResponseEntity<Need> response = cupboardController.deleteNeed(needName);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
         // Setup
         String needName = "Test";
         // when deleteNeed is called return false, simulating failed deletion
         when(mockCupboardService.deleteNeed(needName)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.deleteNeed(needName);
+        ResponseEntity<Need> response = cupboardController.deleteNeed(needName);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
         // Setup
         String needName = "Test";
         // When deleteNeed is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).deleteNeed(needName);
 
         // Invoke
-        ResponseEntity<Need> response = CupboardController.deleteNeed(needName);
+        ResponseEntity<Need> response = cupboardController.deleteNeed(needName);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testSearchNeedsByType() throws IOException { // findNeeds may throw IOException
+    void testSearchNeedsByType() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "Bed";
         Need[] needs = new Need[2];
@@ -293,7 +293,7 @@ public class CupboardControllerTest {
         when(mockCupboardService.findNeedsType(searchString)).thenReturn(needs);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchByType(searchString);
+        ResponseEntity<Need[]> response = cupboardController.searchByType(searchString);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -301,14 +301,14 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testSearchNeedsByTypeHandleException() throws IOException { // findNeeds may throw IOException
+    void testSearchNeedsByTypeHandleException() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "Bed";
         // When createNeed is called on the Mock Cupboard Service, throw an IOException
         doThrow(new IOException()).when(mockCupboardService).findNeedsType(searchString);
 
         // Invoke
-        ResponseEntity<Need[]> response = CupboardController.searchByType(searchString);
+        ResponseEntity<Need[]> response = cupboardController.searchByType(searchString);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());

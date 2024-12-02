@@ -1,6 +1,9 @@
 package com.ufund.api.ufundapi.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -19,7 +22,7 @@ import com.ufund.api.ufundapi.persistence.CupboardDAO;
  * @author Travis Brown
  */
 @Tag("Service-tier")
-public class CupboardServiceTest {
+class CupboardServiceTest {
     private CupboardService cupboardService;
     private CupboardDAO mockCupboardDAO;
 
@@ -28,13 +31,13 @@ public class CupboardServiceTest {
      * CupboardDAO
      */
     @BeforeEach
-    public void setupCupboardController() {
+    void setupCupboardController() {
         mockCupboardDAO = mock(CupboardDAO.class);
         cupboardService = new CupboardService(mockCupboardDAO);
     }
 
     @Test
-    public void testCreateNeed() throws IOException {
+    void testCreateNeed() throws IOException {
         // Setup
         Need need = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
 
@@ -48,7 +51,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testCreateNeedFailed() throws IOException {
+    void testCreateNeedFailed() throws IOException {
         // Setup
         Need need = new Need("Sheets", 49.99, 25, "Bedding", "Comfy");
 
@@ -62,7 +65,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testUpdateNeed() throws IOException {
+    void testUpdateNeed() throws IOException {
         // Setup
         Need need = new Need("Soup", 10.99, 2, "Food", "Tomato's and garlic");
 
@@ -78,7 +81,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testUpdateNeedFailed() throws IOException {
+    void testUpdateNeedFailed() throws IOException {
         // Setup
         Need need = new Need("Soup", 10.99, 2, "Food", "Tomato's and garlic");
 
@@ -88,11 +91,11 @@ public class CupboardServiceTest {
         Need response = cupboardService.updateNeed(need);
 
         // Analyze
-        assertEquals(response, null);
+        assertNull(response);
     }
 
     @Test
-    public void testSearchCupboard() throws IOException {
+    void testSearchCupboard() throws IOException {
         // Setup
         String searchString = "ran";
         Need[] needs = new Need[2];
@@ -109,7 +112,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testSearchCupboardEmpty() throws IOException {
+    void testSearchCupboardEmpty() throws IOException {
         // Setup
         String searchString = "ran";
         Need[] expected = new Need[0];
@@ -124,7 +127,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException {
+    void testDeleteNeed() throws IOException {
         // Setup
         String needName = "Italian Ice";
 
@@ -134,11 +137,11 @@ public class CupboardServiceTest {
         boolean response = cupboardService.deleteNeed(needName);
 
         // Analyze
-        assertEquals(response, true);
+        assertTrue(response);
     }
 
     @Test
-    public void testDeleteHeroNotFound() throws IOException {
+    void testDeleteHeroNotFound() throws IOException {
         // Setup
         String needName = "Italian Ice";
 
@@ -148,11 +151,11 @@ public class CupboardServiceTest {
         boolean response = cupboardService.deleteNeed(needName);
 
         // Analyze
-        assertEquals(response, false);
+        assertFalse(response);
     }
 
     @Test
-    public void testGetNeed() throws IOException {
+    void testGetNeed() throws IOException {
         // Setup
         Need need = new Need("Cannoli", 2.22, 4, "Dessert", "Tasty goodness");
 
@@ -166,7 +169,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testGetNeedNotFound() throws Exception {
+    void testGetNeedNotFound() throws Exception {
         // Setup
         String needName = "Garlic";
 
@@ -176,11 +179,11 @@ public class CupboardServiceTest {
         Need response = cupboardService.getNeed(needName);
 
         // Analyze
-        assertEquals(response, null);
+        assertNull(response);
     }
 
     @Test
-    public void testGetNeeds() throws IOException {
+    void testGetNeeds() throws IOException {
         // Setup
         Need[] needs = new Need[2];
         needs[0] = new Need("Oranges", 2.99, 0, "Food", "small and orange");
@@ -196,7 +199,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testGetNeedsEmpty() throws IOException {
+    void testGetNeedsEmpty() throws IOException {
         // Setup
         Need[] expected = new Need[0];
 
@@ -210,7 +213,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testSearchType() throws IOException {
+    void testSearchType() throws IOException {
         // Setup
         String searchString = "Foo";
         Need[] needs = new Need[2];
@@ -227,7 +230,7 @@ public class CupboardServiceTest {
     }
 
     @Test
-    public void testSearchTypeEmpty() throws IOException {
+    void testSearchTypeEmpty() throws IOException {
         // Setup
         String searchString = "an";
         Need[] expected = new Need[0];

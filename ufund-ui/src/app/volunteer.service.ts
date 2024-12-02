@@ -12,9 +12,9 @@ export class VolunteerService {
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
-  private volunteerURL = 'http://localhost:8080/volunteer';
+  private readonly volunteerURL = 'http://localhost:8080/volunteer';
 
-  constructor(private http: HttpClient) { }
+  constructor(private readonly http: HttpClient) { }
 
   getUsersBlocks(): Observable<VolunteerBlock[]> {
     const url = `${this.volunteerURL}`;
@@ -33,7 +33,7 @@ export class VolunteerService {
   }
 
   delete(date: number, time: number){
-    var id = date * 100 + time;
+    let id = date * 100 + time;
     const url = `${this.volunteerURL}/${id}`;
 
     return this.http.delete<VolunteerBlock>(url, this.httpOptions)

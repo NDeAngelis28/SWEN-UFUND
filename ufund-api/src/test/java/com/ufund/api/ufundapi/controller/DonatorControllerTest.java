@@ -116,7 +116,7 @@ class DonatorControllerTest {
     }
 
     @Test
-    void testGetTotalDonationAmount() throws Exception {
+    void testGetTotalDonationAmount() {
         // Arrange
         Double total = 150.59;
 
@@ -129,7 +129,7 @@ class DonatorControllerTest {
     }
 
     @Test
-    void testGetTotalDonationAmountInternalServerError() throws Exception {
+    void testGetTotalDonationAmountInternalServerError() {
         // Arrange
         when(donatorService.getTotalDonationAmount()).thenThrow(new RuntimeException("Internal error"));
 

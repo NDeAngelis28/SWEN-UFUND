@@ -25,14 +25,14 @@ import com.ufund.api.ufundapi.model.User;
 import com.ufund.api.ufundapi.model.VolunteerBlock;
 
 @Tag("Persistence-tier")
-public class VolunteerBlockFileDAOTest {
+class VolunteerBlockFileDAOTest {
 
         VolunteerBlockFileDAO volFileDAO;
         VolunteerBlock[] testBlocks;
         ObjectMapper mockObjectMapper;
 
         @BeforeEach
-        public void setupVolunteerBlockFileDAO() throws IOException {
+        void setupVolunteerBlockFileDAO() throws IOException {
                 mockObjectMapper = mock(ObjectMapper.class);
 
                 // Initialize test blocks with date, startTime, maxVols, signedUp array, and
@@ -51,7 +51,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for successful creation of a VolunteerBlock
         @Test
-        public void testCreateVolunteerBlock() {
+        void testCreateVolunteerBlock() {
                 // Set up a new VolunteerBlock
                 int date = 20241108;
                 int startTime = 12;
@@ -69,7 +69,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for failure when creating a VolunteerBlock with a duplicate event
         @Test
-        public void testCreateVolunteerBlockFail() {
+        void testCreateVolunteerBlockFail() {
                 // Create a block identical to an existing one to simulate failure (duplicate
                 // event)
                 int date = 20241105;
@@ -87,7 +87,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for successful removal of a volunteer
         @Test
-        public void testRemoveVolunteerSignUp() {
+        void testRemoveVolunteerSignUp() {
                 User user = new User("Travis", new HashMap<String, Integer>());
 
                 int date = 20241108;
@@ -111,7 +111,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for failure when removing a volunteer
         @Test
-        public void testRemoveVolunteerSignUpFail() {
+        void testRemoveVolunteerSignUpFail() {
                 User user = new User("Travis", new HashMap<String, Integer>());
 
                 int date = 20241108;
@@ -139,7 +139,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testUpdateVolunteerBlock() {
+        void testUpdateVolunteerBlock() {
                 int date = 20241105;
                 int startTime = 15;
                 int maxVols = 2;
@@ -158,7 +158,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testUpdateVolunteerBlockFail() {
+        void testUpdateVolunteerBlockFail() {
                 int date = 20241105;
                 int startTime = 15;
                 int maxVols = 5;
@@ -191,7 +191,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for successful addition of a volunteer
         @Test
-        public void testVolunteerSignUp() {
+        void testVolunteerSignUp() {
                 User user = new User("Nick", new HashMap<String, Integer>());
 
                 int date = 20241108;
@@ -214,7 +214,7 @@ public class VolunteerBlockFileDAOTest {
 
         // Test for failure when adding a volunteer
         @Test
-        public void testVolunteerSignUpFail() {
+        void testVolunteerSignUpFail() {
                 User user = new User("Nick", new HashMap<String, Integer>());
 
                 int date = 20241108;
@@ -256,7 +256,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testGetAllVolunteerBlocks() {
+        void testGetAllVolunteerBlocks() {
                 VolunteerBlock[] result = volFileDAO.getAllVolunteerBlocks();
 
                 assertTrue(Arrays.asList(testBlocks).containsAll(Arrays.asList(result))
@@ -264,7 +264,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testGetVolunteersFromBlock() {
+        void testGetVolunteersFromBlock() {
                 int date = 20241108;
                 int startTime = 12;
                 int maxVols = 3;
@@ -287,7 +287,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testGetVolunteersFromBlockFail() {
+        void testGetVolunteersFromBlockFail() {
 
                 int date = 20241108;
                 int startTime = 12;
@@ -312,7 +312,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testGetUserBlocks() {
+        void testGetUserBlocks() {
                 VolunteerBlock[] result = volFileDAO.getUserBlocks("travis");
                 VolunteerBlock[] expected = new VolunteerBlock[1];
                 expected[0] = testBlocks[0];
@@ -321,7 +321,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testDeleteVolunteerBlockSuccess() throws IOException {
+        void testDeleteVolunteerBlockSuccess() {
                 int date = 20241105;
                 int startTime = 15;
                 int blockKey = date * 100 + startTime;
@@ -337,7 +337,7 @@ public class VolunteerBlockFileDAOTest {
         }
 
         @Test
-        public void testDeleteVolunteerBlockFail() throws IOException {
+        void testDeleteVolunteerBlockFail() {
                 int nonExistentBlockKey = 2024110912;
 
                 // Ensure the block does not exist in the map

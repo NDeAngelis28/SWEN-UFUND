@@ -25,7 +25,7 @@ import com.ufund.api.ufundapi.persistence.VolunteerBlockDAO;
  * @author Nick DeAngelis ndd7026
  */
 @Tag("Service-tier")
-public class VolunteerServiceTest {
+class VolunteerServiceTest {
     private VolunteerService volService;
     private VolunteerBlockDAO mockVolDAO;
     private UserService mockUserServ;
@@ -35,14 +35,14 @@ public class VolunteerServiceTest {
      * volDAO
      */
     @BeforeEach
-    public void setupCupboardController() {
+    void setupCupboardController() {
         mockVolDAO = mock(VolunteerBlockDAO.class);
         mockUserServ = mock(UserService.class);
         volService = new VolunteerService(mockVolDAO, mockUserServ);
     }
 
     @Test
-    public void testCreateBlock() throws IOException {
+    void testCreateBlock() throws IOException {
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
 
@@ -56,7 +56,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testCreateBlockFailed() throws IOException {
+    void testCreateBlockFailed() throws IOException {
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
         VolunteerBlock blockLowMax = new VolunteerBlock(20241105, 15, 0, null);
@@ -95,7 +95,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testRemoveVolunteerSignUp() throws IOException {
+    void testRemoveVolunteerSignUp() throws IOException {
         // Setup
         int blocktime = 2024124020;
         User user = new User("Travis", new HashMap<String, Integer>());
@@ -111,7 +111,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testRemoveVolunteerSignUpFail() throws IOException {
+    void testRemoveVolunteerSignUpFail() throws IOException {
         // Setup
         int blocktime = 2024124020;
         User user = new User("Travis", new HashMap<String, Integer>());
@@ -133,7 +133,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testUpdateVolunteerBlock() throws IOException {
+    void testUpdateVolunteerBlock() throws IOException {
         // Setup
         String[] signed = { "trav", "bill" };
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signed);
@@ -147,7 +147,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testUpdateVolunteerBlockFail() throws IOException {
+    void testUpdateVolunteerBlockFail() throws IOException {
         // Setup
         String[] signed = { "trav", "bill" };
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signed);
@@ -161,7 +161,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testVolunteerSignUp() throws IOException {
+    void testVolunteerSignUp() throws IOException {
         // Setup
         int blocktime = 2024124020;
         User user = new User("Nick", new HashMap<String, Integer>());
@@ -177,7 +177,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testVolunteerSignUpFail() throws IOException {
+    void testVolunteerSignUpFail() throws IOException {
         // Setup
         int blocktime = 2024124020;
         User user = new User("Nick", new HashMap<String, Integer>());
@@ -198,7 +198,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testGetVolunteersFromBlock() throws IOException {
+    void testGetVolunteersFromBlock() throws IOException {
         // Setup
         String[] signed = { "trav", "bill" };
         int timekey = 2024101902;
@@ -220,7 +220,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testGetAllVolunteerBlocks() throws IOException {
+    void testGetAllVolunteerBlocks() throws IOException {
         VolunteerBlock[] blocks = new VolunteerBlock[2];
         blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[0]);
         blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[0]);
@@ -234,7 +234,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testGetUserBlocks() throws IOException {
+    void testGetUserBlocks() throws IOException {
         VolunteerBlock[] blocks = new VolunteerBlock[2];
         blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
         blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
@@ -246,7 +246,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testGetUserBlocksFails() throws IOException {
+    void testGetUserBlocksFails() throws IOException {
         VolunteerBlock[] blocks = new VolunteerBlock[2];
         blocks[0] = new VolunteerBlock(20241019, 5, 2, new String[] { "travis" });
         blocks[1] = new VolunteerBlock(20241022, 15, 9, new String[] { "bill", "travis" });
@@ -258,7 +258,7 @@ public class VolunteerServiceTest {
     }
 
     @Test
-    public void testDelete() throws IOException {
+    void testDelete() throws IOException {
         int blockid = 20241019;
         when(mockVolDAO.delete(blockid)).thenReturn(true);
         boolean res = volService.delete(blockid);

@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.service;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -120,8 +121,10 @@ public class UserService {
             return null;
         }
 
-        for (String needName : basket.keySet()) {
-            int wantedQuantity = basket.get(needName);
+        for (Map.Entry<String, Integer> entry : basket.entrySet()) {
+            String needName = entry.getKey();
+            int wantedQuantity = entry.getValue();
+
             Need need = cupboardService.getNeed(needName);
             if (need != null) {
                 Need copy = new Need(needName, need.getCost(), wantedQuantity, need.getType(),
@@ -169,7 +172,9 @@ public class UserService {
         }
 
         // Checks that all the needs in the basket are still available for checking out
-        for (String needName : basket.keySet()) {
+        for (Map.Entry<String, Integer> entry : basket.entrySet()) {
+            String needName = entry.getKey();
+
             Need need = cupboardService.getNeed(needName);
             int basketQuantity = basket.get(needName);
             // Check If a need no longer exists in cupboard, if so delete it from the basket
@@ -185,8 +190,11 @@ public class UserService {
             }
         }
         double total = 0;
+
         // If all needs still exist then check them out
-        for (String needName : basket.keySet()) {
+        for (Map.Entry<String, Integer> entry : basket.entrySet()) {
+            String needName = entry.getKey();
+
             int basketQuantity = basket.get(needName);
             Need need = cupboardService.getNeed(needName);
 

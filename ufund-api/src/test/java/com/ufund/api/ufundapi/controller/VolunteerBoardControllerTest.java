@@ -23,8 +23,8 @@ import org.springframework.http.ResponseEntity;
  * @author Nick DeAngelis
  */
 @Tag("Controller-tier")
-public class VolunteerBoardControllerTest {
-    private VolunteerBoardController VolBoardController;
+class VolunteerBoardControllerTest {
+    private VolunteerBoardController volBoardController;
     private VolunteerService mockVolService;
 
     /**
@@ -32,13 +32,13 @@ public class VolunteerBoardControllerTest {
      * a mock Volunteer Service
      */
     @BeforeEach
-    public void setupVolunteerBoardController() {
+    void setupVolunteerBoardController() {
         mockVolService = mock(VolunteerService.class);
-        VolBoardController = new VolunteerBoardController(mockVolService);
+        volBoardController = new VolunteerBoardController(mockVolService);
     }
 
     @Test
-    public void testCreateBlock() throws IOException { // createNeed may throw IOException
+    void testCreateBlock() throws IOException { // createNeed may throw IOException
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
         // when createBlock is called, return true simulating successful
@@ -46,7 +46,7 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.createBlock(block)).thenReturn(block);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.createBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.createBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
@@ -54,7 +54,7 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testCreateBlockFailed() throws IOException { // createNeed may throw IOException
+    void testCreateBlockFailed() throws IOException { // createNeed may throw IOException
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
         // when createBlock is called, return false simulating failed
@@ -62,14 +62,14 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.createBlock(block)).thenReturn(null);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.createBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.createBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
     }
 
     @Test
-    public void testCreateBlockHandleException() throws IOException { // createNeed may throw IOException
+    void testCreateBlockHandleException() throws IOException { // createNeed may throw IOException
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
 
@@ -77,33 +77,33 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).createBlock(block);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.createBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.createBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testRemoveVolunteer() throws IOException {
+    void testRemoveVolunteer() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
         when(mockVolService.removeVolunteerSignUp(timedate)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.removeVolunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response = volBoardController.removeVolunteerSignUp(timestr);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
     @Test
-    public void testRemoveVolunteerFailed() throws IOException {
+    void testRemoveVolunteerFailed() throws IOException {
         // Setup
         String timefake = "2024201204sad";
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.removeVolunteerSignUp(timefake);
+        ResponseEntity<VolunteerBlock> response = volBoardController.removeVolunteerSignUp(timefake);
 
         // Analyze
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -111,12 +111,12 @@ public class VolunteerBoardControllerTest {
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
         when(mockVolService.removeVolunteerSignUp(timedate)).thenReturn(false);
-        ResponseEntity<VolunteerBlock> response2 = VolBoardController.removeVolunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response2 = volBoardController.removeVolunteerSignUp(timestr);
         assertEquals(HttpStatus.BAD_REQUEST, response2.getStatusCode());
     }
 
     @Test
-    public void testRemoveVolunteerHandleException() throws IOException {
+    void testRemoveVolunteerHandleException() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
@@ -124,14 +124,14 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).removeVolunteerSignUp(timedate);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.removeVolunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response = volBoardController.removeVolunteerSignUp(timestr);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testUpdateVolunteerBlock() throws IOException {
+    void testUpdateVolunteerBlock() throws IOException {
         // Setup
         String[] signedUp = { "Travis", "bill", "carl" };
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signedUp);
@@ -139,7 +139,7 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.updateVolunteerBlock(block)).thenReturn(block);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.updateVolunteerBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -147,7 +147,7 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testUpdateVolunteerBlockFailed() throws IOException { // createNeed may throw IOException
+    void testUpdateVolunteerBlockFailed() throws IOException { // createNeed may throw IOException
         // Setup
         String[] signedUp = { "Travis", "bill", "carl" };
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, signedUp);
@@ -155,14 +155,14 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.updateVolunteerBlock(block)).thenReturn(null);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.updateVolunteerBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
-    public void testUpdateVolunteerBlockHandleException() throws IOException { // createNeed may throw IOException
+    void testUpdateVolunteerBlockHandleException() throws IOException { // createNeed may throw IOException
         // Setup
         VolunteerBlock block = new VolunteerBlock(20241105, 15, 5, null);
 
@@ -170,33 +170,33 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).updateVolunteerBlock(block);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.updateVolunteerBlock(block);
+        ResponseEntity<VolunteerBlock> response = volBoardController.updateVolunteerBlock(block);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testAddVolunteer() throws IOException {
+    void testAddVolunteer() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
         when(mockVolService.volunteerSignUp(timedate)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response = volBoardController.volunteerSignUp(timestr);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
     @Test
-    public void testAddVolunteerFailed() throws IOException {
+    void testAddVolunteerFailed() throws IOException {
         // Setup
         String timefake = "2024201204sad";
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timefake);
+        ResponseEntity<VolunteerBlock> response = volBoardController.volunteerSignUp(timefake);
 
         // Analyze
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -204,12 +204,12 @@ public class VolunteerBoardControllerTest {
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
         when(mockVolService.volunteerSignUp(timedate)).thenReturn(false);
-        ResponseEntity<VolunteerBlock> response2 = VolBoardController.volunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response2 = volBoardController.volunteerSignUp(timestr);
         assertEquals(HttpStatus.BAD_REQUEST, response2.getStatusCode());
     }
 
     @Test
-    public void testAddVolunteerHandleException() throws IOException {
+    void testAddVolunteerHandleException() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
@@ -217,14 +217,14 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).volunteerSignUp(timedate);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.volunteerSignUp(timestr);
+        ResponseEntity<VolunteerBlock> response = volBoardController.volunteerSignUp(timestr);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testGetAllVolunteerBlocks() throws IOException {
+    void testGetAllVolunteerBlocks() throws IOException {
         // Setup
         VolunteerBlock[] blockArray = new VolunteerBlock[2];
         blockArray[0] = new VolunteerBlock(20241019, 10, 2, new String[0]);
@@ -232,7 +232,7 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.getAllVolunteerBlocks()).thenReturn(blockArray);
 
         // Invoke
-        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getAllVolunteerBlocks();
+        ResponseEntity<VolunteerBlock[]> response = volBoardController.getAllVolunteerBlocks();
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -240,7 +240,7 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testGetAllVolunteerBlocksHandleException() throws IOException {
+    void testGetAllVolunteerBlocksHandleException() throws IOException {
         // Setup
         VolunteerBlock[] blockArray = new VolunteerBlock[2];
         blockArray[0] = new VolunteerBlock(20241019, 10, 2, new String[0]);
@@ -249,14 +249,14 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).getAllVolunteerBlocks();
 
         // Invoke
-        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getAllVolunteerBlocks();
+        ResponseEntity<VolunteerBlock[]> response = volBoardController.getAllVolunteerBlocks();
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testGetVolunteersFromBlock() throws IOException {
+    void testGetVolunteersFromBlock() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
@@ -266,7 +266,7 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.getVolunteersFromBlock(timedate)).thenReturn(output);
 
         // Invoke
-        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timestr);
+        ResponseEntity<String[]> response = volBoardController.getVolunteersFromBlock(timestr);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -274,12 +274,12 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testGetVolunteersFromBlockFailed() throws IOException {
+    void testGetVolunteersFromBlockFailed() throws IOException {
         // Setup
         String timefake = "2024201204sad";
 
         // Invoke
-        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timefake);
+        ResponseEntity<String[]> response = volBoardController.getVolunteersFromBlock(timefake);
 
         // Analyze
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
@@ -288,12 +288,12 @@ public class VolunteerBoardControllerTest {
         int timedate = Integer.parseInt(timestr);
         when(mockVolService.getVolunteersFromBlock(timedate)).thenReturn(null);
 
-        ResponseEntity<String[]> response2 = VolBoardController.getVolunteersFromBlock(timestr);
+        ResponseEntity<String[]> response2 = volBoardController.getVolunteersFromBlock(timestr);
         assertEquals(HttpStatus.BAD_REQUEST, response2.getStatusCode());
     }
 
     @Test
-    public void testGetVolunteersFromBlockHandleException() throws IOException {
+    void testGetVolunteersFromBlockHandleException() throws IOException {
         // Setup
         String timestr = "2024201204";
         int timedate = Integer.parseInt(timestr);
@@ -301,14 +301,14 @@ public class VolunteerBoardControllerTest {
         doThrow(new IOException()).when(mockVolService).getVolunteersFromBlock(timedate);
 
         // Invoke
-        ResponseEntity<String[]> response = VolBoardController.getVolunteersFromBlock(timestr);
+        ResponseEntity<String[]> response = volBoardController.getVolunteersFromBlock(timestr);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testGetUserBlocks() throws IOException {
+    void testGetUserBlocks() throws IOException {
         // Setup
         String[] signedUp = { "Travis", "bill", "carl" };
         VolunteerBlock[] blocks = new VolunteerBlock[3];
@@ -319,7 +319,7 @@ public class VolunteerBoardControllerTest {
         when(mockVolService.getUserBlocks()).thenReturn(blocks);
 
         // Invoke
-        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+        ResponseEntity<VolunteerBlock[]> response = volBoardController.getUserBlocks();
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -327,64 +327,64 @@ public class VolunteerBoardControllerTest {
     }
 
     @Test
-    public void testGetUserBlocksFailed() throws IOException {
+    void testGetUserBlocksFailed() throws IOException {
         when(mockVolService.getUserBlocks()).thenReturn(null);
 
         // Invoke
-        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+        ResponseEntity<VolunteerBlock[]> response = volBoardController.getUserBlocks();
 
         // Analyze
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
     }
 
     @Test
-    public void testGetUserBlocksHandleException() throws IOException {
+    void testGetUserBlocksHandleException() throws IOException {
         doThrow(new IOException()).when(mockVolService).getUserBlocks();
 
         // Invoke
-        ResponseEntity<VolunteerBlock[]> response = VolBoardController.getUserBlocks();
+        ResponseEntity<VolunteerBlock[]> response = volBoardController.getUserBlocks();
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteBlock() throws IOException {
+    void testDeleteBlock() throws IOException {
         // Setup
         int time = 2024201204;
 
         when(mockVolService.delete(time)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+        ResponseEntity<VolunteerBlock> response = volBoardController.deleteBlock(time);
 
         // Analyze
         assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteBlockFailed() throws IOException {
+    void testDeleteBlockFailed() throws IOException {
         // Setup
         int time = 2024201204;
 
         when(mockVolService.delete(time)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+        ResponseEntity<VolunteerBlock> response = volBoardController.deleteBlock(time);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
     @Test
-    public void testDeleteBlockHandleException() throws IOException {
+    void testDeleteBlockHandleException() throws IOException {
         // Setup
         int time = 2024201204;
 
         doThrow(new IOException()).when(mockVolService).delete(time);
 
         // Invoke
-        ResponseEntity<VolunteerBlock> response = VolBoardController.deleteBlock(time);
+        ResponseEntity<VolunteerBlock> response = volBoardController.deleteBlock(time);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
