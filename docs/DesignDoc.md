@@ -131,7 +131,7 @@ The user opens the website and is met with a welcome message, the name of the si
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-This tier mainly focuses on recieving the http requests from the UI, and responding with the appropriate model tier calls, with the necessary information. The classes with the suffix "Controller" are the
+This tier mainly focuses on recieving the HTTP requests from the UI, and responding with the appropriate service class call, with the necessary information. The classes with the suffix "Controller" are
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
