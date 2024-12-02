@@ -4,11 +4,6 @@ geometry: margin=1in
 
 # PROJECT Design Documentation
 
-> _The following template provides the headings for your Design
-> Documentation. As you edit each section make sure you remove these
-> commentary 'blockquotes'; the lines that start with a > character
-> and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
-
 ## Team Information
 
 - Team name: A+
@@ -87,8 +82,6 @@ The Product Owner wants an MVP with minimal authentication where users log in wi
 
 ## Application Domain
 
-This section describes the application domain.
-
 ![Domain Model](domain-model.png)
 
 The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. Users can interact with the volunteer schedule board by signing up to shifts that aren't full, or by un-signing up for shifts they are already volunteering for. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
@@ -100,7 +93,6 @@ The application follows an MVVM (Model-View-ViewModel) architecture, with a REST
 ### Summary
 
 The following Tiers/Layers model shows a high-level view of the webapp's architecture.
-**NOTE**: detailed diagrams are required in later sections of this document.
 
 ![The Tiers & Layers of the Architecture](architecture.png)
 
@@ -153,13 +145,6 @@ Another tab at the top is **Volunteer Component**. This component is a 10% featu
 > As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side
 > to help illustrate the end-to-end flow._
 
-> _**[Sprint 4]** To adequately show your system, you will need to present the **class diagrams** where relevant in your design. Some additional tips:_
->
-> - _Class diagrams only apply to the **ViewModel** and **Model** Tier_
-> - _A single class diagram of the entire system will not be effective. You may start with one, but will be need to break it down into smaller sections to account for requirements of each of the Tier static models below._
-> - _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
-> - _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
-
 ### ViewModel Tier
 
 - CupboardController - The RestAPI Controller class for the Needs Cupboard
@@ -173,11 +158,6 @@ Another tab at the top is **Volunteer Component**. This component is a 10% featu
 
 This tier mainly focuses on recieving the HTTP requests from the UI, and responding with the appropriate service class call, with the necessary information. The classes with the suffix "Controller" are the classes that directly recieve the HTTP requests, which then call the classes with the suffix "Service". These service classes act as intermediary steps, where they may collect data from other sections as necessary. One example of this is in the VolunteerService where we retrieve the user data from the UserService before sending it to the VolunteerDAO in the Model Tier.
 
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
->
-> ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
-
 ### Model Tier
 
 - CupboardFileDAO - The Persistence class for the Needs Cupboard
@@ -185,16 +165,12 @@ This tier mainly focuses on recieving the HTTP requests from the UI, and respond
 - DonatorFileDAO - The Persistence class to retrieve and manipulate donators
 - VolunteerBlockFileDAO - The Persistence class for the volunteer board
 
-> _**[4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the View
-> Tier above._
-
 This tier contains the actual methods to handle the requests and saves the data to persistent storage. When the model class is called and passed in parameters, it will alter the data according to the input. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request.
 
-> _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
-> static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-
-![UML Class Diagram](uml-diagram.png)
+![Volunteer UML Diagram](VolunteerDiagram.png)
+![Cupboard Diagram](CupboardDiagram.png)
+![Donator Diagram](DonatorDIagram.png)
+![User Diagram](UserDiagram.png)
 
 ## OO Design Principles
 
@@ -208,19 +184,7 @@ The Law of Demeter is used in all aspects and tiers of our design. We avoid havi
 
 The High Cohesion principle is something that was implemented across our project since class and module focuses on a single, well-defined responsibility. For example, the UserController is dedicated exclusively to managing user-related business logic, such as updating user information, handling user-related funding baskets, and coordinating with the CupboardService when cross-communication is needed. Similarly, the CupboardController manages all cupboard-related operations, such as inventory and storage functionality, without overlapping into user-specific tasks. Each DAO class is solely responsible for persisting data and abstracting file-based operations through its respective interfaces. This strict adherence to a single-purpose for each module minimizes overlap and side effects between classes, making each component easier to understand, test, and maintain. Using High Cohesion enhances our code readability which ensures that changes are localized to specific classes, and supports reusability by maintaining clearly defined roles for each part of the system. This can also be visualized in our UML diagram, where class responsibilities are distinctly outlined.
 
-![Volunteer UML Diagram](VolunteerDiagram.png)
-![Cupboard Diagram](CupboardDiagram.png)
-![Donator Diagram](DonatorDIagram.png)
-![User Diagram](UserDiagram.png)
-
-> _**[Sprint 4]** OO Design Principles should span across **all tiers.**_
-
 ## Static Code Analysis/Future Design Improvements
-
-> _**[Sprint 4]** With the results from the Static Code Analysis exercise,
-> **Identify 3-4** areas within your code that have been flagged by the Static Code
-> Analysis Tool (SonarQube) and provide your analysis and recommendations.
-> Include any relevant screenshot(s) with each area._
 
 ### Static Code Analysis
 
@@ -250,34 +214,17 @@ The design of our code shows a strong commitment to improving maintainability an
 
 ## Testing
 
-> _This section will provide information about the testing performed
-> and the results of the testing._
-
-Our U-Fund API has full JUnit testing, with all tests passing and 100% code coverage. We currently have 191 tests.
+Our U-Fund API has full JUnit testing, with all tests passing and 100% code coverage. We currently have 212 tests.
 
 ### Acceptance Testing
-
-> _**[Sprint 4]** Report on the number of user stories that have passed all their
-> acceptance criteria tests, the number that have some acceptance
-> criteria tests failing, and the number of user stories that
-> have not had any testing yet. Highlight the issues found during
-> acceptance testing and if there are any concerns._
 
 All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
-> _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
-> achieved from unit testing of the code base. Discuss the team's
-> coverage targets, why you selected those values, and how well your
-> code coverage met your targets._
-
-> _**[Sprint 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
-> those._
-
 Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage. Our strategy for creating unit tests focused on having accurate, isolated, and comprehensive tests. Every time a new method or class was added, the unit test for that class or methods were immediately created, so that we could
 
-![Code Coverage at End of Sprint 2](code-coverage.png)
+![Code Coverage](code-coverage.png)
 This image shows the code coverage of our API. We 0 missed instructions and 0 missed branches in our API classes.
 
 ## Ongoing Rationale
