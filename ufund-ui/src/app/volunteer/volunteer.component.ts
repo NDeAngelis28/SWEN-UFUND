@@ -186,7 +186,7 @@ export class VolunteerComponent {
     const day = Number(dayStr);
     const startTime = Number(startTimeStr);
     const maxVols = Number(maxVolsStr);
-    const date = year * 10000 + month * 100 + startTime;
+    const date = year * 10000 + month * 100 + day;
     return { year, month, day, startTime, maxVols, date };
   }
 
