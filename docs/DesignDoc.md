@@ -199,12 +199,11 @@ The final two error types that were most commonly present were inside of the ang
 
 ![Final Product](end-photo.png)
 
-
-
 ### Future Improvements
 After looking over the way that our website works there are a few areas that we believe could use some improvements to improve the flow and functionality of the website. A lot of our improvements we found are inside of the user class. In the future sending the user that is preforming the action as a paramter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a paramater an infinite number of users would be able to interact with the site simultainously. Lastly, we could combine donations and user items to further imporve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
 
 ### Quality of Design
+The design of our code shows a strong commitment to improving maintainability and reliability but also reveals areas where adherence to object-oriented design principles could be enhanced. We improved logging by transitioning to built-in string formatting, ensuring cleaner and more consistent code. In the Angular code, switching to primitive string types instead of wrappers and resolving reliability issues with read-only members further demonstrated our focus on robust design. Even with the improvements the current design could benefit from further refinements. For example, the active user state is currently stored and modified within the FileDAO class, which violates the Single Responsibility Principle (SRP) by mixing data persistence with user state management. Refactoring this design to pass the active user as a parameter to methods would not only decouple these responsibilities but also enable support for multiple users interacting simultaneously with the API, aligning with the Open/Closed Principle (OCP) by preparing the system for future extensions without major changes. Another area for improvement involves combining similar functionalities, such as donations and user items, to reduce redundancy. While the current design has made significant progress, incorporating these refinements will align the code more closely with object-oriented design principles, resulting in a more scalable, maintainable, and robust system.
 
 
 ## Testing
