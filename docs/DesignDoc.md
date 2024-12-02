@@ -135,6 +135,8 @@ More tabs will become visible when the user is logged in. The first tab would be
 
 From this component, clicking on a need's card pulls up the **Need detail component**. This component displays details about the need that was clicked on. In addition to these details, there is a button to add the need to a helper's basket, or if admin, to edit the need. Editing a need pulls up a modal, which is all contained in the same component. A sequence diagram is shown below for this action.
 
+![Edit a need](big_boy.png)
+
 The next tab at the top is the **Funding basket component**. This component looks very similar to the cupboard. This component can only be seen by helpers and is used to see the items currently added to a helper's funding basket. The user may still see the need details bringing them to the need detail component again, or they can click buttons to remove a need from their funding basket.
 
 When the user has items in their basket and clicks the 'checkout' button at the bottom of the box, they are met with the **Checkout component**. This component gives the user some $ totals about the items they are checking out, as well as letting the helper know if there are errors with their current basket, prompting them to edit the basket to allow successful checkout.
