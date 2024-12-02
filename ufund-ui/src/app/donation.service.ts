@@ -12,9 +12,9 @@ export class DonationService {
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
-  private donationURL = 'http://localhost:8080/donator';
+  private readonly donationURL = 'http://localhost:8080/donator';
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   getUserDonationAmount(username: string): Observable<Donator> {
     const url = `${this.donationURL}/${username}`;

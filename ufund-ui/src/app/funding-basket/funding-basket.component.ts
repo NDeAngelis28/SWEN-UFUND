@@ -14,7 +14,7 @@ export class FundingBasketComponent implements OnInit {
   quantityToSet: number = 1; // Track quantity to add
   editErrorMessage: string = ''; // Error message for Helpers
 
-  constructor(private basketService: BasketService, private needService: NeedService) {}
+  constructor(private readonly basketService: BasketService, private readonly needService: NeedService) {}
 
   ngOnInit(): void {
     this.getBasket();

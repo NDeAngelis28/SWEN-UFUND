@@ -10,13 +10,13 @@ import { Need } from './need';
   providedIn: 'root',
 })
 export class NeedService {
-  private cupboardUrl = 'http://localhost:8080/cupboard';
+  private readonly cupboardUrl = 'http://localhost:8080/cupboard';
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   /** GET cupboard from the server */
   getCupboard(): Observable<Need[]> {
@@ -29,7 +29,7 @@ export class NeedService {
     const url = `${this.cupboardUrl}/need/${name}`;
     
     return this.http.get<Need>(url)
-      .pipe(catchError(this.handleError<Need>(`getNeed name=${name}`, undefined)));
+      .pipe(catchError(this.handleError<Need>(`getNeed name=${name}`)));
   }
 
   /* GET cupboard whose name contains search term */

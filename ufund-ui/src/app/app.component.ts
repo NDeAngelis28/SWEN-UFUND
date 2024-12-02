@@ -12,7 +12,7 @@ export class AppComponent {
   username: string = '';
   user: User | undefined;
 
-  constructor(private basketService: BasketService) {}
+  constructor(private readonly basketService: BasketService) {}
 
   ngOnInit(): void {
     this.updateInfo();

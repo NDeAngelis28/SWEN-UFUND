@@ -57,11 +57,6 @@ h2 {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
 
-.basket-link:hover {
-  background-color: #ddd;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-}
-
 .badge {
   display: inline-block;
   background-color: #007bff;
@@ -137,11 +132,6 @@ h2 {
   align-items: center;
 }
 
-.modal input {
-  margin-bottom: 10px;
-  width: 100%;
-}
-
 .modal-content {
   background-color: white;
   padding: 20px;
@@ -158,6 +148,7 @@ h2 {
 .modal input {
   padding: 5px;
   width: 95%;
+  margin-bottom: 10px;
 }
 
 .modal button {
