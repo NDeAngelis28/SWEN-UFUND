@@ -173,7 +173,11 @@ The Law of Demeter is used in all aspects and tiers of our design. We avoid havi
 
 The High Cohesion principle is something that was implemented across our project since class and module focuses on a single, well-defined responsibility. For example, the UserController is dedicated exclusively to managing user-related business logic, such as updating user information, handling user-related funding baskets, and coordinating with the CupboardService when cross-communication is needed. Similarly, the CupboardController manages all cupboard-related operations, such as inventory and storage functionality, without overlapping into user-specific tasks. Each DAO class is solely responsible for persisting data and abstracting file-based operations through its respective interfaces. This strict adherence to a single-purpose for each module minimizes overlap and side effects between classes, making each component easier to understand, test, and maintain. Using High Cohesion enhances our code readability which ensures that changes are localized to specific classes, and supports reusability by maintaining clearly defined roles for each part of the system. This can also be visualized in our UML diagram, where class responsibilities are distinctly outlined.
 
-![UML Class Diagram](uml-diagram.png)
+
+![Volunteer UML Diagram](VolunteerDiagram.png)
+![Cupboard Diagram](CupboardDiagram.png)
+![Donator Diagram](DonatorDIagram.png)
+![User Diagram](UserDiagram.png)
 
 > _**[Sprint 4]** OO Design Principles should span across **all tiers.**_
 
