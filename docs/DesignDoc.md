@@ -192,10 +192,12 @@ When looking over the code inside of SonarQube there were four types of errors t
 ![Java Issue 2](api-issue-2.png)
 
 
-The final two error types that were most commonly present were inside of the angular code there was also two main error types. When using assining a variable to be string type we had to use the primative string type instead of the String wrapper type. Lastly, many elements and member inside of the code were marked as read only and were never reassigned. This introdced a lot of relaiability errors to the program. After fixing all of the major errors inside of the angular code there was only 19 minor errors left which means our code runs much more effictively and smoothly now. After going through and revisiting all errors inside of the program our overall reliability and maintainability have been greatly increased.
+The final two error types that were most commonly present were inside of the angular code there was also two main error types. When using assining a variable to be string type we had to use the primative string type instead of the String wrapper type. Lastly, many elements and member inside of the code were marked as read only and were never reassigned. This introdced a lot of relaiability errors to the program. After fixing all of the major errors inside of the angular code there was only 19 minor errors left which means our code runs much more effictively and smoothly now. 
 
 ![Angular Issue 1](UI-issue-1.png)
 ![Angular Issue 2](UI-issue-1.png)
+
+![Final Product](end-photo.png)
 
 
 
