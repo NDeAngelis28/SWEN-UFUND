@@ -142,6 +142,7 @@ class NeedTest {
         Need needQuan = new Need(name, cost, -1, type, description);
         Need needType = new Need(name, cost, quantity, "different", description);
         Need needDesc = new Need(name, cost, quantity, type, "different");
+        Need nullNeed = null;
 
         assertNotNull(need1);
         assertNotEquals(need1, Integer.valueOf(0));
@@ -151,7 +152,7 @@ class NeedTest {
         assertNotEquals(need1, needQuan);
         assertNotEquals(need1, needType);
         assertNotEquals(need1, needDesc);
-        assertNotEquals(need1, null);
+        assertNotEquals(need1, nullNeed);
     }
 
     @Test

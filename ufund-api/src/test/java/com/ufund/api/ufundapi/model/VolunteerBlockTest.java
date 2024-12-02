@@ -135,6 +135,7 @@ class VolunteerBlockTest {
         VolunteerBlock blockDifferentStartTime = new VolunteerBlock(date, 16, maxVols, signedUp);
         VolunteerBlock blockDifferentMaxVols = new VolunteerBlock(date, startTime, 10, signedUp);
         VolunteerBlock blockDifferentVolunteers = new VolunteerBlock(date, startTime, maxVols, diffSignedUp);
+        VolunteerBlock nullBlock = null;
 
         // Testing equality and inequality
         assertNotNull(block1);
@@ -144,7 +145,7 @@ class VolunteerBlockTest {
         assertNotEquals(block1, blockDifferentStartTime);
         assertNotEquals(block1, blockDifferentVolunteers);
         assertNotEquals(block1, blockDifferentMaxVols);
-        assertNotEquals(block1, null);
+        assertNotEquals(block1, nullBlock);
     }
 
     @Test

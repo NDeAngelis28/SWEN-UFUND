@@ -81,16 +81,16 @@ class DonatorTest {
         Donator donator = new Donator("Alice", 100.0);
 
         // Act & Assert
-        assertTrue(donator.equals(donator));
+        assertEquals(donator, donator);
     }
 
     @Test
     void testEquals_NullObject() {
         // Arrange
         Donator donator = new Donator("Alice", 100.0);
-
+        Donator nullDonator = null;
         // Act & Assert
-        assertFalse(donator.equals(null));
+        assertNotEquals(donator, nullDonator);
     }
 
     @Test
@@ -100,7 +100,7 @@ class DonatorTest {
         String differentClassObject = "I am not a Donator";
 
         // Act & Assert
-        assertFalse(donator.equals(differentClassObject));
+        assertNotEquals(donator, differentClassObject);
     }
 
     @Test
@@ -110,7 +110,7 @@ class DonatorTest {
         Donator donator2 = new Donator("Alice", 200.0);
 
         // Act & Assert
-        assertTrue(donator1.equals(donator2));
+        assertEquals(donator1, donator2);
     }
 
     @Test
@@ -120,7 +120,7 @@ class DonatorTest {
         Donator donator2 = new Donator("Bob", 100.0);
 
         // Act & Assert
-        assertFalse(donator1.equals(donator2));
+        assertNotEquals(donator1, donator2);
     }
 
     @Test
@@ -130,6 +130,6 @@ class DonatorTest {
         Donator donator2 = new Donator(null, 100.0);
 
         // Act & Assert
-        assertFalse(donator1.equals(donator2));
+        assertNotEquals(donator1, donator2);
     }
 }

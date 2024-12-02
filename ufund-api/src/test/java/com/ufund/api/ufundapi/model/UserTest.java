@@ -111,6 +111,7 @@ class UserTest {
         User userSame3 = new User(username, sameBasket);
         User userName = new User("diffUsername", basket);
         User userBasket = new User(username, newBasket);
+        User userNull = null;
 
         assertNotNull(userSame1);
         assertNotEquals(userSame1, Integer.valueOf(0));
@@ -118,7 +119,7 @@ class UserTest {
         assertEquals(userSame1, userSame3);
         assertNotEquals(userSame1, userBasket);
         assertNotEquals(userSame1, userName);
-        assertNotEquals(userSame1, null);
+        assertNotEquals(userSame1, userNull);
     }
 
     @Test
