@@ -171,10 +171,6 @@ Another tab at the top is **Volunteer Component**. This component is a 10% featu
 - VolunteerBoardController - The RestAPI Controller class for the volunteer board
 - VolunteerService - The Service class for the volunteer board actions
 
-> _**[Sprint 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the View
-> Tier above._
-
 This tier mainly focuses on recieving the HTTP requests from the UI, and responding with the appropriate service class call, with the necessary information. The classes with the suffix "Controller" are the classes that directly recieve the HTTP requests, which then call the classes with the suffix "Service". These service classes act as intermediary steps, where they may collect data from other sections as necessary. One example of this is in the VolunteerService where we retrieve the user data from the UserService before sending it to the VolunteerDAO in the Model Tier.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
@@ -193,7 +189,7 @@ This tier mainly focuses on recieving the HTTP requests from the UI, and respond
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-This tier contains the actual methods to handle the requests. When the model class is called and passed in parameters, it will alter the data according to the input. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request.
+This tier contains the actual methods to handle the requests and saves the data to persistent storage. When the model class is called and passed in parameters, it will alter the data according to the input. After handling, the new data is saved to persistent storage in a JSON file. This ensures that the data is the same/updated for every login and request.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -258,17 +254,15 @@ All user stories developed have passed all of the acceptance criteria. There wer
 > _**[Sprint 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 
-Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage.
+Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage. Our strategy for creating unit tests focused on having accurate, isolated, and comprehensive tests. Every time a new method or class was added, the unit test for that class or methods were immediately created, so that we could
 
 ![Code Coverage at End of Sprint 2](code-coverage.png)
-This image shows the code coverage of our API at the current moment. We 0 missed instructions and 0 missed branches in our API classes.
+This image shows the code coverage of our API. We 0 missed instructions and 0 missed branches in our API classes.
 
 ## Ongoing Rationale
-
-> _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**major**_ team decisions or design milestones/changes and corresponding justification._
 
 (2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
 
 (2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
 
-(2024/11/13): Sprint 3 - We have fixed a lot of the input errors found while acceptance test planning with the other team. We also added more error checking throughout the whole website, especially in checkout, to help the user use the website smoothly. Our MVP was improved, all in adition to our 10% extra additions.
+(2024/11/13): Sprint 3 - We have fixed a lot of the input errors found while acceptance test planning with the other team. We also added more error checking throughout the whole website, especially in checkout, to help the user use the website smoothly. Our MVP was improved, all in addition to our 10% extra additions.
