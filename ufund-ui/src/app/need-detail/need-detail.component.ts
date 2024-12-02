@@ -17,7 +17,7 @@ export class NeedDetailComponent implements OnInit {
   admin: boolean = false;
   helper: boolean = false;
   showEditNeed: boolean = false; // Track if the edit Need modal should be visible
-  errorMessage: String = '';
+  errorMessage: string = '';
   showAddNeed: boolean  = false;
   quantityToAdd: number = 1;
   maxToAdd: number = 0;
@@ -67,7 +67,7 @@ export class NeedDetailComponent implements OnInit {
     this.showEditNeed = false;
   }
 
-  isValidInput(input: String): boolean{
+  isValidInput(input: string): boolean{
     const regex = /^[A-Za-z0-9]+$/
     return regex.test(input.toString());
   }
@@ -145,8 +145,8 @@ export class NeedDetailComponent implements OnInit {
     name: string,
     cost: number,
     quantity: number,
-    type: String,
-    description: String
+    type: string,
+    description: string
   ): void {
     name = name.trim();
     var errors: boolean = false;

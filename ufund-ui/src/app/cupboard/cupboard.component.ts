@@ -58,8 +58,8 @@ export class CupboardComponent implements OnInit {
     name: string,
     cost: number,
     quantity: number,
-    type: String,
-    description: String
+    type: string,
+    description: string
   ): void {
     name = name.trim();
     var errors: boolean = false;

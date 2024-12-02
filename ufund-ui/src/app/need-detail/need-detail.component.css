@@ -32,11 +32,10 @@ h2 {
   color: #333;
   margin-bottom: 20px;
 }
-h3{
+h3 {
   font-size: 1.75em;
   color: #0056b3;
   font-weight: bold;
-
 }
 
 div span {
@@ -85,7 +84,7 @@ div {
   max-width: 150px;
 }
 /* Add To Basekt */
-.add-to-basket{
+.add-to-basket {
   margin-top: 20px;
   background-color: #007bff;
   color: #fff;
@@ -99,10 +98,8 @@ div {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 150px;
-
 }
 .add-to-basket:hover,
-
 .edit-need-button:hover,
 .goback:hover {
   background-color: #0056b3;
@@ -110,12 +107,11 @@ div {
 }
 
 .add-to-basket:hover,
-
 .goback:hover {
   background-color: #0056b3;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
- 
+
 .add-to-basket:active,
 .edit-need-button:active,
 .goback:active {
@@ -159,7 +155,7 @@ div {
   padding: 10px 20px;
 }
 
-.addModal{
+.addModal {
   position: fixed;
   top: 0;
   left: 0;
@@ -190,7 +186,6 @@ div {
   padding: 10px 20px;
 }
 .step-button {
-  width: 40px;
   height: 40px;
   font-size: 24px;
   display: flex;
@@ -210,7 +205,7 @@ div {
 .step-button:active {
   transform: scale(0.95);
 }
-.addError-message{
+.addError-message {
   color: red;
   margin-top: 10px;
 }

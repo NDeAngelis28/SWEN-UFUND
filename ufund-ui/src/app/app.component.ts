@@ -9,7 +9,7 @@ import { User } from './user';
 })
 export class AppComponent {
   title = 'Nap Snack';
-  username: String = '';
+  username: string = '';
   user: User | undefined;
 
   constructor(private basketService: BasketService) {}

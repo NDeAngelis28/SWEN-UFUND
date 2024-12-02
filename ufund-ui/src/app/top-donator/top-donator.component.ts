@@ -9,7 +9,7 @@ import { Donator } from '../donator';
 })
 export class TopDonatorComponent {
   topDonators: Donator[] = [];
-  totalDonation$: String = '0';
+  totalDonation$: string = '0';
 
   constructor(private donationService: DonationService) {}
 
