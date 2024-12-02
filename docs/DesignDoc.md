@@ -16,7 +16,6 @@ geometry: margin=1in
 ## Executive Summary
 
 This project created a u-fund style website for a non-profit organization. In our case, a homeless shelter. Users can log into the website as helpers or admin. Helpers can pick 'needs' from the cupboard and quantities of the needs that they would like to add to their 'funding basket', to purchase later, effectively donating to the non-profit. Admins can update the cupboard full of needs for helpers to buy. They can add new needs, remove needs, or edit current needs.
-Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
@@ -189,17 +188,17 @@ The High Cohesion principle is something that was implemented across our project
 Below is what our SonarQube looked like when we first ran the SonarQube static code analysis.
 ![Starting Product](start-photo.png)
 
-When looking over the code inside of SonarQube there were four types of errors that stood out. For the Java portion of the code prior to reworking there was 300 errors of which there was mainly two types. There was many instances where a class or methods had been marked as public when it should not have been, as seen in the first in image below. This means there was a lot of methods that had more exposed access than they should, specifically the test classes and methods. Additionally, there was issues inside of the logger method calls where SonarQube recommended using the built in string formatting instead of the formatting that we used, as seen in the second image below. After going over and fixing the code our errors were reduced down to only 5 with 100% coverage and 0% duplication.
+When looking over the code inside of SonarQube there were four types of errors that stood out. For the Java portion of the code prior to reworking there was 300 errors of which there was mainly two types. There was many instances where a class or methods had been marked as public when it should not have been, as seen in the first in image below. This means there was a lot of methods that had more exposed access than they should, specifically the test classes and methods. Additionally, there was issues inside of the logger method calls where SonarQube recommended using the built in string formatting instead of the formatting that we used, as seen in the second image below.
 
 ![Java Issue 1](api-issue-1.png)
 ![Java Issue 2](api-issue-2.png)
 
-The final two error types that were most commonly present were inside of the Angular code there was also two main error types. When assigning a variable to be string type we had to use the primative string type instead of the String wrapper type, as seen in the first image below. Lastly, many elements and member inside of the code were never reassigned, especially those passed in, in the constructor, as seen in the second image below. This created many new reliability errors in the code. The static code analysis recommended marking them as read-only. After fixing all of the major errors inside of the Angular code there was only 19 errors left, most of which were because we used the deprecated `HttpClientModule`, which is what the class was told to use. With the new changes, our code runs much more effectively and smoothly now.
+The final two error types that were most commonly present were inside of the Angular code there was also two main error types. When assigning a variable to be string type we had to use the primative string type instead of the String wrapper type, as seen in the first image below. Lastly, many elements and member inside of the code were never reassigned, especially those passed in, in the constructor, as seen in the second image below. This created many new reliazbility errors in the code. The static code analysis recommended marking them as read-only. 
 
 ![Angular Issue 1](UI-issue-1.png)
 ![Angular Issue 2](UI-issue-1.png)
 
-Below is what our SonarQube looked like after the changes were made.
+Below is what our SonarQube looked like after the changes were made. After going over and fixing the Java backend code our errors were reduced down to only 5 with 100% coverage and 0% duplication. And after fixing all of the major errors inside of the Angular code there was only 19 errors left, most of which were because we used the deprecated `HttpClientModule`, which is what the class was told to use. With the new changes, our code runs much more effectively and smoothly now.
 ![Final Product](end-photo.png)
 
 ### Future Improvements
@@ -212,18 +211,16 @@ The design of our code shows a strong commitment to improving maintainability an
 
 ## Testing
 
-Our U-Fund API has full JUnit testing, with all tests passing and 100% code coverage. We currently have 212 tests.
-
 ### Acceptance Testing
 
 All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed and passed all criteria. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
-Our original goal was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage. Our strategy for creating unit tests focused on having accurate, isolated, and comprehensive tests. Every time a new method or class was added, the unit test for that class or methods were immediately created, so that we could
+Our Java has 212 JUnit tests. The original goal for our group was 90-95% coverage for the code, and we smashed that goal by getting all files and classes to have 100% testing code coverage. Our strategy for creating unit tests focused on having accurate, isolated, and comprehensive tests. Every time a new method or class was added, the unit test for that class or methods were immediately created, so that we could use unit tests as we went to confirm functionality.
 
 ![Code Coverage](code-coverage.png)
-This image shows the code coverage of our API. We 0 missed instructions and 0 missed branches in our API classes.
+This image shows the code coverage of our Java backend. We 0 missed instructions and 0 missed branches in our Java classes.
 
 ## Ongoing Rationale
 
