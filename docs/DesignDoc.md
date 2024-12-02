@@ -208,7 +208,12 @@ The Law of Demeter is used in all aspects and tiers of our design. We avoid havi
 
 The High Cohesion principle is something that was implemented across our project since class and module focuses on a single, well-defined responsibility. For example, the UserController is dedicated exclusively to managing user-related business logic, such as updating user information, handling user-related funding baskets, and coordinating with the CupboardService when cross-communication is needed. Similarly, the CupboardController manages all cupboard-related operations, such as inventory and storage functionality, without overlapping into user-specific tasks. Each DAO class is solely responsible for persisting data and abstracting file-based operations through its respective interfaces. This strict adherence to a single-purpose for each module minimizes overlap and side effects between classes, making each component easier to understand, test, and maintain. Using High Cohesion enhances our code readability which ensures that changes are localized to specific classes, and supports reusability by maintaining clearly defined roles for each part of the system. This can also be visualized in our UML diagram, where class responsibilities are distinctly outlined.
 
-![UML Class Diagram](uml-diagram.png)
+![Volunteer UML Diagram](VolunteerDiagram.png)
+![Cupboard Diagram](CupboardDiagram.png)
+![Donator Diagram](DonatorDIagram.png)
+![User Diagram](UserDiagram.png)
+
+> _**[Sprint 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
 
@@ -219,13 +224,29 @@ The High Cohesion principle is something that was implemented across our project
 
 ### Static Code Analysis
 
+Below is what our SonarQube looked like when we first ran the SonarQube static code analysis.
+![Starting Product](start-photo.png)
+
+When looking over the code inside of SonarQube there were four types of errors that stood out. For the Java portion of the code prior to reworking there was 300 errors of which there was mainly two types. There was many instances where a class or methods had been marked as public when it should not have been, as seen in the first in image below. This means there was a lot of methods that had more exposed access than they should, specifically the test classes and methods. Additionally, there was issues inside of the logger method calls where SonarQube recommended using the built in string formatting instead of the formatting that we used, as seen in the second image below. After going over and fixing the code our errors were reduced down to only 5 with 100% coverage and 0% duplication.
+
+![Java Issue 1](api-issue-1.png)
+![Java Issue 2](api-issue-2.png)
+
+The final two error types that were most commonly present were inside of the Angular code there was also two main error types. When assigning a variable to be string type we had to use the primative string type instead of the String wrapper type, as seen in the first image below. Lastly, many elements and member inside of the code were never reassigned, especially those passed in, in the constructor, as seen in the second image below. This created many new reliability errors in the code. The static code analysis recommended marking them as read only. After fixing all of the major errors inside of the Angular code there was only 19 errors left, most of which were because we used the deprecated `HttpClientModule`, which is what the class was told to use. With the new changes our code runs much more effictively and smoothly now.
+
+![Angular Issue 1](UI-issue-1.png)
+![Angular Issue 2](UI-issue-1.png)
+
+Below is what our SonarQube looked like after the changes were made.
+![Final Product](end-photo.png)
+
 ### Future Improvements
 
 After looking over the way that our website works there are a few areas that we believe could use some improvements to improve the flow and functionality of the website. A lot of our improvements we found are inside of the user class. In the future sending the user that is preforming the action as a paramter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a paramater an infinite number of users would be able to interact with the site simultainously. Lastly, we could combine donations and user items to further imporve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
 
 ### Quality of Design
 
-The overall project design is very tender as sweet. It has a nice pink on the inside as well was a nice garlic barbaquce brown sear on the putside. overall very good project.
+The design of our code shows a strong commitment to improving maintainability and reliability but also reveals areas where adherence to object-oriented design principles could be enhanced. We improved logging by transitioning to built-in string formatting, ensuring cleaner and more consistent code. In the Angular code, switching to primitive string types instead of wrappers and resolving reliability issues with read-only members further demonstrated our focus on robust design. Even with the improvements the current design could benefit from further refinements. For example, the active user state is currently stored and modified within the FileDAO class, which violates the Single Responsibility Principle (SRP) by mixing data persistence with user state management. Refactoring this design to pass the active user as a parameter to methods would not only decouple these responsibilities but also enable support for multiple users interacting simultaneously with the API, aligning with the Open/Closed Principle (OCP) by preparing the system for future extensions without major changes. Another area for improvement involves combining similar functionalities, such as donations and user items, to reduce redundancy. While the current design has made significant progress, incorporating these refinements will align the code more closely with object-oriented design principles, resulting in a more scalable, maintainable, and robust system.
 
 ## Testing
 
