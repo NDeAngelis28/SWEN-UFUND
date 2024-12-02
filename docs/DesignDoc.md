@@ -186,14 +186,13 @@ The High Cohesion principle is something that was implemented across our project
 > 
 
 ### Static Code Analysis
+When looking over the code inside of SonarQube there were four types of errors that stood out. For the java portion of the code prior to reworking there was 300 erros of which there was two type. There was many instances were a class had been marked as public when it should not have been this means there was a lot of methods that had too much exposed access. Additionally, there was issues inside of the HTTP logging where it needed to use the built in string formatting instead of the formatting that we used. After going over and fixing the code our errors were reduced down to only 5 with 100% coverage and 0% duplication. The final two error types that were most commonly present were inside of the angular code there was also two main error types. When using assining a variable to be string type we had to use the primative string type instead of the String wrapper type. Lastly, many elements and member inside of the code were marked as read only and were never reassigned. This introdced a lot of relaiability errors to the program. After fixing all of the major errors inside of the angular code there was only 19 minor errors left which means our code runs much more effictively and smoothly now. After going through and revisiting all errors inside of the program our overall reliability and maintainability have been greatly increased.
 
 ### Future Improvements
 After looking over the way that our website works there are a few areas that we believe could use some improvements to improve the flow and functionality of the website. A lot of our improvements we found are inside of the user class. In the future sending the user that is preforming the action as a paramter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a paramater an infinite number of users would be able to interact with the site simultainously. Lastly, we could combine donations and user items to further imporve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
 
-
 ### Quality of Design
 
-The overall project design is very tender as sweet. It has a nice pink on the inside as well was a nice garlic barbaquce brown sear on the putside. overall very good project.
 
 ## Testing
 
