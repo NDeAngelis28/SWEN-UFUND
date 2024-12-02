@@ -108,11 +108,11 @@ Both the ViewModel and Model are built using Java and Spring Framework. Details 
 
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
-The user opens the website and is met with a welcome message, the name of the site/non-profit, and a login button. The user can log in with an existing username or sign up with a new one. The user can also log in as 'admin' if they are a Manager of the site. After logging in, the user can browse the needs cupboard, which displays the items needed by the non-profit currently. The user can click on these items to see details about them. If the user is a Manager, they can edit the need in the need details page, changing the requested quantity, cost, description, etc. Helpers can add a certain amount of a need to their funding basket from the cupboard page, indicated by the + sign next to the need cards. After adding items, the user can browse their funding basket, which will display all of the items and the amounts of them that they added to their funding basket. The user can check out their basket - effectively donating the items to the non-profit. After they are done, the user can log out. If the user is an admin, they cannot add items to their funding basket but the cards they should see look the same. Everything on the website is very clean and intuitive, and should flow easily for a first time user.
+The user opens the website and is met with a welcome message, the name of the site/non-profit, and a login button. The user can log in with an existing username or sign up with a new one. The user can also log in as 'admin' if they are a Manager of the site. After logging in, the user can browse the needs cupboard, which displays the items needed by the non-profit currently. The user can click on these items to see details about them. If the user is a Manager, they can edit the need in the need details page, changing the requested quantity, cost, description, etc. Helpers can add a certain amount of a need to their funding basket from the cupboard page, indicated by the + sign next to the need cards. After adding items, the user can browse their funding basket, which will display all of the items and the amounts of them that they added to their funding basket. The user can check out their basket - effectively donating the items to the non-profit. After they are done, the user can log out. If the user is an admin, they cannot add items to their funding basket but the cards they should see look the same. Everything on the website is very clean and intuitive and should flow easily for a first-time user.
 
 ### View Tier
 
-The view tier of our architecture forms the User interface of the system. We have 8 components and 4 services. The componentshelp faciliate what the user sees, and the services send HTTP requests to the API to actually make the changes/updates in persistent storage.
+The view tier of our architecture forms the User interface of the system. We have 8 components and 4 services. These components help faciliate what the user sees, and the services send HTTP requests to the API to actually make the changes/updates in persistent storage.
 
 **Components**
 
@@ -129,21 +129,17 @@ When the user first opens the website, they are met with the **Dashboard Compone
 
 When the user clicks the button to access their account, they are met with the **Login Component**. On this component, the user can see a box to login to the system, as well as some information and statistics about donations and volunteer times below. This component serves as the account homepage. Once the user is logged in, they have the ability to perform actions in the system.
 
-More tabs will become visible when the user is logged in. The first tab would be the cupboard tab. Clicking on this button opens the **Cupboard Component**. This component displays all of the needs in the cupboard, and ways to work with them. This component is arguably the most important in the whole User Interface. This component contains methods to search for needs, and buttons to either add a need to your funding basket, or if the user is an admin, to delete and add new needs.
+More tabs will become visible when the user is logged in. The first tab would be the cupboard tab. Clicking on this button opens the **Cupboard Component**. This component displays all of the needs in the cupboard, and ways to work with them. This component is arguably the most important in the whole User Interface. This component contains methods to search for needs, and buttons to either add a need to your funding basket (which a sequence diagram is shown for below), or if the user is an admin, to delete and add new needs.
 
-From this component, clicking on a need's card pulls up the **Need detail component**. This component displays details about the need that was clicked on. In addition to these details, there is a button to add the need to a helper's basket, or if admin, to edit the need. Editing a need pulls up a modal, which is all contained in the same component.
+![Add a need to funding basket](SequenceDiagram.png)
+
+From this component, clicking on a need's card pulls up the **Need detail component**. This component displays details about the need that was clicked on. In addition to these details, there is a button to add the need to a helper's basket, or if admin, to edit the need. Editing a need pulls up a modal, which is all contained in the same component. A sequence diagram is shown below for this action.
 
 The next tab at the top is the **Funding basket component**. This component looks very similar to the cupboard. This component can only be seen by helpers and is used to see the items currently added to a helper's funding basket. The user may still see the need details bringing them to the need detail component again, or they can click buttons to remove a need from their funding basket.
 
 When the user has items in their basket and clicks the 'checkout' button at the bottom of the box, they are met with the **Checkout component**. This component gives the user some $ totals about the items they are checking out, as well as letting the helper know if there are errors with their current basket, prompting them to edit the basket to allow successful checkout.
 
 Another tab at the top is **Volunteer Component**. This component is a 10% feature of ours and contains the volunteer board filled with volunteer blocks. Another 10% component is **Top donator component** which displays statistics about total donations to the webiste as well as helpers who have donated the most money.
-
-> _**[Sprint 4]** You must provide at least **2 sequence diagrams** as is relevant to a particular aspects
-> of the design that you are describing. (**For example**, in a shopping experience application you might create a
-> sequence diagram of a customer searching for an item and adding to their cart.)
-> As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side
-> to help illustrate the end-to-end flow._
 
 ### ViewModel Tier
 
@@ -156,7 +152,7 @@ Another tab at the top is **Volunteer Component**. This component is a 10% featu
 - VolunteerBoardController - The RestAPI Controller class for the volunteer board
 - VolunteerService - The Service class for the volunteer board actions
 
-This tier mainly focuses on recieving the HTTP requests from the UI, and responding with the appropriate service class call, with the necessary information. The classes with the suffix "Controller" are the classes that directly recieve the HTTP requests, which then call the classes with the suffix "Service". These service classes act as intermediary steps, where they may collect data from other sections as necessary. One example of this is in the VolunteerService where we retrieve the user data from the UserService before sending it to the VolunteerDAO in the Model Tier.
+This tier mainly focuses on receiving the HTTP requests from the UI, and responding with the appropriate service class call, with the necessary information. The classes with the suffix "Controller" are the classes that directly receive the HTTP requests, which then call the classes with the suffix "Service". These service classes act as intermediary steps, where they may collect data from other sections as necessary. One example of this is in the VolunteerService where we retrieve the user data from the UserService before sending it to the VolunteerDAO in the Model Tier.
 
 ### Model Tier
 
@@ -196,7 +192,7 @@ When looking over the code inside of SonarQube there were four types of errors t
 ![Java Issue 1](api-issue-1.png)
 ![Java Issue 2](api-issue-2.png)
 
-The final two error types that were most commonly present were inside of the Angular code there was also two main error types. When assigning a variable to be string type we had to use the primative string type instead of the String wrapper type, as seen in the first image below. Lastly, many elements and member inside of the code were never reassigned, especially those passed in, in the constructor, as seen in the second image below. This created many new reliability errors in the code. The static code analysis recommended marking them as read only. After fixing all of the major errors inside of the Angular code there was only 19 errors left, most of which were because we used the deprecated `HttpClientModule`, which is what the class was told to use. With the new changes our code runs much more effictively and smoothly now.
+The final two error types that were most commonly present were inside of the Angular code there was also two main error types. When assigning a variable to be string type we had to use the primative string type instead of the String wrapper type, as seen in the first image below. Lastly, many elements and member inside of the code were never reassigned, especially those passed in, in the constructor, as seen in the second image below. This created many new reliability errors in the code. The static code analysis recommended marking them as read-only. After fixing all of the major errors inside of the Angular code there was only 19 errors left, most of which were because we used the deprecated `HttpClientModule`, which is what the class was told to use. With the new changes, our code runs much more effectively and smoothly now.
 
 ![Angular Issue 1](UI-issue-1.png)
 ![Angular Issue 2](UI-issue-1.png)
@@ -206,7 +202,7 @@ Below is what our SonarQube looked like after the changes were made.
 
 ### Future Improvements
 
-After looking over the way that our website works there are a few areas that we believe could use some improvements to improve the flow and functionality of the website. A lot of our improvements we found are inside of the user class. In the future sending the user that is preforming the action as a paramter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a paramater an infinite number of users would be able to interact with the site simultainously. Lastly, we could combine donations and user items to further imporve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
+After looking over the way that our website works there are a few areas that we believe could use some improvements to improve the flow and functionality of the website. A lot of the improvements we found are inside of the user class. In the future sending the user that is preforming the action as a parameter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore, currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a parameter an infinite number of users would be able to interact with the site simultaneously. Lastly, we could combine donations and user items to further improve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
 
 ### Quality of Design
 
@@ -218,7 +214,7 @@ Our U-Fund API has full JUnit testing, with all tests passing and 100% code cove
 
 ### Acceptance Testing
 
-All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed, and passed all criteria. There are no concerns at this time.
+All user stories developed have passed all of the acceptance criteria. There were a handful of user stories that had issues the first time they were up for review, but all missed acceptance criteria or issues were fixed and re-reviewed and passed all criteria. There are no concerns at this time.
 
 ### Unit Testing and Code Coverage
 
@@ -229,7 +225,7 @@ This image shows the code coverage of our API. We 0 missed instructions and 0 mi
 
 ## Ongoing Rationale
 
-(2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for seperation of layers.
+(2024/09/30): Sprint 1 - We decided to add a service layer between the controller and fileDAO classes. This is done for separation of layers.
 
 (2024/10/16): Sprint 2 - We decided to implement overlays, or more accurately, modals, to implement features such as adding a new need, adding a quantity of a need to the helpers funding basket, or editing an existing need. This was done to avoid having different pages for all these functionalities, condensing the complexity of our user interface, and also to create a more appealing website for users to interact with.
 
