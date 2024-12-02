@@ -25,13 +25,9 @@ Disclaimer: This summary is subject to change as the project progresses.
 
 ### Purpose
 
-> _**[Sprint 4]**_
-
 The goal of this project is to create a way for a non-profit homeless shelter to fund its operations and supplies through donations. The most important user group are the helpers, as they are the ones donating to our non-profit, allowing us to help the homeless.
 
 ### Glossary and Acronyms
-
-> _**[Sprint 4]** Provide a table of terms and acronyms._
 
 | Term | Definition                        |
 | ---- | --------------------------------- |
@@ -45,29 +41,54 @@ The goal of this project is to create a way for a non-profit homeless shelter to
 
 This section describes the features of the application.
 
-Users can sign-up/log-in and log out to save their data and unlock functionality. Helpers can browse/search the cupboard and add quantities of needs to their baskets. Admins can manipulate the cupboard contents to reflect accurate data. Helpers can check out their funding baskets to donate to the organization. The UI should look pleasant so users want to use the site.
+Users can sign-up/log-in and log out to save their data and unlock functionality. Helpers can browse/search the cupboard and add quantities of needs to their baskets. They may also add their names to volunteer blocks to volunteer in person for the non-profit. Helpers should be able to see statistics about their own donations as well as statistics for all users. Admins can manipulate the cupboard contents to reflect accurate data. Helpers can check out their funding baskets to donate to the organization. The UI should look pleasant so users want to use the site.
 
 ### Definition of MVP
-
-> _**[update for Sprint 4]**_
 
 The Product Owner wants an MVP with minimal authentication where users log in with a simple username. Helpers can view and search through the needs in the cupboard and manage needs in their funding basket by adding to the basket, removing, or editing the amount in the basket. The U-fund Managers can add, remove, and edit needs in their cupboard but cannot view funding baskets. The system must persist data to files so user actions are saved across sessions, though no database is required.
 
 ### MVP Features
 
-> _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
+**U-fund manager:**
+
+- Create new needs
+- Delete needs
+- Update a need
+
+**Helper**
+
+- Browse Needs
+- Add a need to funding basket
+- Remove need from funding basket
+- Checkout funding basket
+- Search for needs
+- View need details
+
+**Login/Logout**
+
+- Users can log in to view saved data
+- Persistent storage
+- Admin functionality
 
 ### Enhancements
 
-> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
+**Volunteer Board**
+
+- Sign up for block
+- Remove sign up from block
+- Admin: Open new volunteer times
+- Admin: Update volunteer block
+
+**Donation Leaderboard**
+
+- Checkouts increment donation total and leaderboard
+- Users can view top donators
 
 ## Application Domain
 
 This section describes the application domain.
 
 ![Domain Model](domain-model.png)
-
-> _**[Sprint 4]**_
 
 The U-Fund application domain centers around two key user roles: Helpers and U-Fund Managers. Helpers can view, search, and manage various needs (such as food, hygiene, and bedding) by adding or removing them from their funding basket and proceeding to checkout for donation. U-Fund Managers, on the other hand, are responsible for maintaining the Needs Cupboard, where they can add, edit, and remove needs, but they cannot view Helpers' funding baskets. Additionally, U-Fund Managers manage volunteer schedules by allowing users to sign up, remove, or modify shifts. Users can interact with the volunteer schedule board by signing up to shifts that aren't full, or by un-signing up for shifts they are already volunteering for. The system tracks contributions through a Top Contributors section and ensures that needs and volunteer data persist across sessions.
 
@@ -98,10 +119,32 @@ The user opens the website and is met with a welcome message, the name of the si
 
 ### View Tier
 
-> _**[Sprint 4]** Provide a summary of the View Tier UI of your architecture.
-> Describe the types of components in the tier and describe their
-> responsibilities. This should be a narrative description, i.e. it has
-> a flow or "story line" that the reader can follow._
+The view tier of our architecture forms the User interface of the system. We have 8 components and 4 services. The componentshelp faciliate what the user sees, and the services send HTTP requests to the API to actually make the changes/updates in persistent storage.
+
+**Components**
+
+- Checkout
+- Cupboard
+- Dashboard
+- Funding Basket
+- Login
+- Need detail
+- Top Donator
+- Volunteer
+
+When the user first opens the website, they are met with the **Dashboard Component**. On this page they may see a short description of the non-profit organization, as well as a button to access their account. As well as this button, they will see a few of the other tabs at the top of the page. The user will not be able to perform any actions if they are not logged in.
+
+When the user clicks the button to access their account, they are met with the **Login Component**. On this component, the user can see a box to login to the system, as well as some information and statistics about donations and volunteer times below. This component serves as the account homepage. Once the user is logged in, they have the ability to perform actions in the system.
+
+More tabs will become visible when the user is logged in. The first tab would be the cupboard tab. Clicking on this button opens the **Cupboard Component**. This component displays all of the needs in the cupboard, and ways to work with them. This component is arguably the most important in the whole User Interface. This component contains methods to search for needs, and buttons to either add a need to your funding basket, or if the user is an admin, to delete and add new needs.
+
+From this component, clicking on a need's card pulls up the **Need detail component**. This component displays details about the need that was clicked on. In addition to these details, there is a button to add the need to a helper's basket, or if admin, to edit the need. Editing a need pulls up a modal, which is all contained in the same component.
+
+The next tab at the top is the **Funding basket component**. This component looks very similar to the cupboard. This component can only be seen by helpers and is used to see the items currently added to a helper's funding basket. The user may still see the need details bringing them to the need detail component again, or they can click buttons to remove a need from their funding basket.
+
+When the user has items in their basket and clicks the 'checkout' button at the bottom of the box, they are met with the **Checkout component**. This component gives the user some $ totals about the items they are checking out, as well as letting the helper know if there are errors with their current basket, prompting them to edit the basket to allow successful checkout.
+
+Another tab at the top is **Volunteer Component**. This component is a 10% feature of ours and contains the volunteer board filled with volunteer blocks. Another 10% component is **Top donator component** which displays statistics about total donations to the webiste as well as helpers who have donated the most money.
 
 > _**[Sprint 4]** You must provide at least **2 sequence diagrams** as is relevant to a particular aspects
 > of the design that you are describing. (**For example**, in a shopping experience application you might create a
@@ -158,8 +201,6 @@ This tier contains the actual methods to handle the requests. When the model cla
 
 ## OO Design Principles
 
-_**[Sprint 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
-
 Some key design principles in our design so far are Dependency Injection, Low Coupling, Law of Demeter, and High Cohesion.
 
 Dependency Injection is used in all of our tiers by, instead of having each class create their dependencies internally, they recieve them through their own constructor. This is used in on our UserDAO and CupboardDAO classes, where they are injected into UserService and CupboardService respectively. CupboardService is also injected into UserService, to allow for cross-communication between Cupboard storage and User Funding Basket Storage. The UserService and CupboardService are also injected into the UserController and CupboardController respectively. This shows that the Dependency Injection principle is used at every level in our MVVM design. The use of this principle increases loose coupling, which increases the reusability, and testability, and reduces the need to change a class if a class is injected into changes. The dependencies can be seen in the UML diagram below.
@@ -172,19 +213,17 @@ The High Cohesion principle is something that was implemented across our project
 
 ![UML Class Diagram](uml-diagram.png)
 
-> _**[Sprint 4]** OO Design Principles should span across **all tiers.**_
-
 ## Static Code Analysis/Future Design Improvements
 
 > _**[Sprint 4]** With the results from the Static Code Analysis exercise,
 > **Identify 3-4** areas within your code that have been flagged by the Static Code
 > Analysis Tool (SonarQube) and provide your analysis and recommendations.  
 > Include any relevant screenshot(s) with each area._
-> 
 
 ### Static Code Analysis
 
 ### Future Improvements
+
 After looking over the way that our website works there are a frew areas we believe could use some improvements to improve the flow and functionality of the website. A lot of our improvements we found are inside of the user class. In the future sending the user that is preforming the action as a paramter to the method, as well as allowing for multiple users to be logged in at once on a single API would really improve the way the user interacts with the website. Furthermore currently the active user state is stored in the FileDAO classes where the methods use this state and the login/signup methods modify this value accordingly. By having the user sent as a paramater an infinite number of users would be able to interact with the site simultainously. Lastly, we could combine donations and user items to further imporve code efficency and functionality. Overall the code works very well as it stands however with minimal changes to how the user interacts with the website as well as combining overlapping functionality our code could be improved greatly.
 
 ## Testing
