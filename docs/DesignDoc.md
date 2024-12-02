@@ -131,11 +131,11 @@ When the user clicks the button to access their account, they are met with the *
 
 More tabs will become visible when the user is logged in. The first tab would be the cupboard tab. Clicking on this button opens the **Cupboard Component**. This component displays all of the needs in the cupboard, and ways to work with them. This component is arguably the most important in the whole User Interface. This component contains methods to search for needs, and buttons to either add a need to your funding basket (which a sequence diagram is shown for below), or if the user is an admin, to delete and add new needs.
 
-![Add a need to funding basket](SequenceDiagram.png)
+![Add a need to funding basket](SequenceDiagram1.png)
 
 From this component, clicking on a need's card pulls up the **Need detail component**. This component displays details about the need that was clicked on. In addition to these details, there is a button to add the need to a helper's basket, or if admin, to edit the need. Editing a need pulls up a modal, which is all contained in the same component. A sequence diagram is shown below for this action.
 
-![Edit a need](big_boy.png)
+![Edit a need](SequenceDiagram2.png)
 
 The next tab at the top is the **Funding basket component**. This component looks very similar to the cupboard. This component can only be seen by helpers and is used to see the items currently added to a helper's funding basket. The user may still see the need details bringing them to the need detail component again, or they can click buttons to remove a need from their funding basket.
 
