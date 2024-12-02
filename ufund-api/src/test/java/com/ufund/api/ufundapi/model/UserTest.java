@@ -118,5 +118,49 @@ class UserTest {
         assertEquals(userSame1, userSame3);
         assertNotEquals(userSame1, userBasket);
         assertNotEquals(userSame1, userName);
+        assertNotEquals(userSame1, null);
+    }
+
+    @Test
+    void testHashCode() {
+        // Case 1: Both fields are non-null
+        String username = "user123";
+        HashMap<String, Integer> basket = new HashMap<>();
+        basket.put("item1", 3);
+        basket.put("item2", 7);
+
+        User user1 = new User(username, basket);
+        User user2 = new User(username, basket);
+
+        // Case 2: `username` is null
+        User userNullUsername = new User(null, basket);
+
+        // Case 3: `basket` is null
+        User userNullBasket = new User(username, null);
+
+        // Case 4: Both fields are null
+        User userNullBoth = new User(null, null);
+
+        // Different objects for null field comparisons
+        User differentUserNullUsername = new User(null, new HashMap<>());
+        User differentUserNullBasket = new User("differentUser", null);
+
+        // Assertions
+        // Objects with the same fields
+        assertEquals(user1.hashCode(), user2.hashCode());
+
+        // Objects with null fields should not have the same hash code as fully
+        // initialized objects
+        assertNotEquals(user1.hashCode(), userNullUsername.hashCode());
+        assertNotEquals(user1.hashCode(), userNullBasket.hashCode());
+        assertNotEquals(user1.hashCode(), userNullBoth.hashCode());
+
+        // Comparisons of objects with different null fields
+        assertNotEquals(userNullUsername.hashCode(), differentUserNullUsername.hashCode());
+        assertNotEquals(userNullBasket.hashCode(), differentUserNullBasket.hashCode());
+
+        // Comparisons for userNullBoth
+        assertNotEquals(userNullBoth.hashCode(), userNullUsername.hashCode());
+        assertNotEquals(userNullBoth.hashCode(), userNullBasket.hashCode());
     }
 }

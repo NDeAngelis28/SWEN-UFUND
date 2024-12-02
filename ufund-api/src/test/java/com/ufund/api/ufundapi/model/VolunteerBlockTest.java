@@ -144,6 +144,7 @@ class VolunteerBlockTest {
         assertNotEquals(block1, blockDifferentStartTime);
         assertNotEquals(block1, blockDifferentVolunteers);
         assertNotEquals(block1, blockDifferentMaxVols);
+        assertNotEquals(block1, null);
     }
 
     @Test
@@ -172,5 +173,28 @@ class VolunteerBlockTest {
         newVolunteerBlock.volunteerSignUp("travis");
         assertTrue(newVolunteerBlock.isSignedUp("travis") && newVolunteerBlock.isSignedUp("bill")
                 && newVolunteerBlock.isSignedUp("cliff"));
+    }
+
+    @Test
+    void testHashCode() {
+        int date = 20241105;
+        int startTime = 15;
+        int maxVols = 5;
+        String[] signedUp1 = { "user1", "user2" };
+        String[] signedUp2 = { "user1", "user2" };
+        String[] differentSignedUp = { "user3", "user4" };
+
+        VolunteerBlock block1 = new VolunteerBlock(date, startTime, maxVols, signedUp1);
+        VolunteerBlock block2 = new VolunteerBlock(date, startTime, maxVols, signedUp2);
+        VolunteerBlock blockDifferentDate = new VolunteerBlock(20241106, startTime, maxVols, signedUp1);
+        VolunteerBlock blockDifferentStartTime = new VolunteerBlock(date, 16, maxVols, signedUp1);
+        VolunteerBlock blockDifferentMaxVols = new VolunteerBlock(date, startTime, 10, signedUp1);
+        VolunteerBlock blockDifferentSignedUp = new VolunteerBlock(date, startTime, maxVols, differentSignedUp);
+
+        assertEquals(block1.hashCode(), block2.hashCode());
+        assertNotEquals(block1.hashCode(), blockDifferentDate.hashCode());
+        assertNotEquals(block1.hashCode(), blockDifferentStartTime.hashCode());
+        assertNotEquals(block1.hashCode(), blockDifferentMaxVols.hashCode());
+        assertNotEquals(block1.hashCode(), blockDifferentSignedUp.hashCode());
     }
 }
