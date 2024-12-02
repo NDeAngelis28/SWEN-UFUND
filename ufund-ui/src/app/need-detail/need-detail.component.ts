@@ -129,8 +129,7 @@ export class NeedDetailComponent implements OnInit {
             console.log("Added need to basket"); 
             this.hideAddNeedAndGoBack();
           } else if (result.type === 'Failed') {
-            console.log("Failed to add need to basket, need already in basket");
-            this.addErrorMessage = "This need is already in your basket!\nYou can edit quantity to fund in your basket!";
+            this.addErrorMessage = "INVALID QUANTITY!";
 
           }
 
@@ -198,7 +197,7 @@ export class NeedDetailComponent implements OnInit {
     }
 
     const needDesc = document.getElementById('need-desc');
-    if (!description || !(this.isValidInput(description))) {
+    if (!description) {
       if (needDesc) {
         needDesc.style.border = '1px solid red';
       }
